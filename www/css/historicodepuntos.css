@@ -1,0 +1,189 @@
+/* =======================================
+   HISTÓRICO DE PUNTOS - ESTILO UNIFICADO
+   ======================================= */
+
+/* ---------- Estructura general ---------- */
+header h1 {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #4A6584; /* Azul pizarra */
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.subtitulo-hogar {
+  text-align: center;
+  font-weight: 500;
+  color: #666;
+  margin-top: -4px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Tarjeta de resumen ---------- */
+.tarjeta--resumen {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.mi-puntuacion-card {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef3ff 100%);
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 4px 14px rgba(31,59,130,0.06);
+}
+
+.icon-medal {
+  font-size: 22px;
+  transform: translateY(4px);
+}
+
+.mi-puntuacion-num {
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800;
+  color: #1f3b82;
+  line-height: 0.9;
+}
+
+.mi-puntuacion-pts {
+  font-size: 16px;
+  font-weight: 700;
+  color: #6b7bb3;
+  transform: translateY(6px);
+}
+
+/* Animación pequeña al actualizar */
+.mi-puntuacion-num.pop {
+  animation: pop 0.35s ease;
+}
+@keyframes pop {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1.00); }
+}
+
+/* ---------- Selector semanal / mensual ---------- */
+.filtros {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.filtros label {
+  font-weight: 600;
+  color: #4A6584;
+  font-size: 15px;
+}
+
+.filtros select {
+  padding: 6px 10px;
+  border: 1.5px solid var(--azul-claro, #E1EBF9);
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  color: #4A6584;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ---------- Lista de tareas ---------- */
+.lista-tareas {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 40px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea {
+  background: #fff;
+  border: 1.5px solid var(--azul-claro, #E1EBF9);
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  box-shadow: 0 2px 6px rgba(74,101,132,0.10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tarea:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74,101,132,0.15);
+}
+
+.tarea .info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tarea .nombre {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4A6584;
+}
+
+.tarea .fecha {
+  font-size: 13px;
+  color: #6b7bb3;
+}
+
+.tarea .puntos {
+  font-weight: 700;
+  font-size: 14px;
+  color: #4A6584;
+  background: var(--azul-claro, #E1EBF9);
+  padding: 4px 8px;
+  border-radius: 10px;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ---------- Estado de carga ---------- */
+.estado {
+  text-align: center;
+  color: #6b7bb3;
+  margin-top: 16px;
+}
+
+/* ---------- Enlace atrás ---------- */
+a.atras {
+  display: block;
+  text-align: center;
+  color: #697586;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 36px;
+  margin-bottom: 64px;
+  font-size: 15px;
+}
+
+a.atras:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 480px) {
+  .tarea .nombre { font-size: 14px; }
+  .tarea .fecha { font-size: 12px; }
+  .tarea .puntos { font-size: 13px; }
+}
+/* Reducir tamaño de los subtítulos h2 en histórico de puntos */
+.tarjeta h2 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #4A6584;
+    margin-bottom: 10px;
+    text-align: center; 
+  }

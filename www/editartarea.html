@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Editar tarea</title>
+
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/creartarea.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <header><h1>Editar tarea</h1></header>
+
+    <main class="contenido">
+      <form id="formTarea" class="formulario" autocomplete="off">
+        <!-- Selección de tarea -->
+        <div class="campo">
+          <label for="selTarea">Tarea del hogar</label>
+          <select id="selTarea">
+            <option value="">— Selecciona una tarea —</option>
+          </select>
+          <small class="notice" id="countTareas"></small>
+        </div>
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+        </div>
+
+        <div class="fila-2">
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" />
+          </div>
+          <div class="campo">
+            <label for="fechaLimite">Fecha límite</label>
+            <input type="date" id="fechaLimite" name="fechaLimite" />
+          </div>
+        </div>
+
+        <div class="fila-2">
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="completada">Completada</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad">
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="puntuacion">Puntuación</label>
+          <input type="number" id="puntuacion" name="puntuacion" min="0" step="1" />
+        </div>
+
+        <div class="campo">
+          <label for="asignado">Asignado a</label>
+          <select id="asignado">
+            <option value="">— Nadie —</option>
+          </select>
+          <small class="notice">Puedes elegir un Usuario o un Junior del hogar.</small>
+        </div>
+
+        <div id="avisoHogar" class="notice hidden">
+          <span class="pill-warn">La tarea pertenece a otro hogar</span>
+        </div>
+
+        <div class="form-actions">
+          <button id="btnGuardar" class="btn-principal" type="submit" disabled>Guardar cambios</button>
+          <button id="btnEliminar" class="btn-danger" type="button" disabled>Eliminar</button>
+          <a class="btn-secundario" href="tareas.html">Cancelar</a>
+        </div>
+
+        <div id="status" class="notice"></div>
+      </form>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Módulo común de tareas (compartido) -->
+  <script src="js/tareas.js"></script>
+
+  <!-- Lógica específica de esta página -->
+  <script src="js/editartarea.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* ===== Detalle de evento ===== */
+.de-wrap{ width:100%; max-width:420px; }
+.de-loading, .de-error{
+  width:100%; max-width:420px; text-align:center; color:#4A6584; padding:18px 8px;
+}
+.de-error .link{ color:#4A6584; text-decoration:underline; }
+
+.de-head{
+  display:flex; justify-content:space-between; align-items:center; margin:8px 0 6px;
+}
+.de-badge{
+  display:inline-block; padding:6px 10px; border-radius:999px;
+  background:#E1EBF9; border:2px solid #4A6584; color:#2d3b50; font-size:12px; font-weight:700;
+}
+
+.de-actions{ display:flex; gap:8px; }
+.btn{
+  border:2px solid #4A6584; background:#4A6584; color:#fff; padding:8px 12px;
+  border-radius:12px; font-weight:700; text-decoration:none;
+}
+.btn:hover{ background:#fff; color:#4A6584; }
+.btn.danger{ border-color:#b94b4b; background:#b94b4b; }
+.btn.danger:hover{ background:#fff; color:#b94b4b; }
+
+.de-title{ color:#2d3b50; font-size:20px; margin:4px 0 6px; }
+.de-desc{ color:#697586; white-space:pre-wrap; margin:0 0 12px; }
+
+.de-meta{ background:#fff; border:2px solid #E1EBF9; border-radius:12px; padding:10px; display:grid; gap:8px; }
+.de-meta .row{ display:flex; justify-content:space-between; gap:8px; }
+.de-meta .k{ color:#6b778c; font-size:12px; }
+.de-meta .v{ color:#2d3b50; font-weight:700; font-size:13px; }
+.chip-swatch{
+  display:inline-block; min-width:56px; text-align:center; border-radius:10px; padding:4px 8px;
+  border:2px solid #4A6584; background:#E1EBF9;
+}

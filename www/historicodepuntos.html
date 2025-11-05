@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Histórico de puntos</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/historicodepuntos.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+
+  
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Histórico de puntos</h1>
+      <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
+    </header>
+
+    <section class="tarjeta tarjeta--resumen">
+      <h2>Puntos acumulados</h2>
+      <div class="mi-puntuacion-card">
+        <span class="icon-medal" aria-hidden="true">⭐</span>
+        <span id="puntosTotales" class="mi-puntuacion-num">0</span>
+        <span class="mi-puntuacion-pts">pts</span>
+      </div>
+
+      <div class="filtros">
+        <label for="selectorPeriodo">Ver:</label>
+        <select id="selectorPeriodo">
+          <option value="semanal">Semanal</option>
+          <option value="mensual">Mensual</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--lista">
+      <h2>Detalle de puntos</h2>
+      <ul id="listaTareas" class="lista-tareas"></ul>
+      <div id="estadoCarga" class="estado" style="display:none;">Cargando…</div>
+      <div id="estadoVacio" class="estado" style="display:none;">No hay puntos en este periodo.</div>
+    </section>
+
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+  <!-- ============ Amplify + exports (mismas rutas que la base) ============ -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- ============ Lógica del histórico ============ -->
+  <script src="js/historicodepuntos.js"></script>
+</body>
+</html>

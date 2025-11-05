@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Insignias</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/insignias.css" />
+
+ 
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Mis Insignias</h1>
+      <p class="subtitulo">Desbloquea logros completando tareas y canjeando recompensas.</p>
+    </header>
+
+    <!-- Contenedor dinámico de insignias (lo llena insignias.js) -->
+    <section class="tabla-logros" id="tablaInsignias"></section>
+
+    <!-- Botón Atrás -->
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+
+  <!-- ============ Amplify + exports ============ -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- ============ Lógica de insignias ============ -->
+  <script src="js/insignias.js"></script>
+
+</body>
+</html>

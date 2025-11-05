@@ -1,0 +1,78 @@
+.miembros {
+  width: 100%;
+  max-width: 420px;
+}
+
+.miembros-header {
+  text-align: center;
+  margin: 14px 0 8px;
+}
+
+.miembros-header h1 {
+  margin: 0 0 6px;
+  color: #4A6584;
+}
+
+.miembros-header .sub {
+  margin: 0;
+  font-size: 14px;
+  color: #697586;
+  opacity: .9;
+}
+
+.empty {
+  margin: 24px auto;
+  text-align: center;
+  color: #697586;
+}
+.empty img {
+  width: 80px;
+  opacity: .8;
+}
+.empty p {
+  margin-top: 8px;
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 40px;
+  width: 100%;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 2px solid #E1EBF9;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.member-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #4A6584;
+  background: #E1EBF9;
+}
+
+.member-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.member-name {
+  font-size: 16px;
+  color: #4A6584;
+}
+
+.member-meta {
+  font-size: 13px;
+  color: #697586;
+  opacity: .95;
+}

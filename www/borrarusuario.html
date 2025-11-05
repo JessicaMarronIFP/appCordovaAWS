@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Eliminar mi cuenta — HomeTaskManager</title>
+
+  <!-- CSS global existente + CSS de esta página -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/borrarusuario.css" />
+  <link rel="stylesheet" href="css/topbar.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior -->
+    <div id="site-topbar"></div>
+
+    <header><h1>Eliminar mi cuenta</h1></header>
+
+    <!-- ELIMINAR USUARIO ACTUAL -->
+    <section class="danger-card">
+      <p class="lead">
+        Esta acción es <strong>permanente</strong> y no se puede deshacer.
+        Se eliminarán tus invitaciones, tu pertenencia a hogares, tus tareas y tu perfil de Usuario.
+        Después se borrará tu cuenta de acceso.
+      </p>
+
+      <ul class="bullets">
+        <li>Debes estar autenticado.</li>
+        <li>Escribe <code>ELIMINAR</code> y marca la casilla para continuar.</li>
+      </ul>
+
+      <div class="confirm">
+        <label>
+          <input type="checkbox" id="chkConfirm" />
+          Confirmo que deseo eliminar mi cuenta y mis datos.
+        </label>
+        <div class="typecheck">
+          <input id="txtConfirm" type="text" placeholder="Escribe: ELIMINAR" autocomplete="off" />
+        </div>
+        <button id="btnDelete" class="btn danger" disabled>Eliminar definitivamente</button>
+        <a class="btn ghost" href="inicio.html">Cancelar</a>
+      </div>
+
+      <div id="progress" class="progress">
+        <div class="row"><span>Estado:</span> <span id="status">Esperando confirmación…</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+
+
+
+    <!-- =======================
+         BLOQUE: ELIMINAR JUNIOR DEL HOGAR
+         ======================= -->
+    <section class="danger-card">
+      <h2>Eliminar junior del hogar</h2>
+      <p class="lead">
+        Esto eliminará las tareas asignadas al junior, sus vínculos con el hogar y su perfil de junior.
+      </p>
+
+      <!-- selector del junior del hogar activo -->
+      <div class="campo">
+        <label for="selJunior">Selecciona el junior a eliminar</label>
+        <select id="selJunior">
+          <option value="">— Seleccionar —</option>
+        </select>
+      </div>
+
+      <ul class="bullets">
+        <li>Debes estar autenticado.</li>
+        <li>Debes seleccionar un hogar en la barra superior.</li>
+        <li>Escribe <code>ELIMINAR</code> y marca la casilla para continuar.</li>
+      </ul>
+
+      <div class="confirm">
+        <label>
+          <input type="checkbox" id="chkConfirmJ" />
+          Confirmo que deseo eliminar al junior seleccionado y sus datos.
+        </label>
+        <div class="typecheck">
+          <input id="txtConfirmJ" type="text" placeholder="Escribe: ELIMINAR" autocomplete="off" />
+        </div>
+        <button id="btnDeleteJunior" class="btn danger" disabled>Eliminar junior</button>
+      </div>
+
+      <div id="progressJ" class="progress">
+        <div class="row"><span>Estado:</span> <span id="statusJ">Esperando confirmación…</span></div>
+        <div class="log" id="logJ"></div>
+      </div>
+    </section>
+
+
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+  <script src="js/borrarusuario.js"></script>
+</body>
+</html>

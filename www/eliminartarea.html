@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Eliminar tarea</title>
+
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+
+  <!-- Estilos propios de esta página -->
+  <link rel="stylesheet" href="css/eliminartarea.css">
+</head>
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <header><h1>Eliminar tarea</h1></header>
+
+    <main class="contenido">
+      <form id="formEliminar" class="formulario" autocomplete="off">
+        <div class="campo">
+          <label for="selTarea">Tarea del hogar</label>
+          <select id="selTarea">
+            <option value="">— Selecciona una tarea —</option>
+          </select>
+          <small id="countTareas" class="notice"></small>
+        </div>
+
+        <section id="preview" class="preview hidden" aria-live="polite">
+          <div class="pv-title">
+            <h3 id="pvTitulo">(sin título)</h3>
+            <span id="pvPrio" class="pill">—</span>
+          </div>
+          <p id="pvDesc" style="margin:4px 0 10px; color:#697586;"></p>
+          <div class="pv-meta">
+            <span id="pvFecha">📅 —</span>
+            <span id="pvLimite">⏳ —</span>
+            <span id="pvEstado">🏷️ —</span>
+            <span id="pvAsignado">—</span>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button id="btnEliminar" class="btn-danger" type="button" disabled>Eliminar tarea</button>
+          <a class="btn-secundario" href="tareas.html">Volver</a>
+        </div>
+
+        <div id="status" class="notice"></div>
+      </form>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Módulo común de tareas -->
+  <script src="js/tareas.js"></script>
+
+  <!-- Lógica específica de esta página -->
+  <script src="js/eliminartarea.js"></script>
+</body>
+</html>

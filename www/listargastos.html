@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Gastos del Mes – HomeTaskManager</title>
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/listarmovimientos.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <main class="container">
+      <h1>Gastos</h1>
+
+      <div class="selector-mes">
+        <label for="mes">Selecciona mes:</label>
+        <input type="month" id="mes">
+      </div>
+
+      <div id="emptyState" class="empty" hidden>
+        <img src="img/Hogar.png" alt="Sin datos">
+        <p>No hay gastos en este mes.</p>
+      </div>
+
+      <ul id="listaGastos" class="mov-lista"></ul>
+
+      <div class="totales">
+        <strong>Total:</strong> <span id="totalMes">—</span>
+      </div>
+
+      <a class="atras" href="presupuestos.html">← Atrás</a>
+    </main>
+  </div>
+
+  <!-- Amplify centralizado -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Comunes y topbar (logo, sesión, hogar actual) -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica de esta página -->
+  <script src="js/listargastos.js" defer></script>
+</body>
+</html>

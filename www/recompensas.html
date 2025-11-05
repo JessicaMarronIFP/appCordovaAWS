@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Recompensas</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/recompensas.css" />
+
+
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Recompensas</h1>
+      <p class="subtitulo">Canjea tus puntos acumulados por beneficios</p>
+    </header>
+
+    <!-- Resumen de puntos -->
+    <section class="tarjeta tarjeta--resumen">
+      <h2>Puntuación actual</h2>
+      <div class="puntos-container">
+        <span class="puntos-numero" id="puntosDisponibles">—</span>
+        <span class="puntos-texto">pts</span>
+      </div>
+
+      <!-- PANEL: ganados / gastados / disponibles -->
+      <div class="panel-resumen" id="panelResumen">
+        <div class="kpi kpi--ganados">
+          <span class="kpi-label">Ganados este mes</span>
+          <span class="kpi-value" id="kpiGanados">—</span>
+        </div>
+        <div class="kpi kpi--gastados">
+          <span class="kpi-label">Gastados este mes</span>
+          <span class="kpi-value" id="kpiGastados">—</span>
+        </div>
+        <div class="kpi kpi--disponibles">
+          <span class="kpi-label">Disponibles para canjear</span>
+          <span class="kpi-value" id="kpiDisponibles">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado de recompensas -->
+    <section class="tarjeta tarjeta--lista">
+      <h2>Recompensas disponibles</h2>
+      <ul class="lista-recompensas" id="listaRecompensas"></ul>
+      <div id="emptyState" style="text-align:center;color:#6b7bb3;display:none;margin:12px 0;">
+        No hay recompensas disponibles ahora mismo.
+      </div>
+    </section>
+
+    <!-- Botón Gestionar Recompensas -->
+    <a class="btn-gestion" href="gestionrecompensas.html">Gestionar Recompensas</a>
+
+    <!-- Botón Atrás -->
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+
+      <!-- Amplify + exports (mismas rutas que la base) -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica de recompensas -->
+  <script src="js/recompensas.js"></script>
+
+
+</body>
+</html>

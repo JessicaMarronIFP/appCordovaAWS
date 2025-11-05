@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Miembros del hogar</title>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <!-- Estilos de esta página -->
+  <link rel="stylesheet" href="css/miembros.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <section class="miembros">
+      <header class="miembros-header">
+        <h1 id="hogarNombre">Miembros</h1>
+        <p id="hogarRol" class="sub">—</p>
+      </header>
+
+      <div id="emptyState" class="empty" hidden>
+        <img src="img/Hogar.png" alt="Hogar">
+        <p>No hay miembros en este hogar.</p>
+      </div>
+
+      <ul id="memberList" class="member-list" aria-live="polite"></ul>
+    </section>
+
+    <a class="atras" href="usuario.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica miembros, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+  <script src="js/miembros.js"></script>
+</body>
+</html>

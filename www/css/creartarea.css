@@ -1,0 +1,48 @@
+/* =====================================
+   ESTILOS DE LA PANTALLA CREAR TAREA
+   ===================================== */
+
+/* Título principal */
+header h1 {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #4A6584; /* Azul pizarra */
+    margin-top: 50px;
+    margin-bottom: 35px;
+  }
+  
+ 
+  
+  
+  /* Enlace "Atrás" */
+  a.atras {
+  display: block;
+  text-align: center;
+  color: #697586;
+  font-weight: bold;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  margin-top: 40px !important;   /* 🔥 fuerza el espacio arriba */
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+  
+  a.atras:hover {
+    text-decoration: underline;
+  }
+  
+
+ 
+    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
+    .formulario .campo { margin: 10px 0; }
+    .formulario label { display:block; margin-bottom:6px; color:#4A6584; font-weight:600; }
+    .formulario input, .formulario select, .formulario textarea {
+      width:100%; padding:10px; border-radius:10px; border:1px solid #ccd6e4; font-size:15px;
+    }
+    .btn { width:100%; padding:12px 14px; border:none; border-radius:12px; font-weight:700; cursor:pointer;
+           background:#3874F9; color:#fff; box-shadow:0 3px 6px rgba(0,0,0,.1); margin-top:12px; }
+    optgroup[label] { color:#4A6584; font-weight:700; }
+  

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Presupuestos – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/presupuestos.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Presupuestos</h1>
+    </header>
+
+    <div class="contenedor-botones">
+      <button class="boton-principal btn-ingreso">Agregar Ingreso</button>
+      <button class="boton-principal btn-gasto">Agregar Gasto</button>
+    </div>
+
+    <div class="contenedor-cuadros">
+      <div class="cuadro ingresos clickable">
+        <div class="contenido-cuadro">
+          <div class="titulo">Ingresos mensuales</div>
+          <div class="total" id="totalIngresos">—</div>
+          <div class="accion">Ver listado →</div>
+        </div>
+      </div>
+
+      <div class="cuadro gastos clickable">
+        <div class="contenido-cuadro">
+          <div class="titulo">Gastos mensuales</div>
+          <div class="total" id="totalGastos">—</div>
+          <div class="accion">Ver listado →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje motivacional -->
+    <div class="motivacion" id="motivacion">
+      <span id="motivacionText">—</span>
+    </div>
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes (logo, auth, hogar, perfil) -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica principal Presupuestos -->
+  <script src="js/presupuestos.js" defer></script>
+
+  
+  </script>
+</body>
+</html>

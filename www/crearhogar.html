@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>HomeTaskManager</title>
+
+  <!-- Hojas de estilos externas -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/crearhogar.css" />
+  <link rel="stylesheet" href="css/topbar.css">
+
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+    <header><h1>Crear Hogar</h1></header>
+
+    <main class="formCrearHogar">
+      <form>
+        <label for="nombrehogar">Nombre del hogar:</label>
+        <input type="text" id="nombrehogar" name="nombrehogar" placeholder="Ej: Casa López" required />
+        <button type="submit">Crear</button>
+      </form>
+    </main>
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+  <script src="js/crearhogar.js"></script>
+</body>
+</html>

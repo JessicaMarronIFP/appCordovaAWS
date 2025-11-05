@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Eliminar Recompensa</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/eliminarrecompensa.css" />
+  
+ 
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Título -->
+    <header>
+      <h1>Eliminar Recompensa</h1>
+      <p class="subtitulo danger">Cuidado: aquí puedes borrar recompensas definitivamente.</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido container">
+      <form id="formEliminarRecompensa" class="formulario card">
+        <div class="campo">
+          <label for="recompensa">Selecciona la recompensa que deseas eliminar</label>
+          <select id="recompensa" name="recompensa" required>
+            <option value="">— Selecciona —</option>
+          </select>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn btn-eliminar">Eliminar seleccionada</button>
+          <button id="btnEliminarTodas" type="button" class="btn btn-eliminar-todas">Eliminar TODAS</button>
+        </div>
+        <div id="progress" class="progress" style="display:none;"></div>
+      </form>
+
+      <a class="atras" href="gestionrecompensas.html">Atrás</a>
+    </main>
+  </div>
+
+    <!-- ============ Amplify + exports ============ -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- ============ Lógica de eliminar recompensa ============ -->
+  <script src="js/eliminarrecompensa.js"></script>
+
+  
+</body>
+</html>

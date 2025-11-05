@@ -1,0 +1,16 @@
+.form-wrap{ max-width:420px; width:100%; }
+.form-wrap h1{ color:#4A6584; margin:12px 0; }
+label{ display:block; margin:10px 0; color:#4A6584; }
+input, textarea, select{
+  width:100%; padding:10px; border-radius:12px; border:2px solid #E1EBF9; background:#fff;
+}
+.row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.check{ display:flex; align-items:center; gap:8px; }
+.actions{ display:flex; gap:10px; margin-top:14px; }
+.primary{
+  border:2px solid #4A6584; background:#4A6584; color:#E1EBF9; border-radius:12px; padding:10px 14px; font-weight:600;
+}
+.primary:hover{ background:#E1EBF9; color:#4A6584; }
+.link{ align-self:center; color:#4A6584; text-decoration:underline; }
+.msg{ margin-top:10px; color:#4A6584; }
+.muted{ color:#697586; font-size:12px; }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Crear/Editar lista – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/crearlista.css">
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <div class="wrap">
+      <header><h1 id="title">Crear lista</h1></header>
+
+      <form id="f" class="form">
+        <input type="hidden" id="id">
+        <input type="hidden" id="vis">
+
+        <div class="campo">
+          <label for="nombre">Nombre *</label>
+          <input id="nombre" placeholder="Ej. Compra semanal" required>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" rows="3" placeholder="Opcional"></textarea>
+          <small class="muted">El contenido de los ítems se gestiona en su propia pantalla.</small>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="priv">Privacidad</label>
+            <select id="priv">
+              <option value="PUBLICA">Pública</option>
+              <option value="PRIVADA">Privada</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Guardar</button>
+      </form>
+
+      <a class="back" href="listas.html">← Volver</a>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica común (Amplify, auth, logo, topbar) -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica específica de crear/editar lista -->
+  <script src="js/crearlista.js"></script>
+</body>
+</html>

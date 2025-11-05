@@ -1,0 +1,52 @@
+/* =====================================
+   ESTILOS DE LA PANTALLA DE TAREAS
+   ===================================== */
+
+/* Margen inferior entre los botones */
+button {
+  margin-bottom: 40px;
+}
+
+/* Bloque del nombre del hogar */
+.nombreHogar {
+  margin-top: 27px;
+  margin-bottom: 26px;
+}
+
+
+/* =====================================
+   BANNER MIS TAREAS
+   ===================================== */
+/* =====================================
+   BANNER MIS TAREAS (solo botón)
+   ===================================== */
+.banner-tareas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 350px;
+  height: 120px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #E1EBF9, #F5F8FA);
+  text-decoration: none;
+  color: #003366;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin: 20px 0 30px;
+  text-align: center;
+  border: 2px solid #D0D9E8;
+}
+
+.banner-tareas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  background: linear-gradient(145deg, #F0F5FB, #E1EBF9);
+}
+
+/* Texto dentro del banner */
+.banner-text {
+  padding: 8px 12px;
+}

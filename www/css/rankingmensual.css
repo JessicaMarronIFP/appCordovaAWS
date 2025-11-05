@@ -1,0 +1,239 @@
+/* =====================================
+   RANKING MENSUAL (estilo unificado)
+   ===================================== */
+
+:root {
+  --azul-pizarra: #4A6584;
+  --azul-claro: #E1EBF9;
+  --gris: #697586;
+}
+
+/* ----- Estructura principal ----- */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F5F8FA;
+  padding: 0 16px;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ----- Título y subtítulo del hogar ----- */
+header h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-pizarra);
+  margin-top: 18px;
+  margin-bottom: 4px;
+}
+
+.subtitulo-hogar {
+  text-align: center;
+  font-weight: 500;
+  color: #666;
+  margin-top: -4px;
+  margin-bottom: 16px;
+}
+
+/* ----- Tarjeta: Tu puntuación ----- */
+.tarjeta--mi-puntuacion {
+  text-align: center;
+}
+
+.mi-puntuacion-card {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  margin-top: 8px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef3ff 100%);
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 4px 14px rgba(31, 59, 130, 0.06);
+}
+
+.icon-medal {
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(4px);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+}
+
+.mi-puntuacion-num {
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #1f3b82;
+}
+
+.mi-puntuacion-pts {
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 700;
+  color: #6b7bb3;
+  transform: translateY(7px);
+}
+
+/* Animación al actualizar */
+.mi-puntuacion-num.pop { animation: pop 0.35s ease; }
+@keyframes pop {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1.00); }
+}
+
+/* ----- Ranking del hogar ----- */
+.ranking-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usuario {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid var(--azul-claro);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 6px rgba(74,101,132,0.10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.usuario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74,101,132,0.15);
+}
+
+.posicion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--azul-claro);
+  font-weight: 700;
+  color: var(--azul-pizarra);
+}
+
+/* Medallas de posición */
+.usuario:nth-child(1) .posicion::before { content: "🥇"; font-size: 20px; margin-right: 4px; }
+.usuario:nth-child(2) .posicion::before { content: "🥈"; font-size: 20px; margin-right: 4px; }
+.usuario:nth-child(3) .posicion::before { content: "🥉"; font-size: 20px; margin-right: 4px; }
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--azul-claro);
+  background: #fff;
+}
+
+.info { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.fila { display: flex; justify-content: space-between; align-items: center; }
+
+.nombre { font-size: 15px; color: var(--azul-pizarra); font-weight: 600; }
+
+.puntos {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--azul-pizarra);
+  background: var(--azul-claro);
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.barra {
+  height: 8px;
+  background: #e9f1fd;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--azul-claro);
+}
+.progreso { height: 100%; background: #4A6584; opacity: .95; }
+
+.crown { position: absolute; right: -6px; top: -10px; font-size: 20px; }
+
+/* Colores por posición */
+.usuario:nth-child(1) { border-color: #ffd86b; box-shadow: 0 4px 12px rgba(255,216,107,.35); }
+.usuario:nth-child(1) .progreso { background: linear-gradient(90deg, #ffd86b, #ffb44c); }
+.usuario:nth-child(2) .progreso { background: linear-gradient(90deg, #cfd6e6, #aeb8c2); }
+.usuario:nth-child(3) .progreso { background: linear-gradient(90deg, #e8c3a4, #c5906c); }
+
+/* Resalta al perfil activo */
+.ranking-lista .usuario.yo {
+  outline: 2px solid rgba(0,132,255,0.25);
+  box-shadow: 0 4px 10px rgba(0,132,255,0.12);
+}
+
+/* ----- Rango de fechas ----- */
+#rangoFechas {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 500;
+  color: #707eac;
+  text-align: center;
+}
+
+/* Enlace atrás */
+a.atras {
+  display: block;
+  text-align: center;
+  color: var(--gris);
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 36px;
+  margin-bottom: 64px;
+}
+a.atras:hover {
+  text-decoration: underline;
+  color: var(--azul-pizarra);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 480px) {
+  header h1 { font-size: 22px; }
+  .avatar { width: 38px; height: 38px; }
+  .nombre, .puntos { font-size: 14px; }
+  .mi-puntuacion-num { font-size: clamp(32px, 8vw, 56px); }
+}
+
+
+/* ✅ Ajuste de tamaño de avatares como el diseño de referencia */
+.ranking-lista .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+/* Compactar tarjetas para que todo se vea más proporcional */
+.ranking-lista .usuario {
+  padding: 8px 12px;
+  gap: 10px;
+}
+
+/* Reducir tamaño de la posición (número) */
+.ranking-lista .posicion {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+
+/* Opcional: hacer más fina la barra de progreso */
+.ranking-lista .barra {
+  height: 6px;
+}

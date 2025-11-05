@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Calendario</title>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/calendario.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <section class="cal">
+      <!-- Header con selector de vista -->
+      <header class="cal-header">
+        <button class="nav-btn" id="prevPeriod" aria-label="Anterior">‹</button>
+
+        <div class="cal-title">
+          <div class="cal-views">
+            <button id="view-month" class="view-btn is-active">Mes</button>
+            <button id="view-week" class="view-btn">Semana</button>
+            <button id="view-day" class="view-btn">Día</button>
+          </div>
+
+          <h1 id="calMonth">—</h1>
+          <p id="calHome" class="sub">—</p>
+        </div>
+
+        <div style="display:grid; gap:6px;">
+          <a class="btn-crear" id="btnCrearHeader" href="crearevento.html">Crear</a>
+          <button class="nav-btn" id="nextPeriod" aria-label="Siguiente">›</button>
+        </div>
+      </header>
+
+      <!-- Leyenda -->
+      <div class="cal-legend" aria-hidden="true">
+        <span class="chip chip-publico"></span> Público
+        <span class="chip chip-privado"></span> Privado (mío)
+      </div>
+
+      <!-- Calendario -->
+      <div class="cal-grid" id="calGrid" aria-live="polite"></div>
+
+      <!-- Estado vacío -->
+      <div id="emptyState" class="empty" hidden>
+        <img src="img/Calendario.png" alt="Calendario">
+        <p>No hay eventos para mostrar.</p>
+      </div>
+
+      <!-- Botón + flotante -->
+      <a id="crearBtn" class="fab" href="crearevento.html" aria-label="Crear evento">＋</a>
+    </section>
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Comunes: Amplify, auth, logo, topbar -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica del calendario  -->
+  <script src="js/calendario.js" defer></script>
+</body>
+</html>

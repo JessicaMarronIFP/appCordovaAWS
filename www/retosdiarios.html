@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retos diarios</title>
+
+  <!-- Archivos CSS ya existentes -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/retosdiarios.css" />
+  
+</head>
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <div class="wrap">
+      <header>
+        <h1>🎯 Retos Diarios</h1>
+        <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
+      </header>
+
+      <section>
+        <div id="estado" class="estado" style="display:none;">Cargando…</div>
+        <div class="retos" id="listaRetos"></div>
+      </section>
+
+      <a class="atras" href="rankingprincipal.html">Atrás</a>
+    </div>
+  </div>
+
+    <!-- Amplify + exports (mismas rutas que la base) -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica del ranking mensual -->
+  <script src="js/retosdiarios.js"></script>
+</body>
+</html>

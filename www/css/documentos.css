@@ -1,0 +1,181 @@
+:root {
+    --azul-pizarra: #4A6584;
+    --azul-claro:  #E1EBF9;
+    --gris:        #697586;
+    --fondo:       #F5F8FA;
+    --borde:       #D8E2EE;
+    --peligro:     #D84D4D;
+  }
+  
+  /* Estructura base */
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: var(--fondo);
+  }
+  
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    box-sizing: border-box;
+    background-color: var(--fondo);
+  }
+  
+  .contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Título */
+  #titulo {
+    margin: 32px 0 20px;
+    color: var(--gris);
+    font-weight: 700;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  #titulo .icono { font-size: 26px; }
+  
+  .subtitulo {
+    text-align: center;
+    color: var(--gris);
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  
+  /* Botón principal */
+  .acciones {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .btn-primario {
+    width: 312px;
+    height: 61px;
+    border-radius: 12px;
+    border: 2px solid var(--azul-pizarra);
+    background-color: var(--azul-claro);
+    color: var(--azul-pizarra);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .btn-primario:hover { filter: brightness(0.97); }
+  .btn-primario:active { filter: brightness(0.93); }
+  
+  /* Lista de documentos */
+  .lista-documentos {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  /* Tarjeta de documento */
+  .doc-card {
+    width: 100%;
+    max-width: 312px; /* Coincide con el botón superior */
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .doc-card:hover {
+    box-shadow: 0 2px 6px rgba(74,101,132,0.15);
+  }
+  
+  .doc-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .doc-icono {
+    font-size: 28px;
+  }
+  
+  .doc-nombre {
+    margin: 0;
+    font-size: 15px;
+    color: var(--azul-pizarra);
+    font-weight: 700;
+  }
+  
+  .doc-meta {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--gris);
+  }
+  
+  /* Botones dentro de la tarjeta */
+  .doc-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  
+  .mini {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 2px solid var(--azul-pizarra);
+    background-color: var(--azul-claro);
+    color: var(--azul-pizarra);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mini:hover {
+    background-color: var(--azul-pizarra);
+    color: white;
+  }
+  .mini:active { filter: brightness(0.9); }
+  
+  .mini.borrar {
+    border-color: var(--peligro);
+    color: var(--peligro);
+    background-color: #fff;
+  }
+  .mini.borrar:hover {
+    background-color: var(--peligro);
+    color: white;
+  }
+  
+  /* Botón atrás */
+  a.atras {
+    display: block;
+    margin: 28px 0 8px;
+    text-align: center;
+    color: var(--gris);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  a.atras:hover { text-decoration: underline; }
+  
+  /* Responsive */
+  @media (min-width: 768px) {
+    .app { max-width: 700px; }
+  }

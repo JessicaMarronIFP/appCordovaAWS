@@ -1,0 +1,140 @@
+:root {
+    --azul-pizarra: #4A6584;
+    --azul-claro: #E1EBF9;
+    --gris: #697586;
+  }
+  
+  .app {
+    background-color: #F5F8FA;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 16px 60px;
+    box-sizing: border-box;
+  }
+  
+  /* Encabezado */
+  header h1 {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    margin-top: 40px;
+    margin-bottom: 6px;
+  }
+  
+  .subtitulo {
+    text-align: center;
+    color: #6b7bb3;
+    font-weight: 500;
+    margin-bottom: 30px;
+  }
+  
+  /* Nivel */
+  .nivel {
+    width: 100%;
+    color: var(--azul-pizarra);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 30px 0 10px;
+    text-align: left;
+  }
+  
+  /* ===== BARRA DE PROGRESO ===== */
+  .barra-progreso {
+    width: 100%;
+    height: 10px;
+    background-color: #e1e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  
+  .barra-progreso .relleno {
+    height: 100%;
+    background-color: var(--azul-pizarra);
+    transition: width 0.4s ease;
+  }
+  
+  .porcentaje {
+    font-size: 12px;
+    color: var(--gris);
+    margin-bottom: 10px;
+    text-align: right;
+  }
+  
+  /* Tabla de logros */
+  .tabla-logros {
+    width: 100%;
+    max-width: 420px;
+    margin: 10px auto 60px;
+  }
+  
+  .bloque-nivel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  
+  .logro {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    padding: 10px 14px;
+    gap: 12px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .logro:hover {
+    transform: scale(1.02);
+  }
+  
+  /* Emoji e info */
+  .emoji {
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  
+  .info-logro .nombre {
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    margin: 0;
+    font-size: 15px;
+  }
+  
+  .info-logro .desc {
+    font-weight: 400;
+    color: var(--gris);
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+  
+  /* Estados */
+  .logro.activa {
+    background-color: var(--azul-claro);
+    border: 2px solid var(--azul-pizarra);
+  }
+  
+  .logro.bloqueada {
+    opacity: 0.5;
+    filter: grayscale(70%);
+  }
+  
+  /* Botón Atrás */
+  a.atras {
+    display: block;
+    text-align: center;
+    color: var(--gris);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 36px;
+  }
+  
+  a.atras:hover {
+    text-decoration: underline;
+  }

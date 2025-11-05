@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Ranking mensual</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/rankingMensual.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+
+ 
+</head>
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <header>
+      <h1>Ranking mensual</h1>
+      <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
+    </header>
+
+    <section class="tarjeta tarjeta--mi-puntuacion">
+      <h2>Tu puntuación (mes actual)</h2>
+      <div class="mi-puntuacion-card">
+        <span class="icon-medal" aria-hidden="true">🏆</span>
+        <span id="miPuntuacion" class="mi-puntuacion-num">0</span>
+        <span class="mi-puntuacion-pts">pts</span>
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--ranking">
+      <div class="tarjeta__header">
+        <h2>Ranking del hogar</h2>
+        <div class="subtitulo" id="rangoFechas"></div>
+      </div>
+
+      <div id="state" class="estado" style="display:none;">Cargando ranking…</div>
+      <ul id="rankingLista" class="ranking-lista"></ul>
+    </section>
+
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+  <!-- Amplify + exports (mismas rutas que la base) -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica del ranking mensual -->
+  <script src="js/rankingmensual.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+/* =====================================
+   TOPBAR: Hogar / Usuario + Estrella
+   ===================================== */
+
+/* Contenedor principal */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+  margin: 6px auto 0;
+}
+
+/* Grupo de botones (hogar + usuario) */
+.usuarioYhogar {
+  display: flex;
+  gap: 40px;
+  margin-left: 30px;
+  position: relative; /* para posicionar el dropdown */
+}
+
+/* =====================================
+   BOTONES REDONDOS (hogar / usuario)
+   ===================================== */
+.circulo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #E6EFF9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Imagen dentro de los círculos */
+.circulo img {
+  width: auto;
+  height: auto;
+  max-width: 90%;
+  max-height: 90%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 50%;
+}
+
+.circuloUsuario img {
+  border-radius: 50%;
+}
+
+/* =====================================
+   ICONO ESTRELLA
+   ===================================== */
+.estrella {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  border: 0;
+  margin-left: 30px;
+}
+
+.estrella img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+/* =====================================
+   MENÚS DESPLEGABLES (usuarios / hogares)
+   ===================================== */
+.user-dropdown {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  width: 200px;
+  background: #fff;
+  border: 1px solid #dfe5ef;
+  border-radius: 16px;
+  padding: 4px; /* versión compacta */
+  z-index: 1000;
+  animation: fadeIn .12s ease-out;
+  overflow: hidden;
+}
+
+/* Dropdown de Hogar (alineado a la izquierda) */
+#topbarHomeDropdown {
+  left: 0;
+  right: auto;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   LISTAS E ÍTEMS DE LOS MENÚS
+   ===================================== */
+.user-dropdown .user-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0; /* menos espacio */
+}
+
+.user-dropdown .user-list > li {
+  margin: 0;
+}
+
+/* Ítems comunes (usuario y agregar) */
+.user-dropdown .user-item,
+.user-dropdown .add-user-btn {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 6px;              /* versión compacta */
+  padding: 2px 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Avatares */
+.user-dropdown .user-avatar {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border: 2px solid #D7E3F7;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Texto y elipsis */
+.user-dropdown .user-item span,
+.user-dropdown .add-user-btn span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Texto base */
+.user-dropdown .user-item span {
+  color: #64748b;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Hover general */
+.user-dropdown .user-item:hover,
+.user-dropdown .add-user-btn:hover {
+  background: #E8F0FF;
+}
+
+/* Hover del texto y borde */
+.user-dropdown .user-item:hover span {
+  color: #334155;
+}
+
+.user-dropdown .user-item:hover .user-avatar {
+  border-color: #BFD0F7;
+}
+
+/* Separador */
+.user-dropdown .divider {
+  height: 1px;
+  background: #e6e9f0;
+  margin: 6px 0;
+}
+
+/* Botón “+ Añadir hogar/usuario” */
+.user-dropdown .add-user-btn {
+  font-weight: bold;
+  color: #6b7280;
+}
+
+.user-dropdown .add-user-btn:hover {
+  background: #F3F7FF;
+  color: #334155;
+}
+
+
+.user-role {
+  display: none !important;
+}
+
+
+
+/* Resaltar hogar o usuario activo */
+.user-item.active {
+  background: #E8F0FF !important;   /* azul clarito */
+}
+
+.user-item.active span {
+  color: #334155 !important;        /* texto más oscuro */
+}
+
+.user-item.active .user-avatar {
+  border-color: #BFD0F7 !important;
+}
+
+/* Resaltar hogar o usuario activo */
+.user-item.active {
+  background: #E8F0FF !important;   /* azul clarito */
+}
+
+.user-item.active span {
+  color: #334155 !important;        /* texto más oscuro */
+}
+
+.user-item.active .user-avatar {
+  border-color: #BFD0F7 !important;
+}
+
+/* (opcional) estado del botón "agregar" al pasar el ratón */
+.add-user-btn {
+  font-weight: bold;
+  color: #6b7280;
+}
+.add-user-btn:hover {
+  background: #F3F7FF;
+  color: #334155;
+}

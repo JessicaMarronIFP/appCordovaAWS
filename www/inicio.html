@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Inicio</title>
+
+  <!-- Hojas de estilo externas -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/topbar.css">
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <!-- Menú principal -->
+    <div class="menu-grid">
+      <a id="link-tareas" class="menu-item" href="tareas.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
+        <span class="icon-circle"><img src="img/tareas.png" alt="Tareas"></span>
+        <span class="menu-label">Tareas</span>
+      </a>
+      <a class="menu-item" href="rankingprincipal.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
+        <span class="icon-circle"><img src="img/Ranking.png" class="imgBotonRanking" alt="Ranking"></span>
+        <span class="menu-label">Ranking</span>
+      </a>
+      <a class="menu-item" href="listas.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
+        <span class="icon-circle"><img src="img/lista.png" class="imgBotonListas" alt="Listas"></span>
+        <span class="menu-label">Listas</span>
+      </a>
+      <a class="menu-item" href="documentos.html" data-visible-for="ADMIN, MIEMBRO">
+        <span class="icon-circle"><img src="img/documentos.png" class="imgBotonDocumentos" alt="Documentos"></span>
+        <span class="menu-label">Documentos</span>
+      </a>
+      <a class="menu-item" href="presupuestos.html" data-visible-for="ADMIN,MIEMBRO">
+        <span class="icon-circle"><img src="img/Presupuestos.png" class="imgBotonPresupuestos" alt="Presupuesto"></span>
+        <span class="menu-label">Presupuesto</span>
+      </a>
+      <a class="menu-item" href="calendario.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
+        <span class="icon-circle"><img src="img/Calendario.png" class="imgBotonCalendario" alt="Calendario"></span>
+        <span class="menu-label">Calendario</span>
+      </a>
+      <a class="menu-item" href="hogares.html" data-visible-for="ADMIN">
+        <span class="icon-circle"><img src="img/Hogar.png" class="imgBotonHogar" alt="Crear Hogar"></span>
+        <span class="menu-label">Hogares</span>
+      </a>
+      <a class="menu-item" href="usuario.html" data-visible-for="ADMIN">
+        <span class="icon-circle"><img src="img/Usuario1.png" class="imgBotonUsuario" alt="Crear Usuarios"></span>
+        <span class="menu-label">Usuarios</span>
+      </a>
+    </div>
+
+    <!-- Footer inferior -->
+    <div class="footer-links">
+      <button id="btnLogout" class="link-salir" type="button">Cerrar sesión</button>
+      <a class="link-faq" href="faq.html">FAQ</a>
+    </div>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  
+
+
+  <!-- Lógica de inicio, amplify, logo y topbar -->  
+   <script src="js/topbar.js" defer></script>
+   <script src="js/comunes.js"></script>
+   <script src="js/inicio.js"></script>
+</body>
+</html>

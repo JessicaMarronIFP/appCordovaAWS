@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitar usuario</title>
+
+  <!-- Estilos globales + topbar -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/invitar.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+
+  
+</head>
+<body>
+
+
+  <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+
+
+  <main>
+    <h2>Invitar usuario al hogar</h2>
+
+    <form id="formInvitacion">
+      <label>
+        Correo del invitado
+        <input type="email" name="email" placeholder="usuario@correo.com" required />
+      </label>
+
+      <label>
+        Rol
+        <select name="rol" required>
+          <option value="MIEMBRO">Miembro</option>
+          <option value="JUNIOR">Junior</option>
+          <option value="ADMIN">Administrador</option>
+        </select>
+      </label>
+
+      <button type="submit" id="btnGenerar">Generar enlace</button>
+    </form>
+
+    <!-- Preview del último enlace creado -->
+    <div id="linkBox">
+      <p>Comparte este enlace con el invitado:</p>
+      <a id="inviteLink" href="#" target="_blank" rel="noopener"></a>
+    </div>
+
+    <!-- Lista de invitaciones activas del hogar -->
+    <div id="invitesList">
+      <h3>Invitaciones activas</h3>
+      <div id="inviteContainer">Cargando...</div>
+    </div>
+
+    <!-- Enlace de regreso -->
+    <a class="atras" href="inicio.html">Atrás</a>
+  </main>
+
+
+  <!-- Amplify centralizado -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Comunes y topbar (logo, sesión, hogar actual) -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica de esta página -->
+  <script src="js/invitar.js" defer></script>
+
+</body>
+</html>

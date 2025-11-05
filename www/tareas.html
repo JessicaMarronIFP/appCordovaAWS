@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>HomeTaskManager — Tareas</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/tareas.css">
+  <link rel="stylesheet" href="css/topbar.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Nombre del hogar -->
+    <div class="nombreHogar">
+      <p>Nombre del hogar</p>
+    </div>
+
+    <!-- Banner hacia Mis Tareas -->
+    <a href="mistareas.html" class="banner-tareas">
+      <span class="banner-text">¡Ir a Mis Tareas!</span>
+    </a>
+
+    <!-- Botones de acciones -->
+    <button onclick="window.location.href='creartarea.html'">Crear tarea</button>
+    <button onclick="window.location.href='editartarea.html'">Modificar tarea</button>
+    <button onclick="window.location.href='eliminartarea.html'">Eliminar tarea</button>
+    <button onclick="window.location.href='validacion.html'">Validar tarea</button>
+    <button onclick="window.location.href='listartareas.html'">Listado de tareas</button>
+
+    <!-- Enlace de regreso -->
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica específica de esta página -->
+  <script src="js/tareas.js"></script>
+</body>
+</html>

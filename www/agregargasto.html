@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Agregar Gasto – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/agregarmovimiento.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <main class="container">
+      <h1>Agregar Gasto</h1>
+
+      <form id="formGasto" class="formulario">
+        <div class="campo">
+          <label for="mes">Mes</label>
+          <input type="month" id="mes" name="mes" required>
+          <p class="help">Este gasto contará para el mes seleccionado.</p>
+        </div>
+
+        <div class="campo">
+          <label for="cantidad">Cantidad (€)</label>
+          <input type="number" id="cantidad" name="cantidad" step="0.01" min="0" inputmode="decimal" required>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción (opcional)</label>
+          <input type="text" id="descripcion" name="descripcion" maxlength="120" placeholder="Ej: Supermercado, gasolina, etc.">
+        </div>
+
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+
+      <a class="atras" href="presupuestos.html">← Volver</a>
+    </main>
+  </div>
+
+  <!-- Amplify + configuración -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + lógica común -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica particular -->
+  <script src="js/agregargasto.js" defer></script>
+</body>
+</html>

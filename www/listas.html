@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Listas – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/listas.css">
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <div class="wrap">
+      <header><h1>Listas</h1></header>
+
+      <section class="toolbar">
+        <input id="q" type="search" placeholder="Buscar por nombre…">
+        <select id="visFilter">
+          <option value="ALL" selected>Todas</option>
+          <option value="PUBLICA">Públicas</option>
+          <option value="PRIVADA">Privadas</option>
+        </select>
+        <button id="btnCrear" class="btn btn-primary">+ Crear</button>
+      </section>
+
+      <section id="container" class="grid" aria-live="polite"></section>
+
+      <a class="back" href="inicio.html">← Atrás</a>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica común: logo, topbar, amplify, auth, hogares -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica específica de Listas -->
+  <script src="js/listas.js"></script>
+
+</body>
+</html>

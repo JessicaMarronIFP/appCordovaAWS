@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Gestión de hogares</title>
+
+  <!-- Estilos (igual que venían) -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/hogares.css">
+  <link rel="stylesheet" href="css/topbar.css">
+
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <div class="nombreHogar"><p>Nombre del hogar</p></div>
+
+    <button onclick="window.location.href='crearhogar.html'">Crear hogar</button>
+    <button>Cambiar de hogar ↓</button>
+    <button>Eliminar hogar ↓</button>
+    <button onclick="window.location.href='aceptar.html'">Aceptar invitación hogar</button>
+    <button onclick="window.location.href='invitar.html'">Crear invitación al hogar</button>
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+  <script src="js/hogares.js"></script>
+</body>
+</html>

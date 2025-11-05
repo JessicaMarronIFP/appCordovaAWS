@@ -1,0 +1,77 @@
+.container { width: 100%; max-width: 420px; }
+h1 { text-align: center; color: #4A6584; margin: 18px 0 10px; }
+
+.selector-mes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0 16px;
+  gap: 6px;
+}
+.selector-mes label {
+  color: #4A6584;
+  font-size: 14px;
+}
+.selector-mes input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #E1EBF9;
+  color: #4A6584;
+}
+
+.empty {
+  margin: 40px auto;
+  text-align: center;
+  color: #697586;
+}
+.empty img {
+  width: 80px;
+  opacity: .8;
+}
+.empty p { margin-top: 8px; }
+
+.mov-lista {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+}
+.mov-item {
+  background: #FFFFFF;
+  border: 2px solid #E1EBF9;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mov-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mov-descripcion {
+  color: #4A6584;
+  font-size: 15px;
+}
+.mov-creador {
+  font-size: 13px;
+  color: #697586;
+  opacity: .9;
+}
+.mov-cantidad {
+  font-weight: 600;
+  color: #2E8B57;
+}
+
+.totales {
+  text-align: right;
+  font-size: 16px;
+  color: #4A6584;
+  margin-top: 12px;
+}
+
+
+.mov-cantidad.gasto {
+  color: #C0392B;
+}

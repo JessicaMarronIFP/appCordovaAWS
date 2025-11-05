@@ -1,0 +1,170 @@
+[
+  {
+    "id": "RT01_PRIMERO_COMPLETAR",
+    "codigo": "RT01_PRIMERO_COMPLETAR",
+    "titulo": "⚡ Sé el primero",
+    "descripcion": "Sé el primer miembro del hogar en completar una tarea hoy.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT02_TRES_TAREAS",
+    "codigo": "RT02_TRES_TAREAS",
+    "titulo": "💪 Triple logro",
+    "descripcion": "Completa 3 tareas hoy (de cualquier tipo).",
+    "puntos": 20,
+    "activo": true
+  },
+  {
+    "id": "RT03_TODAS_DEL_DIA",
+    "codigo": "RT03_TODAS_DEL_DIA",
+    "titulo": "🏅 Día perfecto",
+    "descripcion": "Completa todas tus tareas asignadas antes de dormir.",
+    "puntos": 50,
+    "activo": true
+  },
+  {
+    "id": "RT04_AYUDA_EXTRA",
+    "codigo": "RT04_AYUDA_EXTRA",
+    "titulo": "🤝 Ayuda extra",
+    "descripcion": "Completa una tarea que originalmente no te correspondía.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT05_LEER_15MIN",
+    "codigo": "RT05_LEER_15MIN",
+    "titulo": "📚 Tiempo de lectura",
+    "descripcion": "Dedica al menos 15 minutos a leer algo hoy.",
+    "puntos": 10,
+    "activo": true
+  },
+  {
+    "id": "RT06_SIN_PANTALLAS",
+    "codigo": "RT06_SIN_PANTALLAS",
+    "titulo": "📵 Desconexión digital",
+    "descripcion": "Pasa 1 hora sin usar pantallas (TV, móvil o tablet).",
+    "puntos": 20,
+    "activo": true
+  },
+  {
+    "id": "RT07_MOTIVA_A_OTRO",
+    "codigo": "RT07_MOTIVA_A_OTRO",
+    "titulo": "💬 Motivador",
+    "descripcion": "Anima o ayuda a otro miembro del hogar a completar una tarea.",
+    "puntos": 10,
+    "activo": true
+  },
+  {
+    "id": "RT08_ENTREGA_ANTES",
+    "codigo": "RT08_ENTREGA_ANTES",
+    "titulo": "⏰ Eficiencia",
+    "descripcion": "Marca como completada una tarea al menos 3 horas antes de su fecha límite.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT09_TAREA_EXTRA",
+    "codigo": "RT09_TAREA_EXTRA",
+    "titulo": "🔧 Tarea extra",
+    "descripcion": "Realiza una tarea que no estaba creada en la lista (algo que mejore el hogar).",
+    "puntos": 20,
+    "activo": true
+  },
+  {
+    "id": "RT10_TRABAJO_EN_EQUIPO",
+    "codigo": "RT10_TRABAJO_EN_EQUIPO",
+    "titulo": "👬 Equipo unido",
+    "descripcion": "Completa una tarea junto con otro miembro del hogar.",
+    "puntos": 20,
+    "activo": true
+  },
+  {
+    "id": "RT11_SER_POSITIVO",
+    "codigo": "RT11_SER_POSITIVO",
+    "titulo": "🌞 Buen ambiente",
+    "descripcion": "Da 3 comentarios positivos o agradecimientos hoy.",
+    "puntos": 10,
+    "activo": true
+  },
+  {
+    "id": "RT12_APRENDER_ALGO",
+    "codigo": "RT12_APRENDER_ALGO",
+    "titulo": "🧠 Aprendizaje exprés",
+    "descripcion": "Aprende o investiga algo nuevo y compártelo con los demás.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT13_COMIDA_SALUDABLE",
+    "codigo": "RT13_COMIDA_SALUDABLE",
+    "titulo": "🥗 Comida saludable",
+    "descripcion": "Mantén una alimentación saludable durante todo el día (sin comida chatarra).",
+    "puntos": 30,
+    "activo": true
+  },
+  {
+    "id": "RT14_DIA_ZEN",
+    "codigo": "RT14_DIA_ZEN",
+    "titulo": "🪷 Día zen",
+    "descripcion": "No dejes que ninguna tarea se te caduque hoy.",
+    "puntos": 30,
+    "activo": true
+  },
+  {
+    "id": "RT15_AMABLE",
+    "codigo": "RT15_AMABLE",
+    "titulo": "❤️ Amable del día",
+    "descripcion": "Haz algo amable por alguien del hogar sin que te lo pidan.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT16_COMPARTIR_LOGRO",
+    "codigo": "RT16_COMPARTIR_LOGRO",
+    "titulo": "📸 Comparte tu logro",
+    "descripcion": "Muestra o cuenta a los demás una tarea que hayas hecho bien.",
+    "puntos": 10,
+    "activo": true
+  },
+  {
+    "id": "RT17_HIDRATADO",
+    "codigo": "RT17_HIDRATADO",
+    "titulo": "💧 Hidratado",
+    "descripcion": "Bebe al menos 6 vasos de agua durante el día.",
+    "puntos": 10,
+    "activo": true
+  },
+  {
+    "id": "RT18_DESCANSO_DIGITAL",
+    "codigo": "RT18_DESCANSO_DIGITAL",
+    "titulo": "🌙 Noche tranquila",
+    "descripcion": "No uses pantallas los 30 minutos antes de dormir.",
+    "puntos": 15,
+    "activo": true
+  },
+  {
+    "id": "RT19_HOGAR_FELIZ",
+    "codigo": "RT19_HOGAR_FELIZ",
+    "titulo": "🏡 Hogar feliz",
+    "descripcion": "Ningún miembro del hogar tiene discusiones hoy.",
+    "puntos": 30,
+    "activo": true
+  },
+  {
+    "id": "RT20_LIDER_HOY",
+    "codigo": "RT20_LIDER_HOY",
+    "titulo": "👑 Líder del día",
+    "descripcion": "Ayuda a coordinar la distribución de tareas entre los miembros.",
+    "puntos": 25,
+    "activo": true
+  },
+  {
+    "id": "RT21_CREAR_RETO",
+    "codigo": "RT21_CREAR_RETO",
+    "titulo": "💡 Creador",
+    "descripcion": "Propón un nuevo reto o idea divertida para el hogar.",
+    "puntos": 15,
+    "activo": true
+  }
+]

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Crear Tarea</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/creartarea.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+    <!-- Título principal -->
+    <header>
+      <h1>Crear Nueva Tarea</h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido">
+      <form id="formCrearTarea" class="formulario">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required />
+        </div>
+
+        <div class="campo">
+          <label for="fechaLimite">Fecha Límite</label>
+          <input type="date" id="fechaLimite" name="fechaLimite" required />
+        </div>
+
+        <div class="campo">
+          <label for="prioridad">Prioridad</label>
+          <select id="prioridad" name="prioridad" required>
+            <option value="">— Seleccionar —</option>
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="puntuacion">Puntuación</label>
+          <input type="number" id="puntuacion" name="puntuacion" min="0" max="100" required />
+        </div>
+
+        <div class="campo">
+          <label for="usuario">Asignar a</label>
+          <input type="text" id="usuario" name="usuario" placeholder="Seleccionar..." required />
+        </div>
+
+        <button type="submit" class="btn">Crear Tarea</button>
+      </form>
+
+      <a class="boton-secundario" href="tareasrecurrentes.html">
+        🔁 Tareas recurrentes
+      </a>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Módulo común de tareas -->
+<script src="js/tareas.js"></script>
+
+  <!-- Lógica hogares, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+  <script src="js/creartarea.js"></script>
+</body>
+</html>

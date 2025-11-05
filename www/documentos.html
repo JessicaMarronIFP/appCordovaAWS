@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Documentos</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/documentos.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo + Topbar -->
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <main class="contenido">
+      <header>
+        <h1 id="titulo">
+          <span class="icono" aria-hidden="true">📁</span>
+          <span>¡Gestiona tus Documentos!</span>
+        </h1>
+        <p class="subtitulo">Sube, consulta o elimina tus archivos del hogar</p>
+      </header>
+
+      <section class="acciones">
+        <button id="btnSubir" class="btn-primario">Subir documento</button>
+        <span id="progress" class="progreso" aria-live="polite"></span>
+      </section>
+
+      <input id="filePicker" type="file" hidden />
+
+      <section class="lista-documentos" id="listaDocumentos" aria-label="Listado de documentos">
+        <p id="empty" class="empty">No hay documentos aún en este hogar.</p>
+      </section>
+
+      <a class="atras" href="inicio.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- Librerías -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes (logo, auth, hogar, gql) -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica S3 -->
+  <script src="js/documentos.js" defer></script>
+</body>
+</html>

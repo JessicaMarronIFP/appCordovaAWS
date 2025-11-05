@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Nuevo evento – Calendario</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/calendario.css">
+  <link rel="stylesheet" href="css/crearevento.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <section class="form-wrap">
+      <h1>Nuevo evento</h1>
+
+      <form id="eventoForm">
+        <label>Título
+          <input id="titulo" required maxlength="100">
+        </label>
+
+        <label>Descripción
+          <textarea id="descripcion" rows="3"></textarea>
+        </label>
+
+        <div class="row">
+          <label>Inicio
+            <input id="inicio" type="datetime-local" required>
+          </label>
+          <label>Fin
+            <input id="fin" type="datetime-local" required>
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="todoElDia" type="checkbox"> Todo el día
+        </label>
+
+        <label>Color
+          <select id="color">
+            <option value="">Predeterminado</option>
+            <option>RED</option><option>ORANGE</option><option>YELLOW</option>
+            <option>GREEN</option><option>TEAL</option><option>BLUE</option>
+            <option>INDIGO</option><option>PURPLE</option><option>PINK</option><option>GRAY</option>
+          </select>
+        </label>
+
+        <label>Visibilidad
+          <select id="visibilidad">
+            <option value="publico">Público (todos en el hogar)</option>
+            <option value="privado">Privado (solo yo)</option>
+          </select>
+          <small id="visNota" class="muted"></small>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="primary">Crear</button>
+          <a class="link" href="calendario.html">Cancelar</a>
+        </div>
+
+        <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <a class="atras" href="calendario.html">← Volver</a>
+  </div>
+
+  <!-- AWS Amplify -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar + comunes (logo / sesión / hogar) -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica crear evento -->
+  <script src="js/crearevento.js"></script>
+</body>
+</html>

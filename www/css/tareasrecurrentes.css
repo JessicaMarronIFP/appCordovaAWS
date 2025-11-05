@@ -1,0 +1,17 @@
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:12px 0;}
+.list{display:grid;gap:10px;}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;}
+.fila{display:flex;gap:8px;align-items:center;}
+.fila-top{justify-content:space-between;align-items:start;}
+.gap-sm{gap:.5rem;}
+
+.tag{display:inline-flex;gap:6px;align-items:center;border:1px solid #e5e7eb;border-radius:999px;padding:2px 10px;font-size:12px;color:#697586;}
+
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.dias label{display:flex;align-items:center;justify-content:center;border:1px solid #ccd6e4;border-radius:10px;padding:8px 0;cursor:pointer;}
+.dias input{display:none;}
+.dias input:checked + span{background:#4A6584;color:#E1EBF9;border-radius:8px;padding:2px 8px;}
+
+pre.mono{white-space:pre-wrap;background:#111827;color:#e5e7eb;padding:.75rem;border-radius:8px;max-height:280px;overflow:auto;}
+
+.estado-activo{ text-align:center; margin:12px 0 0; color:#697586; font-weight:600; }

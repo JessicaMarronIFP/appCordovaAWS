@@ -1,0 +1,78 @@
+/* =======================================================
+   CREAR/EDITAR LISTA – estilos específicos
+   (tipografía y resets vienen de index.css)
+   ======================================================= */
+
+:root{
+  --c-text:#3B4A5A;
+  --c-muted:#6B7A8A;
+  --c-primary:#4A6584;
+  --c-primary-50:#E6EEF8;
+  --c-border:#D9E3EE;
+  --radius:14px;
+}
+
+/* Layout */
+.wrap{
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  padding:0 10px;
+}
+
+header h1{
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  color:var(--c-primary);
+  margin:44px 0 14px;
+}
+
+/* Formulario */
+.form{ width:100%; max-width:480px; margin:0 auto; }
+.campo{ display:flex; flex-direction:column; gap:6px; margin:10px 0; }
+
+.campo input,
+.campo textarea,
+.campo select{
+  border:1px solid var(--c-border);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:15px;
+  color:var(--c-text);
+  background:#fff;
+  font-weight:600;
+}
+
+.fila{ display:flex; gap:10px; }
+.fila > *{ flex:1; }
+
+small.muted{ color:var(--c-muted); }
+
+/* Botón */
+.btn{
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  font-weight:800;
+  color:#fff;
+  border-radius:999px;
+  height:46px;
+  width:220px;
+  margin:18px auto 8px;
+  display:block;
+  background:var(--c-primary);
+  box-shadow:0 3px 0 rgba(0,0,0,.05);
+}
+.btn:hover{ filter:brightness(0.95); }
+
+/* Back */
+.back{
+  display:block;
+  text-align:center;
+  margin:8px 0 28px;
+  color:var(--c-muted);
+  text-decoration:none;
+  font-weight:700;
+}
+.back:hover{ text-decoration:underline; }

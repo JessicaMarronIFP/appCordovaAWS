@@ -1,0 +1,173 @@
+/* =======================================================
+   LISTAS – estilos específicos de la pantalla
+   (la tipografía y resets vienen de index.css)
+   ======================================================= */
+
+:root{
+  --c-text:#3B4A5A;
+  --c-muted:#6B7A8A;
+  --c-primary:#4A6584;
+  --c-primary-50:#E6EEF8;
+  --c-border:#D9E3EE;
+  --c-danger:#C5243A;
+  --radius:14px;
+}
+
+/* ---------- Layout general ---------- */
+.wrap{
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  padding:0 10px;
+}
+
+header h1{
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  color:var(--c-primary);
+  margin:44px 0 10px;
+}
+
+/* ---------- Toolbar (buscador / filtro / crear) ---------- */
+.toolbar{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin:8px 0 10px;
+}
+
+.toolbar input,
+.toolbar select{
+  height:38px;
+  border:1px solid var(--c-border);
+  background:#fff;
+  color:var(--c-text);
+  border-radius:10px;
+  padding:0 12px;
+  font-weight:600;
+  flex:1;
+}
+
+.toolbar select{
+  flex:0 0 150px;
+  max-width:40%;
+}
+
+.btn{
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  border-radius:999px;
+  padding:0 16px;
+  height:38px;
+}
+
+.btn-primary{
+  background:var(--c-primary);
+  color:#fff;
+  box-shadow:0 2px 0 rgba(0,0,0,.05);
+}
+
+.btn-primary:hover{ filter:brightness(0.95); }
+
+/* ---------- Grid de tarjetas ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin:12px 0 18px;
+}
+
+/* ---------- Tarjeta de lista (compacta) ---------- */
+.card{
+  background:#fff;
+  border:1px solid var(--c-border);
+  border-radius:var(--radius);
+  padding:10px 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  box-shadow:0 2px 4px rgba(0,0,0,.03);
+}
+
+.card .meta{ min-width:0; }
+
+.title{
+  font-size:15px;
+  line-height:1.2;
+  font-weight:700;
+  color:var(--c-primary);
+  margin:0 0 2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* La descripción no se muestra aquí (solo al entrar a la lista) */
+.sub{ display:none; }
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--c-primary);
+  background:var(--c-primary-50);
+  border:1px solid var(--c-primary);
+  border-radius:999px;
+  padding:2px 8px;
+  margin-top:4px;
+}
+
+/* Acciones compactas */
+.actions{
+  display:flex;
+  gap:2px;
+  align-items:center;
+}
+
+.iconbtn{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  border:1px solid var(--c-border);
+  background:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.iconbtn:hover{ background:#f7f9fc; }
+
+.icon{
+  width:16px;
+  height:16px;
+  display:block;
+}
+
+.iconbtn.danger{ border-color:#F3D0D5; }
+.iconbtn.danger:hover{ background:#FFF3F4; }
+
+/* Enlace atrás */
+.back{
+  display:block;
+  text-align:center;
+  margin:8px 0 28px;
+  color:var(--c-muted);
+  text-decoration:none;
+  font-weight:700;
+}
+
+.back:hover{ text-decoration:underline; }
+
+/* Utilidad */
+.hide{ display:none !important; }
+
+/* ---------- Responsivo ---------- */
+@media (min-width: 560px){
+  .toolbar select{ max-width:180px; }
+}

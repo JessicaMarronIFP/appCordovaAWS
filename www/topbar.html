@@ -1,0 +1,47 @@
+<!-- topbar.html -->
+<div class="header-row topbar">
+  <div class="usuarioYhogar">
+
+    <!-- Botón HOGAR con su desplegable -->
+    <div class="circulo circuloHogar-wrapper">
+      <button
+        class="circulo circuloHogar"
+        id="topbarHome"
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="topbarHomeDropdown">
+        <img src="img/Hogar.png" alt="Hogar">
+      </button>
+
+      <!-- Desplegable de HOGAR (lo rellena JS dinámicamente) -->
+      <div class="user-dropdown" id="topbarHomeDropdown" hidden>
+        <ul class="user-list" id="homeList"></ul>
+      </div>
+    </div> <!-- ✅ cierre circuloHogar-wrapper -->
+
+    <!-- Botón USUARIO con su desplegable -->
+    <div class="circulo circuloUsuario-wrapper">
+      <button
+        class="circulo circuloUsuario"
+        id="topbarAvatar"
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="topbarDropdown">
+        <img src="img/Mujer2.png" alt="Usuario">
+      </button>
+
+      <!-- Desplegable de USUARIO (lo rellena JS dinámicamente) -->
+      <div class="user-dropdown" id="topbarDropdown" hidden>
+        <ul class="user-list" id="userList"></ul>
+      </div>
+    </div> <!-- ✅ cierre circuloUsuario-wrapper -->
+
+  </div>
+
+  <!-- Botón estrella -->
+  <a class="estrella" href="insignias.html">
+    <img src="img/insigniaestrella.png" alt="Favoritos">
+  </a>
+</div>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Tareas Recurrentes</title>
+
+  <!-- Estilos reutilizados -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/creartarea.css" />
+  <!-- Estilos específicos -->
+  <link rel="stylesheet" href="css/tareasrecurrentes.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+    <header class="container">
+      <h1>🔁 Tareas Recurrentes</h1>
+      <p>Programa tareas que se creen automáticamente según la periodicidad definida. También puedes ejecutar el disparador manualmente para hoy.</p>
+      <div id="estadoActivo" class="estado-activo"></div>
+    </header>
+
+    <main class="container">
+      <section class="card" id="crear">
+        <h2>Crear / Editar regla recurrente</h2>
+        <form id="formRegla" class="grid grid-3" autocomplete="off">
+          <div class="campo">
+            <label for="titulo">Título de la tarea</label>
+            <input id="titulo" name="titulo" required />
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <input id="descripcion" name="descripcion" />
+          </div>
+
+          <div class="campo">
+            <label for="asignado">Asignar a</label>
+            <select id="asignado" name="asignado" required>
+              <option value="">Cargando…</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de recurrencia</label>
+            <select id="tipo" name="tipo" required>
+              <option value="semanal">Semanal</option>
+              <option value="diaria">Diaria</option>
+              <option value="mensual">Mensual</option>
+            </select>
+          </div>
+
+          <!-- Solo para SEMANAL -->
+          <div class="campo" id="wrapDiasSemana">
+            <label>Días de la semana (para semanal)</label>
+            <div class="dias" id="diasSemana">
+              <label><input type="checkbox" value="1"><span>L</span></label>
+              <label><input type="checkbox" value="2"><span>M</span></label>
+              <label><input type="checkbox" value="3"><span>X</span></label>
+              <label><input type="checkbox" value="4"><span>J</span></label>
+              <label><input type="checkbox" value="5"><span>V</span></label>
+              <label><input type="checkbox" value="6"><span>S</span></label>
+              <label><input type="checkbox" value="0"><span>D</span></label>
+            </div>
+          </div>
+
+          <!-- Solo para MENSUAL -->
+          <div class="campo" id="wrapDiaMes" style="display:none">
+            <label for="diaMes">Día del mes (para mensual)</label>
+            <input id="diaMes" name="diaMes" type="number" min="1" max="31" placeholder="1..31" />
+          </div>
+
+          <div class="campo">
+            <label for="fechaInicio">Fecha inicio</label>
+            <input id="fechaInicio" name="fechaInicio" type="date" required />
+          </div>
+
+          <!-- Para Semanal/Mensual -->
+          <div class="campo" id="wrapCaducaDias" style="display:none">
+            <label for="caducaDias">Caduca en (días)</label>
+            <input id="caducaDias" name="caducaDias" type="number" min="1" placeholder="Ej: 7" />
+          </div>
+
+          <!-- Prioridad -->
+          <div class="campo">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="puntosOverride">Puntos (opcional)</label>
+            <input id="puntosOverride" name="puntosOverride" type="number" min="0" />
+          </div>
+
+          <div class="fila">
+            <label class="switch">
+              <input id="activa" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Activa</span>
+          </div>
+
+          <div class="right">
+            <input type="hidden" id="reglaId" />
+            <button type="button" class="btn btn-ghost" id="cancelarEdicion" style="display:none">Cancelar</button>
+            <button type="submit" class="btn" id="btnGuardar">Guardar regla</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="disparador">
+        <div class="fila fila-top">
+          <div>
+            <h2>Disparador</h2>
+            <p class="muted small">Crea las tareas correspondientes a <strong>hoy</strong> según las reglas activas. Es idempotente (no duplica).</p>
+          </div>
+          <div class="fila gap-sm">
+            <button class="btn" id="btnRun">Ejecutar ahora</button>
+            <button class="btn btn-ghost" id="btnSimular">Simular</button>
+          </div>
+        </div>
+        <pre id="log" class="mono">Listo.</pre>
+      </section>
+
+      <section class="card" id="lista">
+        <h2>Reglas del hogar</h2>
+        <div class="list" id="reglas"></div>
+      </section>
+
+      <a class="atras" href="creartarea.html">← Volver</a>
+    </main>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica común (Amplify, auth, logo, topbar) -->
+  <script src="js/comunes.js"></script>
+
+  <!-- ================= Lógica tareas recurrentes ================= -->
+  <script src="js/tareasrecurrentes.js"></script>
+</body>
+</html>

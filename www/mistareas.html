@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Mis tareas</title>
+
+  <!-- CSS global + específicos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/mistareas.css">
+  <link rel="stylesheet" href="css/topbar.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Logo y topbar (se montan desde comunes.js) -->
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <header><h1>Mis tareas</h1></header>
+    <p class="nombre-hogar" id="subtituloPerfil">Cargando perfil...</p>
+
+    <div id="contenedorTareas"></div>
+
+    <a class="atras" href="tareas.html">Atrás</a>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica tareas, amplify, logo y topbar -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica específica de esta página -->
+  <script src="js/mistareas.js"></script>
+</body>
+</html>

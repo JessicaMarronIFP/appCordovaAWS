@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Detalle de lista – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/lista.css">
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <div class="wrap">
+      <header><h1 id="titulo">Lista</h1></header>
+
+      <div class="meta">
+        <span id="chip" class="chip">PUBLICA</span>
+        <div class="row"><span>Creada:</span> <strong id="f-creacion">—</strong></div>
+        <div class="row"><span>Última edición:</span> <strong id="f-edicion">—</strong></div>
+        <div class="row"><span>Creador/a:</span> <strong id="creador">—</strong></div>
+      </div>
+
+      <section class="box">
+        <h3 class="box-title">Descripción</h3>
+        <p id="descripcion" class="muted">—</p>
+      </section>
+
+      <section class="box">
+        <h3 class="box-title">Elementos de la lista</h3>
+        <div id="items" class="items"></div>
+        <div id="items-empty" class="empty" style="display:none">Esta lista aún no tiene elementos.</div>
+      </section>
+
+      <div class="actions">
+        <button class="btn btn-outline" id="btnVolver">← Volver</button>
+        <button class="btn btn-primary" id="btnEditar">Editar</button>
+      </div>
+
+      <a class="back" href="listas.html">← Atrás</a>
+    </div>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <!-- Librerías externas -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+
+  <!-- Lógica común: logo, topbar, amplify, auth, hogares -->
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica específica del detalle de lista -->
+  <script src="js/lista.js"></script>
+</body>
+</html>

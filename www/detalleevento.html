@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <title>Detalle del evento – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/calendario.css">
+  <link rel="stylesheet" href="css/detalleevento.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Header (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <section id="view" class="de-wrap" hidden>
+      <div class="de-head">
+        <span id="deBadge" class="de-badge">Evento</span>
+        <div class="de-actions">
+          <a id="btnEditar" class="btn" href="#" hidden>Editar</a>
+          <button id="btnEliminar" class="btn danger" hidden>Eliminar</button>
+        </div>
+      </div>
+
+      <h1 id="deTitulo" class="de-title">—</h1>
+      <p id="deDesc" class="de-desc">—</p>
+
+      <div class="de-meta">
+        <div class="row">
+          <span class="k">Inicio</span>
+          <span id="deInicio" class="v">—</span>
+        </div>
+        <div class="row">
+          <span class="k">Fin</span>
+          <span id="deFin" class="v">—</span>
+        </div>
+        <div class="row">
+          <span class="k">Tipo</span>
+          <span id="deTipo" class="v">—</span>
+        </div>
+        <div class="row">
+          <span class="k">Todo el día</span>
+          <span id="deAllDay" class="v">—</span>
+        </div>
+        <div class="row">
+          <span class="k">Color</span>
+          <span id="deColor" class="v chip-swatch">—</span>
+        </div>
+      </div>
+
+      <a class="atras" href="calendario.html">← Volver</a>
+    </section>
+
+    <section id="loading" class="de-loading">
+      Cargando evento…
+    </section>
+
+    <section id="error" class="de-error" hidden>
+      No pudimos cargar el evento.
+      <a class="link" href="calendario.html">Volver</a>
+    </section>
+  </div>
+
+  <!-- Amplify -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- Topbar, sesiones, logo y hogar -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- Lógica detalle del evento -->
+  <script src="js/detalleevento.js"></script>
+</body>
+</html>

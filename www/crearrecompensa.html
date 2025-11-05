@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Crear recompensa</title>
+
+  <!-- Estilos (mismos paths que usa creartarea) -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/crearrecompensa.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (si lo usas en otras pantallas) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (montada vía fetch de topbar.html) -->
+    <div id="site-topbar"></div>
+
+    <!-- Título principal -->
+    <header>
+      <h1>Crear recompensa</h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido">
+
+      <!-- Reutilizar recompensas anteriores -->
+      <section class="container card">
+        <h3 class="card-title">Reutilizar recompensa</h3>
+        <div class="campo">
+          <label for="reutilizarSelect">Elegir de anteriores</label>
+          <select id="reutilizarSelect">
+            <option value="">— Buscar/seleccionar —</option>
+          </select>
+          <small class="hint">Al seleccionar, se rellenan los campos de abajo. Puedes editar antes de crear.</small>
+        </div>
+      </section>
+
+      <!-- Formulario de creación -->
+      <form id="formCrearRecompensa" class="container formulario card">
+
+        <div class="campo">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input id="nombre" type="text" placeholder="Ej. 1 hora extra de pantalla" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción <span class="req">*</span></label>
+          <textarea id="descripcion" rows="3" placeholder="Detalles, condiciones, etc." required></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="puntos">Puntos <span class="req">*</span></label>
+          <input id="puntos" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 150" required />
+        </div>
+
+        <div class="campo">
+          <label for="fechaExpiracion">Fecha de expiración</label>
+          <input id="fechaExpiracion" type="date" />
+          <small class="hint">Opcional. Déjalo vacío si no expira.</small>
+        </div>
+
+        <div class="campo">
+          <label for="politicaUso">Política de uso <span class="req">*</span></label>
+          <select id="politicaUso" required>
+            <option value="PERMANENTE" selected>Siempre activa</option>
+            <option value="UN_USO">Se elimina al canjear</option>
+          </select>
+        </div>
+
+        <div class="campo inline">
+          <label class="checkbox">
+            <input type="checkbox" id="activa" checked />
+            <span>Crear como activa</span>
+          </label>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn">Crear recompensa</button>
+        </div>
+      </form>
+
+      <a class="atras" href="recompensas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- ============ Amplify + exports ============ -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+  <!-- ============ Lógica de crear recompensa ============ -->
+  <script src="js/crearrecompensa.js"></script>
+
+  
+</body>
+</html>

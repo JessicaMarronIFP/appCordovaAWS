@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Gestión de Recompensas</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/gestionrecompensas.css">
+
+  
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido -->
+    <div class="contenido">
+      <div class="tituloRecompensas">
+        <span class="icono">🎁</span>
+        <p>¡Gestiona tus Recompensas!</p>
+      </div>
+
+      <div class="bloque-botones">
+        <button onclick="window.location.href='crearrecompensa.html'">Crear recompensa</button>
+        <button onclick="window.location.href='modificarrecompensa.html'">Modificar recompensa</button>
+        <button onclick="window.location.href='eliminarrecompensa.html'">Eliminar recompensa</button>
+      </div>
+
+      <a class="atras" href="recompensas.html">Atrás</a>
+    </div>
+  </div>
+
+  
+    <!-- ============ Amplify + exports (mismas rutas que la base) ============ -->
+  <script src="lib/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <script src="js/topbar.js"></script>
+  <script src="js/comunes.js"></script>
+
+
+
+</body>
+</html>
