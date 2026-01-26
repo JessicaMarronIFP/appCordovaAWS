@@ -1,0 +1,64 @@
+main {
+    padding: 2rem;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+  }
+  
+  button {
+    padding: 0.7rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    background: #3874f9;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    background: #ccc;
+    cursor: default;
+  }
+  
+  .box {
+    background: #f6f8fb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+  }
+  
+  .inner-box {
+    text-align: left;
+  }
+  
+  .linkRow {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+  
+  .linkRow a {
+    word-break: break-all;
+  }
+  
+  .muted {
+    color: #666;
+    font-size: 0.95rem;
+  }
+  
+  .actions {
+    margin-top: 1rem;
+  }
+  
+  .atras {
+    display: inline-block;
+    margin-top: 1.5rem;
+  }
+
+  .atras :hover{
+    text-decoration: underline;
+  }
+  

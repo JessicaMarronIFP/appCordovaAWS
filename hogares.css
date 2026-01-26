@@ -1,0 +1,107 @@
+/* =====================================
+   ESTILOS DE LA PANTALLA DE HOGARES
+   ===================================== */
+
+
+/* Botones principales de la pantalla de hogares */
+.hogares-actions > button {
+  margin-bottom: 30px;
+  width: 312px;
+  height: 61px;
+}
+
+
+
+
+/* Bloque con el nombre del hogar */
+.nombreHogar {
+  text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+
+
+
+
+
+/* ===============================
+   FIX: estilos para no afectar al topbar
+   =============================== */
+
+
+
+
+/* Compacta el desplegable del topbar */
+.header-row.topbar .user-dropdown {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+
+.header-row.topbar .user-list {
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+
+.header-row.topbar .user-list li {
+  margin: 0;
+  padding: 0;
+}
+
+
+.header-row.topbar .user-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 1.2;
+}
+
+
+.header-row.topbar .user-item:hover {
+  background: #F3F7FF;
+}
+
+
+.header-row.topbar .user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 28px;
+}
+
+
+.header-row.topbar .user-list li + li:not(.divider) .user-item {
+  border-top: 1px solid #eef2f7;
+}
+
+
+.header-row.topbar .divider {
+  height: 1px;
+  background: #eef2f7;
+  margin: 4px 0;
+  padding: 0;
+}
+
+
+.hogares-actions {
+  display: flex;
+  flex-direction: column;   /* botones uno debajo del otro */
+  align-items: center;       /* centra horizontalmente */
+  justify-content: center;   /* por si acaso */
+  width: 100%;
+  margin-top: 20px;
+}

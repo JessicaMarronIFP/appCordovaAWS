@@ -1,0 +1,211 @@
+/* =====================================
+   ESTILOS DE LA PANTALLA CREAR LISTA
+   ===================================== */
+
+/* Título principal (igual que Crear Tarea) */
+header h2 {
+  text-align: center;
+  font-family: "Inter", sans-serif; 
+  font-size: 24px;
+  font-weight: 600;
+  color: #4a6584;
+  margin-top: 50px;
+  margin-bottom: 35px;
+}
+
+/* Contenedor principal dentro de .app */
+.wrap {
+  width: 100%;
+  max-width: 480px;     /* mismo ancho que el formulario de tareas */
+  margin: 0 auto;
+}
+
+/* =============================
+   FORMULARIO
+   ============================= */
+
+.form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.form .campo {
+  margin: 10px 0;
+  width: 100%;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #4a6584;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+}
+
+/* Inputs, selects y textareas con el mismo estilo que crear tarea */
+.form input,
+.form select,
+.form textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  display: block;
+
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccd6e4;
+  font-size: 15px;
+  font-family: "Inter", sans-serif;
+  font-weight: normal;
+}
+
+/* Fila para agrupar campos (privacidad) */
+.fila {
+  width: 100%;
+}
+
+/* =============================
+   BOTÓN GUARDAR
+   ============================= */
+
+   .btn {
+    width: 100%;
+    max-width: 312px;
+    height: 61px;
+  
+    background-color: #E1EBF9;      
+    color: white;
+  
+    border-radius: 15px;
+    color: #4A6584; /* Azul pizarra */
+  
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+  
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+    margin: 18px auto 0;
+    display: block;
+  }
+  
+  .btn:hover {
+    background-color: #4A6584;
+    color: #E1EBF9;
+    transform: scale(1.02);
+  }
+
+/* =============================
+   ENLACE "Volver"
+   ============================= */
+
+a.back {
+  display: block;
+  text-align: center;
+  color: #697586;
+  font-weight: bold;
+  font-family: "Inter", sans-serif;
+  text-decoration: none;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+a.back:hover {
+  text-decoration: underline;
+}
+
+/* =============================
+   LISTA DE ÍTEMS (crear lista)
+   ============================= */
+
+/* contenedor de la lista */
+.lista-items {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* cada fila de item */
+.lista-items .item-row {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f4f7ff;
+  border: 1px solid #c8d7ef;
+}
+
+/* texto del item */
+.lista-items .item-text {
+  flex: 1;
+  font-size: 14px;
+  color: #3b4a5a;
+  font-weight: 500;
+}
+
+/* BOTONES PEQUEÑOS (sobrescriben el button global) */
+.fila-items button,
+.lista-items .item-del {
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid #b9cff7;
+  cursor: pointer;
+}
+
+/* botón Añadir */
+.btn-secundario {
+  background-color: #E1EBF9 ;
+  color: #4A6584 ;
+  border: 2px solid #4A6584 ;
+  
+  width: auto ;
+  height: auto ;
+  padding: 6px 12px ;
+  font-size: 14px ;
+  border-radius: 10px;
+  font-weight: 600 ;
+  
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secundario:hover {
+  background-color: #4A6584;
+  color: #E1EBF9 ;
+}
+
+/* botón X de borrar */
+.lista-items .item-del {
+  background: #ffe7e7;
+  border-color: #f1b3b3;
+  color: #b30000;
+  font-weight: 700;
+  min-width: 32px;
+  text-align: center;
+}
+
+.lista-items .item-del:hover {
+  background: #ffd6d6;
+}
+
+/* fila del input + botón añadir */
+.fila-items {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#nuevo-item {
+  flex: 1;
+}

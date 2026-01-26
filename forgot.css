@@ -1,0 +1,132 @@
+/* =====================================
+   RECUPERAR CONTRASEÑA — ESTILO HTM
+   ===================================== */
+
+/* Contenedor general */
+.forgot-container {
+    width: 100%;
+    max-width: 380px;
+    margin: 40px auto 0;
+    text-align: center;
+  }
+  
+  /* Título */
+  .forgot-container h2 {
+    color: #4A6584;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  
+  /* Subtexto */
+  .forgot-container p {
+    color: #697586;
+    font-size: 15px;
+    margin-bottom: 22px;
+    line-height: 1.4;
+  }
+  
+  /* Label + input */
+  .forgot-container form label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-weight: bold;
+    color: #4A6584;
+    margin-bottom: 12px;
+  }
+  
+  /* Campo de email */
+  .forgot-container form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #4A6584;
+    border-radius: 10px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  
+  .forgot-container form input:focus {
+    outline: none;
+    border-color: #4A6584;
+    box-shadow: 0 0 0 2px rgba(74,101,132,0.15);
+  }
+  
+  /* Botón principal */
+  .forgot-container .botonIniciar {
+    width: 100%;
+    max-width: 312px;
+    height: 61px;
+    margin-top: 6px;
+    border-radius: 14px;
+    background-color: #E1EBF9;
+    color: #697586;
+    border: 2px solid #4A6584;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+  
+  .forgot-container .botonIniciar:hover {
+    background-color: #4A6584;
+    color: #E1EBF9;
+  }
+  
+  /* Enlace Volver */
+  .forgot-container .atras {
+    display: block;
+    margin-top: 18px;
+    color: #697586;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  
+  .forgot-container .atras:hover {
+    color: #4A6584;
+  }
+ /* Botón secundario con estilo idéntico al principal */
+.forgot-container .btn-secundario {
+  width: 100%;
+  max-width: 312px;
+  height: 61px;
+  margin-top: 10px;
+
+  border-radius: 14px;
+  background-color: #E1EBF9;
+  color: #697586;
+  border: 2px solid #4A6584;
+
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.forgot-container .btn-secundario:hover {
+  background-color: #4A6584;
+  color: #E1EBF9;
+}
+/* Contenedor para separar los botones de abajo */
+.acciones-reset {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* separación perfecta */
+}
+
+/* Texto del link igual que "Atrás" en el resto */
+.login-link {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #697586;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+  color: #4A6584;
+}

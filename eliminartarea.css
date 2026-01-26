@@ -1,0 +1,77 @@
+
+    header h1 {
+      text-align:center;
+       color:#4A6584;
+        margin-top:50px;
+        margin-bottom:20px;
+      font-family:'Inter',sans-serif; 
+      font-weight:600; 
+      font-size:24px;
+    }
+    .notice { 
+        text-align:center;
+         margin:8px auto; 
+        color:#697586;
+     }
+    .hidden { display:none !important; }
+    .preview {
+      max-width:720px; margin:12px auto; 
+      padding:12px; 
+      background:#fff;
+      border:1px solid #ccd6e4; 
+      border-radius:14px; 
+      box-shadow:0 3px 6px rgba(0,0,0,.06);
+    }
+    .pv-title { 
+        display:flex; 
+        justify-content:space-between; 
+        align-items:center; 
+        gap:10px; 
+        margin-bottom:8px;
+     }
+    .pv-title h3 {
+         margin:0; 
+        color:#4A6584; 
+        font-size:18px; }
+
+    .pill {
+         display:inline-block;
+         padding:4px 8px; 
+         border-radius:999px;
+          border:1px solid #ccd6e4; 
+          font-size:12px; 
+          white-space:nowrap; 
+        }
+    .pill.prio-alta { background:#ffeaea; }
+    .pill.prio-media { background:#fff6e5; }
+    .pill.prio-baja { background:#eef8ff; }
+    .pv-meta { 
+        display:flex; 
+        flex-wrap:wrap;
+         gap:10px 14px;
+         color:#697586; 
+         font-size:13px; }
+
+    .form-actions { 
+        display:flex; 
+        gap:10px; 
+        justify-content:center; 
+        align-items:center;
+         margin-top:12px;
+         }
+    .btn-danger {
+      background:#ffeaea;
+       border:1px solid #e99; 
+       color:#a00; 
+       border-radius:10px;
+      padding:10px 14px; 
+      font-weight:600;
+    }
+  
+    /* Botón Eliminar (hover invertido) */
+.btn-danger:hover {
+  background: #a00;       /* rojo oscuro */
+  color: #ffeaea;         /* texto claro */
+  border-color: #a00;     /* borde a juego */
+  transform: scale(1.03); /* mismo efecto que otros botones */
+}

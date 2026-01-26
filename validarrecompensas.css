@@ -1,0 +1,205 @@
+/* ============================================================
+   VARIABLES DE COLOR
+   (Garantiza coherencia con el resto del proyecto)
+   ============================================================ */
+   :root {
+    --azul-pizarra: #4A6584;
+    --azul-claro: #E1EBF9;
+    --gris: #697586;
+  }
+  
+  /* ============================================================
+     TÍTULO PRINCIPAL DE PANTALLA
+     Mismo estilo que "Modificar recompensa"
+     ============================================================ */
+  header h1 {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    margin-top: 50px;
+    margin-bottom: 35px;
+  }
+  
+  /* ============================================================
+     ESTADO VACÍO
+     ============================================================ */
+  .empty-state {
+    text-align: center;
+    opacity: 0.8;
+    margin-top: 18px;
+    color: var(--gris);
+  }
+  
+  /* ============================================================
+     LISTA DE RECOMPENSAS A VALIDAR
+     ============================================================ */
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin: 14px auto 0;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+  
+  /* ============================================================
+     TARJETA DE RECOMPENSA
+     ============================================================ */
+  .item {
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid var(--azul-claro);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(74, 101, 132, 0.10);
+    box-sizing: border-box;
+  }
+  
+  /* ============================================================
+     FILA SUPERIOR (INFO)
+     ============================================================ */
+  .fila-top {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  /* Nombre de la recompensa */
+  .nombre {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--azul-pizarra);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  /* ============================================================
+     METADATOS (PÍLDORAS)
+     ============================================================ */
+  .meta {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--azul-pizarra);
+    background: #f6f8ff;
+    border: 1px solid rgba(74, 101, 132, 0.16);
+  }
+  
+  /* ============================================================
+     ACCIONES (SELECT + BOTÓN)
+     ============================================================ */
+  .fila-acciones {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .fila-acciones select {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--azul-pizarra);
+    background: var(--azul-claro);
+    color: var(--azul-pizarra);
+    font-weight: 800;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .fila-acciones button {
+    width: 120px;
+    height: 44px;
+    background-color: var(--azul-claro);
+    color: var(--azul-pizarra);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid var(--azul-pizarra);
+    cursor: pointer;
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s ease;
+  }
+  
+  .fila-acciones button:hover {
+    background-color: var(--azul-pizarra);
+    color: var(--azul-claro);
+    transform: scale(1.03);
+  }
+  
+  .fila-acciones button[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  /* ============================================================
+     BADGES DE ESTADO
+     ============================================================ */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--azul-pizarra);
+    background: #f6f8ff;
+    border: 1px solid rgba(74, 101, 132, 0.22);
+  }
+  
+  .badge--solicitada {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  
+  .badge--completada {
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(34, 197, 94, 0.28);
+  }
+  
+  .badge--rechazada {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.28);
+  }
+  
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 480px) {
+    .fila-acciones {
+      flex-direction: column;
+    }
+  
+    .fila-acciones button {
+      width: 100%;
+    }
+  }
+  
+
+
+
+

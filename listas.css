@@ -1,0 +1,397 @@
+/* =====================================
+   VARIABLES GENERALES
+   ===================================== */
+
+:root {
+  --c-text: #3B4A5A;
+  --c-muted: #6B7A8A;
+  --c-primary: #4A6584;
+  --c-primary-50: #E6EEF8;
+  --c-border: #D9E3EE;
+  --c-danger: #C5243A;
+  --radius: 14px;
+}
+
+/* =====================================
+   ESTILOS BASE
+   ===================================== */
+
+body {
+  font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--c-text);
+}
+
+/* =====================================
+   PANTALLA LISTADO DE LISTAS (compacta)
+   ===================================== */
+
+/* Título en la vista de listado compacta */
+header h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #4A6584;
+  margin-top: 50px;
+  margin-bottom: 35px;
+}
+
+/* Contenedor */
+.wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+ 
+/* Barra de búsqueda / filtro */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 10px;
+}
+
+.toolbar input,
+.toolbar select {
+  height: 38px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  color: var(--c-text);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.toolbar select {
+  flex: 0 0 150px;
+}
+
+/* Botones */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0 16px;
+  height: 38px;
+}
+
+.btn-primary {
+  background: var(--c-primary);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .05);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+/* Grid de tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+/* Tarjeta compacta de lista */
+.card {
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .03);
+}
+
+.card .meta {
+  min-width: 0;
+}
+
+.title {
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--c-primary);
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* No mostramos descripción en la lista compacta */
+.sub {
+  display: none;
+}
+
+/* Chip con info extra (nº elementos, etc.) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--c-primary);
+  background: var(--c-primary-50);
+  border: 1px solid var(--c-primary);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-top: 4px;
+}
+
+/* Acciones compactas con iconos */
+.actions {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.iconbtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.iconbtn:hover {
+  background: #f7f9fc;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.danger {
+  border-color: #F3D0D5;
+}
+
+.danger:hover {
+  background: #FFF3F4;
+}
+
+/* Enlace "volver" de esta vista */
+.back {
+  display: block;
+  text-align: center;
+  margin: 8px 0 28px;
+  color: var(--c-muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+/* Utilidad */
+.hide {
+  display: none !important;
+}
+
+/* =====================================
+   PANTALLA MENÚ LISTAS (botones grandes)
+   ===================================== */
+
+/* Título principal (sobrescribe el anterior si coincide en la misma página) */
+header h1 {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #4A6584; /* Azul pizarra */
+  margin-top: 50px;
+  margin-bottom: 35px;
+}
+
+/* Contenedor principal de botones */
+.contenedor-listas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* Botón principal (Crear lista) */
+.boton-principal {
+  width: 312px;
+  height: 61px;
+  background-color: #E1EBF9; /* Azul claro */
+  border: 2px solid #4A6584;
+  border-radius: 15px;
+  color: #4A6584; /* Azul pizarra */
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.boton-principal:hover {
+  background-color: #4A6584;
+  color: #E1EBF9;
+  transform: scale(1.02);
+}
+
+/* Botones secundarios (Listas existentes) */
+.boton-secundario {
+  width: 312px;
+  height: 61px;
+  background-color: #FFFFFF;
+  border: 2px solid #4A6584;
+  border-radius: 15px;
+  color: #4A6584;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.boton-secundario:hover {
+  background-color: #E1EBF9;
+  color: #4A6584;
+  transform: scale(1.02);
+}
+
+/* Enlace "Atrás" (menú listas) */
+a.atras {
+  display: block;
+  text-align: center;
+  color: #697586;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  margin-top: 50px;
+  margin-bottom: 40px;
+}
+
+a.atras:hover {
+  text-decoration: underline;
+}
+
+/* ===== Toolbar en columnas: botón arriba, filtros debajo ===== */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  margin: 8px 0 14px;
+}
+
+/* Fila con buscador + filtro */
+.toolbar-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Buscador + selector más equilibrados */
+.toolbar-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* BUSCADOR → un poco más pequeño */
+.toolbar-row input {
+  flex: 0 0 65%;
+  height: 38px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  color: var(--c-text);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+/* SELECT → más cerca del buscador */
+.toolbar-row select {
+  flex: 0 0 35%;
+  height: 38px;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  color: var(--c-text);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+/* Botón grande de crear lista */
+.btn-crear-lista {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 44px;
+  font-size: 15px;
+
+  border-radius: 999px;
+}
+
+/* Centrado del botón Crear lista */
+.btn-crear-lista {
+  max-width: 312px;     /* igual que los otros botones de tu app */
+  margin: 0 auto;       /* centra horizontalmente */
+  width: 100%;
+  display: block;
+}
+.toolbar .boton-principal {
+  margin: 0 auto;
+  display: block;
+}
+#btnCrearCategoria {
+  margin: 20px auto 0 !important;
+  display: block;
+}
+/* Alinear la barra de búsqueda al mismo ancho que el resto de elementos */
+.toolbar {
+  max-width: 312px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.toolbar-row {
+  max-width: 312px;
+  margin: 0 auto;
+  width: 100%;
+}
+/* Ajustar tamaño y posición del cuadro Premium */
+#premium-msg-categoria {
+  width: 280px;        /* más pequeño */
+  margin-left: 45px;      /* alineado a la izquierda */
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+
+/* Si dentro se genera una tarjeta Premium, la adaptamos también */
+#premium-msg-categoria .premium-box,
+#premium-msg-categoria .premium-card {
+  width: 100%;
+  margin: 0;           /* nada de centrado */
+  box-sizing: border-box;
+}
+/* Hacer que el mensaje Premium sea clicable: cursor en forma de mano */
+#premium-msg-categoria,
+#premium-msg-categoria .premium-box,
+#premium-msg-categoria .premium-card {
+  cursor: pointer;
+}

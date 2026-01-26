@@ -1,0 +1,155 @@
+/* =====================================
+   ESTILOS DE LA PANTALLA CREAR RECOMPENSA
+   ===================================== */
+
+/* ------------------------------
+   VARIABLES DE COLOR
+------------------------------ */
+:root {
+  --azul-pizarra: #4A6584;
+  --azul-claro: #E1EBF9;
+  --gris: #697586;
+}
+
+/* ------------------------------
+   ESTRUCTURA GENERAL
+------------------------------ */
+.app {
+  background-color: #F5F8FA;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* ------------------------------
+   TÍTULO PRINCIPAL
+------------------------------ */
+header h1 {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-pizarra);
+  margin-top: 50px;
+  margin-bottom: 35px;
+}
+
+/* ------------------------------
+   CONTENEDORES / LAYOUT
+------------------------------ */
+.container {
+  max-width: 720px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+/* ------------------------------
+   CAMPOS DEL FORMULARIO
+------------------------------ */
+.formulario .campo {
+  margin: 10px 0;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--azul-pizarra);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccd6e4;
+  font-size: 15px;
+  color: var(--gris);
+  background-color: #f9fbfd;
+  font-family: 'Inter', sans-serif;
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+/* ------------------------------
+   SELECT "REUTILIZAR"
+------------------------------ */
+#reutilizarSelect {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ------------------------------
+   CHECKBOX "CREAR COMO ACTIVA"
+------------------------------ */
+.campo.inline {
+  display: block;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.campo.inline label.checkbox {
+  display: inline-flex ; 
+  align-items: center;
+  gap: 4px;
+}
+
+.campo.inline span {
+  white-space: nowrap;
+}
+
+/* ------------------------------
+   BOTÓN PRINCIPAL
+------------------------------ */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 50px;
+  margin: 20px auto 25px;
+  background-color: var(--azul-claro);
+  color: var(--azul-pizarra);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 2px solid var(--azul-pizarra);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease, transform .2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+  background-color: var(--azul-pizarra);
+  color: var(--azul-claro);
+  transform: scale(1.03);
+}
+
+/* ------------------------------
+   ENLACE "ATRÁS"
+------------------------------ */
+a.atras {
+  display: block;
+  text-align: center;
+  color: var(--gris);
+  font-weight: bold;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  margin-top: 40px !important;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+a.atras:hover {
+  text-decoration: underline;
+  color: var(--azul-pizarra);
+}

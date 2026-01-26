@@ -1,0 +1,190 @@
+/* =====================================
+   MENÚ DE ICONOS (GRID 2 COLUMNAS)
+   ===================================== */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 134px);
+  gap: 26px 28px;
+  place-items: center;
+  width: fit-content;
+  margin: 20px auto 30px;
+}
+
+/* Botón del menú */
+.menu-item {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #697586;
+}
+
+/* 💎 Óvalo azul claro modernizado */
+.icon-circle {
+  width: 134px;
+  height: 106px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #EAF2FE, #E1EBF9);
+  border: 1px solid rgba(74, 101, 132, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 14px rgba(74, 101, 132, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    filter 180ms ease;
+  will-change: transform, box-shadow;
+}
+
+/* Hover: levita ligeramente */
+.menu-item:hover .icon-circle,
+.menu-item:focus-visible .icon-circle {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 24px rgba(74, 101, 132, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  filter: saturate(1.05);
+}
+
+/* Active: sensación de clic */
+.menu-item:active .icon-circle {
+  transform: translateY(0);
+  box-shadow:
+    0 2px 8px rgba(74, 101, 132, 0.18),
+    inset 0 3px 6px rgba(74, 101, 132, 0.12);
+}
+
+/* Icono */
+.icon-circle img {
+  width: 92px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+/* Pequeña animación al pasar el ratón */
+.menu-item:hover .icon-circle img,
+.menu-item:focus-visible .icon-circle img {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Etiqueta */
+.menu-label {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =====================================
+   ENLACES INFERIORES (pie de página)
+   ===================================== */
+
+.footer-links{
+  display:flex;
+  justify-content:space-between;  /* izq ↔ dcha */
+  align-items:center;
+  width:100%;
+  max-width:420px;
+  margin:24px auto 0;
+  padding:0 20px;
+  white-space:nowrap;
+}
+
+.footer-links .link-faq{ margin-left:auto; } /* opcional, no estorba */
+
+
+/* Texto plano para ambos */
+.footer-links a,
+.footer-links button {
+  background: none;
+  border: none;
+  color: #697586;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+/* Hover */
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #3d5873;
+}
+
+/* Sin borde de enfoque */
+.footer-links button:focus,
+.footer-links button:active {
+  outline: none;
+  box-shadow: none;
+}
+
+
+
+
+/* Solo oculta dentro del menú */
+.menu-grid [hidden] {
+  display: none !important;
+}
+
+/* Accesibilidad */
+.menu-item:focus-visible {
+  outline: 2px solid rgba(74, 101, 132, 0.35);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-circle,
+  .icon-circle img {
+    transition: none;
+  }
+}
+
+
+/* --- FIX footer: "Cerrar sesión" izq y "FAQ" a la dcha --- */
+/* Footer: izq ↔ dcha sin sangrías extra */
+.app .footer-links{
+
+  display: flex;
+
+  width: 100%;
+               
+  padding: 0;                      /* usamos el padding lateral de .app (16px) */
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+
+
+/* ambos como texto plano */
+.app .footer-links button,
+.app .footer-links a{
+  background: none;
+  border: none;
+  color: #697586;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+
+.app .footer-links a:hover,
+.app .footer-links button:hover{
+  color: #3d5873;
+}
+
+
+.link-faq {
+  margin-right: 87px;
+}

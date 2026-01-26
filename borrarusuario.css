@@ -1,0 +1,150 @@
+/* =====================================================
+   ESTILOS ESPECÍFICOS – ELIMINAR CUENTA DE USUARIO
+   Página: borrarusuario.html
+   ===================================================== */
+
+
+/* -----------------------------------------------------
+   Card de tipo "peligro"
+   Usa la card base del proyecto y solo cambia colores
+   ----------------------------------------------------- */
+   .card.danger-card {
+    border: 1px solid #fee2e2;   /* Borde rojo suave para indicar acción peligrosa */
+    background: #fff1f2;         /* Fondo rosado claro de advertencia */
+    color: #7f1d1d;              /* Texto rojo oscuro para reforzar el aviso */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Texto principal de advertencia
+     ----------------------------------------------------- */
+  .danger-card .lead {
+    margin: 0 0 8px 0;           /* Separación inferior */
+    font-weight: 600;            /* Texto un poco más destacado */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Lista de condiciones (viñetas)
+     ----------------------------------------------------- */
+  .danger-card .bullets {
+    margin: 8px 0 16px;          /* Espacio arriba y abajo */
+    padding-left: 18px;          /* Sangría para las viñetas */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Bloque de confirmación (checkbox, input y botones)
+     Usamos grid para ordenar los elementos en columna
+     ----------------------------------------------------- */
+  .confirm {
+    display: grid;
+    gap: 10px;                   /* Espacio uniforme entre elementos */
+    margin-top: 8px;             /* Separación respecto al texto anterior */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Centrado SOLO del botón "Eliminar definitivamente"
+     (grid no centra por defecto)
+     ----------------------------------------------------- */
+  .confirm .btn.danger {
+    justify-self: center;        /* Centra el botón dentro del grid */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Input donde el usuario escribe "ELIMINAR"
+     ----------------------------------------------------- */
+  .typecheck input {
+    width: 100%;                 /* Ocupa todo el ancho disponible */
+    padding: 10px 12px;          /* Espacio interior para comodidad */
+    border: 1px solid #fca5a5;   /* Borde rojo claro */
+    background: #fff;            /* Fondo blanco */
+    border-radius: 10px;         /* Bordes redondeados */
+    font-size: 15px;             /* Tamaño de letra legible */
+  
+    /* Evita que el padding haga que el input se salga de la card */
+    box-sizing: border-box;
+  }
+  
+  
+  /* -----------------------------------------------------
+     Botón base (común a esta página)
+     ----------------------------------------------------- */
+  .btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;             /* Cursor de mano */
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  
+  /* -----------------------------------------------------
+     Botón secundario (Cancelar)
+     ----------------------------------------------------- */
+  .btn.ghost {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+  }
+  
+  
+  /* -----------------------------------------------------
+     Botón de acción peligrosa (Eliminar)
+     ----------------------------------------------------- */
+  .btn.danger {
+    background: #b91c1c;         /* Rojo fuerte */
+    color: #fff;                 /* Texto blanco */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Estado deshabilitado del botón
+     ----------------------------------------------------- */
+  .btn:disabled {
+    opacity: 0.5;                /* Apariencia atenuada */
+    cursor: not-allowed;         /* Cursor de prohibido */
+  }
+  
+  
+  /* -----------------------------------------------------
+     Bloque de progreso y estado del borrado
+     ----------------------------------------------------- */
+  .progress {
+    margin-top: 12px;            /* Separación superior */
+    padding-top: 8px;
+    border-top: 1px dashed #fca5a5; /* Línea discontinua de separación */
+  }
+  
+  
+  /* Fila con etiqueta y estado */
+  .progress .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  
+  
+  /* Área de log (mensajes técnicos) */
+  .progress .log {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                 "Liberation Mono", "Courier New", monospace; /* Fuente tipo consola */
+    font-size: 12px;
+    line-height: 1.4;
+    max-height: 180px;           /* Altura máxima */
+    overflow: auto;              /* Scroll si hay muchos mensajes */
+    background: #fff;
+    border: 1px solid #fee2e2;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  
+
+
+  .atras :hover {
+    text-decoration: underline;
+  }

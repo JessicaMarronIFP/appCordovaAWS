@@ -1,0 +1,312 @@
+/* =========================
+   BASE
+   ========================= */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================
+   BLOQUES POR HOGAR (roles)
+   ========================= */
+
+.grupo-hogar {
+  width: 100%;
+  max-width: 520px;
+  margin: 10px auto;
+  padding: 38px 38px 38px 30px;  /* un poco menos a la izquierda */
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+
+
+.grupo-hogar::before {
+  content: "";
+  position: absolute;
+  left: -8px;                /* antes: 0 => ahora sale 8px fuera */
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  border-radius: 16px 0 0 16px;
+  background: var(--accent, #cfd8ea);
+}
+
+
+/* Corrección: en la pantalla Mis Tareas, las tarjetas deben ser columna */
+.grupo-hogar .tarea {
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+
+
+
+
+.rol-admin   { --accent: #3A5E9E; }
+.rol-usuario { --accent: #7b8fb0; }
+.rol-junior  { --accent: #2e7d32; }
+
+.grupo-hogar h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #3A5E9E;
+  letter-spacing: .2px;
+}
+
+.grupo-hogar h2 img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* ===== Secciones ===== */
+
+.seccion {
+  margin-top: 20px;
+}
+
+.seccion h3 {
+  text-align:left;
+  font-size:16px;
+  color:#697586;
+  margin: 8px 0 12px;
+  font-weight: 700;
+}
+
+.seccion h3.red   { color:#b54d4d; }
+.seccion h3.green { color:#2e7d32; }
+
+.legend-icons {
+  font-size: 12px;
+  color:#697586;
+  margin: 6px 2px 0;
+  display:flex;
+  gap:12px;
+}
+
+.legend-icons span {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.empty {
+  text-align:center;
+  font-size:14px;
+  color:#697586;
+  margin: 8px 0 16px;
+}
+
+/* ===== Tarjetas + botón debajo ===== */
+
+.tarea-wrap {
+  margin-bottom: 14px;
+}
+
+.tarea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #94a6c7;
+  background: #E9F1FD;
+}
+
+.tarea .info {
+  display: flex;
+  flex-direction: column;   /* 👉 ahora los hijos van uno debajo del otro */
+  align-items: flex-start;  /* texto alineado a la izquierda */
+  gap: 4px;
+  font-weight: 600;
+  justify-content: flex-start; /* opcional: elimina el space-between */
+}
+
+
+.titulo-tarea {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Fondos por estado (no por prioridad) */
+.tarea.progreso  { background: #fff5d8; border-color:#e9d28e; } /* amarillo */
+.tarea.pendiente { background: #e7f6ea; border-color:#a7d6ad; } /* verde */
+.tarea.caducada  { background: #fde8e8; border-color:#e6a4a4; } /* rojo  */
+
+/* Chip de urgencia (icono + etiqueta corta) */
+
+.urg-chip {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.7);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Botonera debajo de la tarjeta */
+
+.acciones {
+  display:flex;
+  justify-content:center;
+  margin-top:6px;
+}
+
+.acciones .btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid #4A6584;
+  background:#E1EBF9;
+  color:#4A6584;
+  cursor:pointer;
+  font-weight:700;
+  transition: all .2s ease;
+}
+
+.acciones .btn:hover {
+  background:#4A6584;
+  color:#E1EBF9;
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background:#4A6584;
+  color:#E1EBF9;
+  padding:10px 14px;
+  border-radius:12px;
+  font-weight:600;
+  box-shadow:0 6px 20px rgba(0,0,0,.2);
+  opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity:1;
+}
+
+/* =====================================
+   ESTILOS DE LA PANTALLA VALIDACIÓN
+   ===================================== */
+
+header h1 {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #4A6584;
+  margin-top: 50px;
+  margin-bottom: 25px;
+}
+
+/* Subtítulo */
+
+.nombre-hogar {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: #697586;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Lista de tareas */
+
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+
+
+
+/* Texto de tarea */
+
+.nombre-tarea {
+  font-family: 'Inter', sans-serif;
+  color: #4A6584;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Círculos de estado */
+
+.estado {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+/* Colores oficiales de HomeTaskManager */
+
+.verde {
+  background-color: #A7D9C9;   /* Verde menta */
+}
+
+.amarillo {
+  background-color: #F6E7A1;   /* Amarillo pastel */
+}
+
+.rojo {
+  background-color: #E8A1A1;   /* Rojo coral */
+}
+
+/* Enlace “Atrás” */
+
+a.atras {
+  display: block;
+  text-align: center;
+  color: #697586;
+
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  margin-top: 50px;
+  margin-bottom: 40px;
+}
+
+a.atras:hover {
+  text-decoration: underline;
+}
+
+.desc-tarea {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-3, #5a6775);
+}
+
+
+.info-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.desc-tarea {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}

@@ -1,0 +1,335 @@
+/* ==============================
+   LAYOUT GENERAL DE LA PÁGINA
+   ============================== */
+
+.contenido {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.contenido header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+#titulo .icono {
+  font-size: 1.4rem;
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   CARPETAS (Privados / Compartidos)
+   ============================== */
+
+.carpetas {
+  display: flex;
+  gap: 0.75rem;
+  margin: 12px 0 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Tarjeta carpeta */
+
+.carpetas .carpeta-card {
+  width: auto;
+  max-width: none;
+  height: auto;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  border-radius: 14px;
+  border: 1px solid #d0d7e2;
+  background-color: #f7f9fc;
+  color: #4a596b;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.carpetas .carpeta-card:hover {
+  background-color: #e6efff;
+  color: #4a596b;
+}
+
+.carpetas .carpeta-card.activa {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,.22);
+}
+
+.carpeta-icono {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.carpeta-titulo {
+  font-size: 0.95rem;
+}
+
+.carpeta-desc {
+  font-size: 0.8rem;
+  color: #8a96a8;
+}
+
+/* En pantallas algo más anchas comparten fila */
+@media (min-width: 380px) {
+  .carpetas .carpeta-card {
+    flex: 1 1 150px;
+  }
+}
+
+/* ==============================
+   ACCIONES (Subir + Visibilidad)
+   ============================== */
+
+.acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;      /* todo en columna */
+  align-items: center;         /* centrado horizontal */
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+/* Botón "Subir documento" */
+
+.acciones .btn-primario {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 312px;
+  height: 44px;
+
+  margin: 0 auto;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+
+  border-radius: 999px;
+  border: 2px solid var(--c-primary, #4A6584);
+  background-color: var(--c-primary-50, #E1EEF8);
+  color: var(--c-primary, #4A6584);
+
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background-color .25s ease,
+              color .25s ease,
+              transform .2s ease;
+}
+
+/* Hover invertido */
+.acciones .btn-primario:hover:not(:disabled) {
+  background-color: var(--c-primary, #4A6584);
+  color: var(--c-primary-50, #E1EEF8);
+  transform: scale(1.04);
+}
+
+/* Disabled */
+.acciones .btn-primario:disabled {
+  opacity: .55;
+  cursor: default;
+  transform: none;
+}
+
+/* ==============================
+   VISIBILIDAD (debajo del botón)
+   ============================== */
+
+.visibilidad-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  width: 100%;
+  max-width: 320px;      /* mismo ancho que el botón */
+  margin-inline: auto;
+}
+
+/* aquí quitamos el display:block global de label */
+.visibilidad-group .vis-label {
+  display: inline-block !important;
+  width: auto !important;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: #4a596b;
+  margin: 0;
+}
+
+.visibilidad-group .vis-select {
+  display: inline-block !important;
+  min-width: 150px;
+  height: 38px;
+  padding: 0 0.5rem;
+  font-size: 0.86rem;
+
+  border-radius: 10px;
+  border: 1px solid #d0d7e2;
+  background-color: #fff;
+}
+
+/* Progreso debajo, centrado, ocupando toda la fila */
+
+.progreso {
+  flex: 0 0 100%;
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 2px;
+  text-align: center;
+}
+
+/* ==============================
+   LISTA DE DOCUMENTOS
+   ============================== */
+
+.lista-documentos {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.empty {
+  color: #777;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Tarjetas de documento */
+
+.doc-card {
+  display: flex;
+  flex-direction: column;      /* info arriba, botones debajo */
+  align-items: stretch;
+  gap: 0.6rem;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  margin: 0.35rem 0;
+  background-color: #ffffff;
+}
+
+/* Fila superior: icono + textos */
+
+.doc-info {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.doc-icono {
+  font-size: 1.4rem;
+}
+
+.doc-nombre {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.doc-meta {
+  margin: 2px 0 0;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+/* Botones debajo, en fila */
+
+.doc-acciones {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  margin-left: 2.1rem;  /* alineado con los textos */
+}
+
+/* Botones mini */
+
+.doc-acciones .mini {
+  width: auto;
+  max-width: none;
+  height: auto;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  border: 1px solid #d0d7e2;
+  background-color: #f7f9fc;
+  color: #4a596b;
+  cursor: pointer;
+}
+
+.doc-acciones .mini:hover {
+  background-color: #e6efff;
+}
+
+/* Eliminar en rojo suave */
+
+.doc-acciones .mini.borrar {
+  border-color: #f3d0d5;
+  color: #c5243a;
+}
+
+.doc-acciones .mini.borrar:hover {
+  background-color: #fff3f4;
+}
+
+/* ==============================
+   ENLACE ATRÁS
+   ============================== */
+
+.atras {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #4a6584;
+}
+
+.atras:hover {
+  text-decoration: underline;
+}
+
+/* ===== FIX VISIBILIDAD CENTRADA ===== */
+
+.visibilidad-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 320px !important;   /* mismo ancho que el botón */
+  margin: 4px auto 0 !important;
+}
+
+.visibilidad-group .vis-label {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+.visibilidad-group .vis-select {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  width: auto !important;        /*  anula el width:100% global */
+  min-width: 160px !important;
+  max-width: 220px !important;
+}

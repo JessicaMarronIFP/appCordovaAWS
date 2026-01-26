@@ -1,0 +1,337 @@
+/* ===== Calendario compacto ===== */
+.cal{
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+}
+
+/* ===== CABECERA (flechas + título + Crear) ===== */
+.cal-header{
+  display:grid;
+  grid-template-columns:48px 1fr 48px;
+  gap:8px;
+  align-items:center;   /* 🔥 ANTES flex-start — AHORA center */
+  margin:12px 0 6px;
+}
+
+/* Botones de navegación izquierda / derecha */
+.nav-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:40px;
+  height:40px;
+
+  border-radius:12px;
+  border:2px solid #4A6584;
+  background:#E1EBF9;
+  color:#4A6584;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+  line-height:1;
+
+  margin-top:0 !important;      /* 🔥 Quitamos la bajada */
+  position:static !important;   /* 🔥 Quitamos cualquier override anterior */
+}
+.nav-btn:hover{
+  background:#4A6584;
+  color:#E1EBF9;
+}
+
+/* Botón CREAR del header */
+.btn-crear{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:78px;
+  height:40px;
+  padding:0 20px;
+
+  border-radius:12px;
+  border:2px solid #4A6584;
+  background:#E1EBF9;
+  color:#4A6584;
+
+  font-size:14px;
+  font-weight:700;
+  text-decoration:none;
+  line-height:1;
+  box-shadow:0 3px 6px rgba(0,0,0,.1);
+
+  margin-top:0 !important;   /* 🔥 Quitamos la bajada */
+}
+.btn-crear:hover{
+  background:#4A6584;
+  color:#E1EBF9;
+}
+.btn-crear {
+  line-height: 40px !important;
+}
+
+
+/* Título mes + hogar */
+.cal-title{ text-align:center; }
+.cal-title h1{
+  margin:0 0 2px;
+  color:#4A6584;
+  font-size:18px;
+  font-weight:800;
+  text-transform:capitalize;
+}
+.cal-title .sub{
+  margin:0;
+  font-size:12px;
+  color:#697586;
+}
+
+/* Leyenda público / privado */
+.cal-legend{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:#697586;
+  margin:6px 0 10px;
+}
+.chip{
+  width:12px;
+  height:12px;
+  border-radius:5px;
+  border:2px solid #4A6584;
+  display:inline-block;
+  margin-right:4px;
+}
+.chip-publico{ background:#E1EBF9; }
+.chip-privado{ background:#F9E1E1; }
+
+/* ===== GRID MES ===== */
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:6px;
+}
+.cal-dow{
+  text-align:center;
+  font-size:11px;
+  color:#697586;
+  padding:6px 0 4px;
+  font-weight:700;
+}
+
+.cal-cell{
+  min-height:78px;
+  background:#fff;
+  border:2px solid #E1EBF9;
+  border-radius:12px;
+  padding:28px 6px 6px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  overflow:hidden;
+}
+.cal-cell[aria-hidden="true"]{
+  background:#f7f9fc;
+  border-style:dashed;
+}
+
+.cal-daynum{
+  position:absolute;
+  top:6px;
+  right:8px;
+  font-size:11px;
+  color:#697586;
+  opacity:.9;
+  background:#F2F6FF;
+  border:1px solid #D8E4FF;
+  border-radius:8px;
+  padding:1px 5px;
+}
+
+.cal-cell.is-today{
+  border-color:#4A6584;
+  box-shadow:0 0 0 2px rgba(74,101,132,.12) inset;
+}
+.cal-cell.is-today .cal-daynum{
+  background:#4A6584;
+  color:#fff;
+  border-color:#4A6584;
+}
+
+/* pill de evento (sin hora) */
+.ev{
+  display:block;
+  font-size:11px;
+  line-height:14px;
+  padding:5px 6px;
+  border-radius:9px;
+  border:2px solid #4A6584;
+  text-decoration:none;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#2d3b50;
+  background:#E1EBF9;
+}
+.ev-privado{ background:#F9E1E1; }
+
+.empty{
+  margin:20px auto 6px;
+  text-align:center;
+  color:#697586;
+}
+.empty img{
+  width:72px;
+  opacity:.9;
+}
+.empty p{
+  margin-top:6px;
+}
+
+/* Botón flotante + */
+.fab{
+  position:fixed;
+  bottom:18px;
+  right:14px;
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  background:#4A6584;
+  color:#fff;
+  border-radius:50%;
+  border:2px solid #E1EBF9;
+  font-size:26px;
+  text-decoration:none;
+}
+
+
+/* ===== Selector de vista (Mes / Semana / Día) ===== */
+.cal-views{
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  margin:30px 0 12px;
+}
+
+.view-btn{
+  padding:2px 8px;      /* 🔥 Antes 6px 10px — botón MUCHO más pequeño */
+  height:26px;          /* 🔥 Forzamos una altura menor */
+  display:flex;
+  align-items:center;   /* Centra el texto verticalmente */
+  justify-content:center;
+  
+  font-size:12px;       /* ⬅️ NO tocamos el tamaño del texto */
+  font-weight:700;
+
+  border-radius:16px;  
+  border:2px solid #4A6584;
+  background:#fff;
+  color:#4A6584;
+  cursor:pointer;
+}
+
+.view-btn.is-active,
+.view-btn:focus{
+  background:#4A6584;
+  color:#E1EBF9;
+}
+
+
+/* ===== Semana ===== */
+.cal-week{
+  display:grid;
+  grid-template-columns:repeat(7, minmax(0,1fr));
+  gap:6px;
+  width:100%;
+}
+.cal-week .dow{
+  text-align:center;
+  font-size:11px;
+  color:#697586;
+  font-weight:700;
+  padding:4px 0;
+}
+.cal-week .col{
+  background:#fff;
+  border:2px solid #E1EBF9;
+  border-radius:12px;
+  padding:6px;
+  min-height:110px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  position:relative;
+}
+.cal-week .col .col-title{
+  position:sticky;
+  top:0;
+  background:#fff;
+  font-size:12px;
+  font-weight:800;
+  color:#4A6584;
+  margin-bottom:2px;
+}
+.cal-week .col .ev{
+  font-size:11px;
+  padding:4px 6px;
+}
+
+/* ===== Día ===== */
+.cal-day{
+  background:#fff;
+  border:2px solid #E1EBF9;
+  border-radius:12px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.day-head{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.day-head h2{
+  margin:0;
+  font-size:16px;
+  color:#4A6584;
+  font-weight:800;
+  text-transform:capitalize;
+}
+.day-head .sub{
+  margin:0;
+  font-size:12px;
+  color:#697586;
+}
+.day-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.day-empty{
+  text-align:center;
+  color:#697586;
+}
+
+/* ===== Ajustes generales ===== */
+.cal, .cal *{
+  box-sizing:border-box;
+}
+.cal .ev{
+  max-width:100%;
+}
+
+/* 🔥 Este bloque se elimina totalmente (rompía la alineación)
+#prevPeriod{
+  position: relative;
+  top: 22px;
+}
+*/
+
+.atras :hover{
+  text-decoration: underline;
+}

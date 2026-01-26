@@ -1,0 +1,79 @@
+/* ======================================== */
+/*   ESTILOS TUTORIAL ONBOARDING           */
+/*   (Versión final con estilo del index)  */
+/* ======================================== */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F5F8FA;
+    margin: 0;
+    padding: 0;
+
+    display: block;         /* ⭐ Esta es la buena */
+    min-height: 100vh;
+}
+
+/* Contenedor centrado y estrecho como el index */
+.tutorial-container {
+    width: 100%;
+    max-width: 360px;
+    margin: 40px auto 0 auto;  /* ⭐ centrado + separación arriba */
+    text-align: center;
+    padding: 0 16px;
+}
+
+.tutorial-paso {
+    display: none;
+}
+
+.tutorial-paso.activo {
+    display: block;
+}
+
+/* Imagen ajustada */
+.tutorial-img {
+    width: 60%;           /* 👉 Imagen más pequeña */
+    max-width: 260px;     /* 👉 Tamaño máximo */
+    display: block;
+    margin: 0 auto 20px auto;  /* 👉 Centrada */
+    border-radius: 12px;
+}
+
+/* ------------------------------------------------------ */
+/*  BOTÓN PRINCIPAL — MISMO ESTILO QUE EL BOTÓN CLARO     */
+/*  del index.html (Registrarse)                          */
+/* ------------------------------------------------------ */
+
+.btn-azul {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 500;
+
+    background-color: #E1EBF9;       /* Fondo claro */
+    color: #4A6584;                  /* Azul pizarra */
+    border: 2px solid #4A6584;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-azul:hover {
+    background-color: #4A6584;       /* Azul pizarra oscuro */
+    color: #FFFFFF;
+}
+
+/* Botón omitir */
+.btn-omitir {
+    background: none;
+    color: #697586;
+    border: none;
+    font-size: 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.btn-omitir:hover {
+    text-decoration: underline;
+}

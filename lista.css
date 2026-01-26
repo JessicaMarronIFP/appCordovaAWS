@@ -1,0 +1,149 @@
+/* =====================================
+   DETALLE DE LISTA
+   ===================================== */
+
+   .wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 14px 40px;
+    box-sizing: border-box;
+  }
+  
+  
+  /* ---------- Meta ---------- */
+  .meta {
+    background: #ffffff;
+    border: 1px solid #D9E3EE;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  
+  .meta .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  
+  .meta span {
+    color: #6B7A8A;
+  }
+  
+  .meta strong {
+    color: #3B4A5A;
+  }
+  
+  /* ---------- Chip ---------- */
+  .chip {
+    display: inline-block;
+    background: #E1EBF9;
+    color: #4A6584;
+    border: 1px solid #4A6584;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+  }
+  
+  /* ---------- Caja ---------- */
+  .box {
+    background: #fff;
+    border: 1px solid #D9E3EE;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  
+  /* ---------- Items ---------- */
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #D9E3EE;
+    border-radius: 12px;
+    background: #F9FBFE;
+  }
+  
+  .item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4A6584;
+  }
+  
+  .item .txt {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3B4A5A;
+    word-break: break-word;
+  }
+  
+  /* ---------- Estado vacío ---------- */
+  .empty {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7A8A;
+    padding: 14px 0;
+  }
+  
+  /* ---------- Acciones ---------- */
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 10px;
+  }
+  
+  .btn-editar {
+    width: 260px;
+    height: 48px;
+    border-radius: 14px;
+    border: 2px solid #4A6584;
+    background: #E1EBF9;
+    color: #4A6584;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .15s;
+  }
+  
+  .btn-editar:hover {
+    background: #4A6584;
+    color: #E1EBF9;
+    transform: translateY(-1px);
+  }
+  
+  /* ---------- Atrás ---------- */
+  a.back {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #6B7A8A;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  
+  a.back:hover {
+    text-decoration: underline;
+  }
+  
+  /* ---------- Título ---------- */
+  header h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: #4A6584;
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+  

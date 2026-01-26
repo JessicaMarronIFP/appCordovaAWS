@@ -1,0 +1,134 @@
+/* =====================================
+   ESTILOS ELIMINAR RECOMPENSA — HTM
+   ===================================== */
+
+   :root {
+    --azul-pizarra: #4A6584;
+    --azul-claro: #E1EBF9;
+    --gris: #697586;
+    --rojo-suave: #ffefef;
+    --rojo-borde: #f5b5b5;
+    --rojo-texto: #b00020;
+  }
+  
+  /* Fondo general */
+  .app {
+    background-color: #F5F8FA;
+    min-height: 100vh;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Título */
+  header h1 {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    margin-top: 50px;
+    margin-bottom: 6px;
+  }
+  
+  .subtitulo {
+    color: var(--rojo-texto);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  /* Contenido centrado sin tarjeta */
+  .contenido {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+  
+  /* Select y campo */
+  .campo {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  
+  .campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--azul-pizarra);
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .campo select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccd6e4;
+    background-color: #fff;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--gris);
+  }
+  
+  /* Botón base */
+  .btn {
+    width: 100%;
+    max-width: 260px;
+    height: 50px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin: 10px auto;
+    display: block;
+  }
+  
+  /* Botón Eliminar seleccionada */
+  .btn-eliminar {
+    background-color: var(--azul-claro);
+    border: 2px solid var(--azul-pizarra);
+    color: var(--azul-pizarra);
+  }
+  
+  .btn-eliminar:hover {
+    background-color: var(--azul-pizarra);
+    color: var(--azul-claro);
+  }
+  
+  /* Botón Eliminar TODAS */
+  .btn-eliminar-todas {
+    background-color: var(--rojo-suave);
+    color: var(--rojo-texto);
+    border: 1px solid var(--rojo-borde);
+  }
+  
+  .btn-eliminar-todas:hover {
+    background-color: #ffdfe0;
+    color: var(--rojo-texto);
+  }
+  
+  /* Progreso */
+  .progress {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--azul-pizarra);
+    text-align: center;
+  }
+  
+  /* Enlace Atrás */
+  a.atras {
+    margin-top: 25px;
+    display: block;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    color: var(--gris);
+    text-decoration: none;
+  }
+  
+  a.atras:hover {
+    text-decoration: underline;
+    color: var(--azul-pizarra);
+  }

@@ -1,0 +1,231 @@
+/* ========================
+   RANKING SEMANAL - LIMPIO
+   ======================== */
+
+/* ----- Lista y tarjetas del ranking ----- */
+.ranking-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usuario {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid var(--azul-claro);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 6px rgba(74,101,132,0.10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.usuario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74,101,132,0.15);
+}
+
+.posicion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--azul-claro);
+  font-weight: 700;
+  color: var(--azul-pizarra);
+}
+
+/* Medallas junto al número */
+.usuario:nth-child(1) .posicion::before { content: "🥇"; font-size: 20px; margin-right: 4px; }
+.usuario:nth-child(2) .posicion::before { content: "🥈"; font-size: 20px; margin-right: 4px; }
+.usuario:nth-child(3) .posicion::before { content: "🥉"; font-size: 20px; margin-right: 4px; }
+
+
+.info { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.fila { display: flex; justify-content: space-between; align-items: center; }
+
+.nombre { font-size: 15px; color: var(--azul-pizarra); font-weight: 600; }
+
+.puntos {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--azul-pizarra);
+  background: var(--azul-claro);
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.barra {
+  height: 8px;
+  background: #e9f1fd;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--azul-claro);
+}
+.progreso { height: 100%; background: #4A6584; opacity: .95; }
+
+.crown { position: absolute; right: -6px; top: -10px; font-size: 20px; }
+
+/* Colores por posición */
+.usuario:nth-child(1) { border-color: #ffd86b; box-shadow: 0 4px 12px rgba(255,216,107,.35); }
+.usuario:nth-child(1) .progreso { background: linear-gradient(90deg, #ffd86b, #ffb44c); }
+.usuario:nth-child(2) .progreso { background: linear-gradient(90deg, #cfd6e6, #aeb8c2); }
+.usuario:nth-child(3) .progreso { background: linear-gradient(90deg, #e8c3a4, #c5906c); }
+
+/* Resalta al perfil activo */
+.ranking-lista .usuario.yo {
+  outline: 2px solid rgba(0,132,255,0.25);
+  box-shadow: 0 4px 10px rgba(0,132,255,0.12);
+}
+
+/* Subtítulo con nombre del hogar */
+.subtitulo-hogar {
+  text-align: center;
+  font-weight: 500;
+  color: #666;
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+/* Más aire para el enlace Atrás */
+a.atras { margin-top: 36px; margin-bottom: 64px; }
+
+/* ----- Tarjeta: Tu puntuación (versión final equilibrada) ----- */
+.tarjeta--mi-puntuacion { text-align: center; }
+
+.mi-puntuacion-card {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  margin-top: 8px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef3ff 100%);
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 4px 14px rgba(31,59,130,0.06);
+}
+
+.icon-medal {
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(4px);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+}
+
+.mi-puntuacion-num {
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: #1f3b82;
+}
+
+.mi-puntuacion-pts {
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 700;
+  color: #6b7bb3;
+  transform: translateY(7px);
+}
+
+/* Animación al actualizar el número */
+.mi-puntuacion-num.pop { animation: pop 0.35s ease; }
+@keyframes pop {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1.00); }
+}
+
+/* ----- Rango de fechas con espacio inferior ----- */
+#rangoFechas {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 500;
+  color: #707eac;
+}
+
+@media (max-width: 480px) {
+  .ranking-lista img.avatar {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
+
+/* ===== AVATAR SOLO PARA RANKING ===== */
+.ranking-lista img.avatar {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 44px;
+  max-height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+
+  .nombre, .puntos { font-size: 14px; }
+  .mi-puntuacion-num { font-size: clamp(32px, 8vw, 56px); }
+
+
+
+/* ===== Botón Premium (mismo estilo que Presupuestos) ===== */
+
+.premium-estadisticas-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* Botón grande azulito */
+.boton-principal {
+  width: 260px;
+  height: 55px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #E1EBF9;   /* azul claro */
+  color: #4A6584;              /* azul pizarra */
+  border: 2px solid #4A6584;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-principal:hover {
+  background-color: #4A6584;
+  color: #E1EBF9;
+  transform: scale(1.03);
+}
+
+
+
+/* El segundo botón (Histórico) solo necesita un poco menos de espacio entre ellos */
+.btn-historico + .btn-historico {
+  margin-top: 12px;      /* separación entre el primero y el segundo */
+}
+
+/* Separar el primer botón del ranking */
+.btn-historico:first-of-type {
+  margin-top: 35px;   /* 👉 Ajusta si lo quieres más o menos */
+}
+
+/* === Separación específica para el botón "Ver ranking mensual" === */
+#btnVerRankingMensual {
+  margin-top: 28px !important;   /* separación con las tarjetas */
+  margin-bottom: 10px;           /* pequeño hueco antes del botón Histórico */
+}
+
