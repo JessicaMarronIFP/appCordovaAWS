@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Crear Tarea</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/creartarea.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" /> <!-- ⭐ píldoras hogar/usuario -->
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Cabecera de la pantalla -->
+    <header>
+      <h1>Crear Nueva Tarea</h1>
+
+      <!-- ⭐ PÍLDORA DE HOGAR -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido">
+      <form id="formCrearTarea" class="formulario">
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required />
+        </div>
+
+        <div class="campo">
+          <label for="fechaLimite">Fecha Límite</label>
+          <input type="date" id="fechaLimite" name="fechaLimite" required />
+        </div>
+
+        <div class="campo">
+          <label for="prioridad">Prioridad</label>
+          <select id="prioridad" name="prioridad" required>
+            <option value="">— Seleccionar —</option>
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="puntuacion">Puntuación</label>
+          <input type="number" id="puntuacion" name="puntuacion" min="0" max="100" required />
+        </div>
+
+        <div class="campo">
+          <label for="usuario">Asignar a</label>
+          <!-- 👇 este input será transformado a <select> por creartarea.js -->
+          <input type="text" id="usuario" name="usuario" placeholder="Seleccionar..." required />
+        </div>
+
+        <button type="submit" class="btn">Crear Tarea</button>
+      </form>
+
+      <!-- Botón tarjeta a Tareas recurrentes -->
+      <a class="btn-recurrente" href="tareasrecurrentes.html">
+        <div class="icono">🔁</div>
+        <div class="texto">
+          <div class="titulo">Tareas recurrentes</div>
+          <div class="subtitulo">Crea reglas automáticas para tu hogar</div>
+        </div>
+      </a>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- ================= Logo (como en tus otras pantallas) ================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await fetch("logo.html").then(r => r.text());
+        const header = document.getElementById("site-header");
+        if (header) header.innerHTML = html;
+      } catch (e) {
+        console.warn("No se pudo cargar el logo:", e);
+      }
+    });
+  </script>
+
+  <!-- ================= Amplify ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ================= Auth + Topbar ================= -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    // Montar el topbar igual que en otras pantallas
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const resp = await fetch("topbar.html");
+        const html = await resp.text();
+        const mount = document.getElementById("site-topbar");
+        if (!mount) return;
+        mount.innerHTML = html;
+
+        const ready = () => typeof window.initTopbar === "function";
+        if (ready()) {
+          window.initTopbar(mount);
+        } else {
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (ready()) {
+              clearInterval(iv);
+              window.initTopbar(mount);
+            } else if (++tries > 80) {
+              clearInterval(iv);
+              console.warn("initTopbar no disponible");
+            }
+          }, 50);
+        }
+      } catch (e) {
+        console.error("Error montando topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ================= Píldora Hogar ================= -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ================= Lógica de crear tarea ================= -->
+  <script src="js/creartarea.js"></script>
+
+  <!-- ================= Junior ================= -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");  // o "mistareas.html"
+  </script>
+
+</body>
+</html>

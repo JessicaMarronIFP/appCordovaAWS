@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Preguntas Frecuentes – HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/faq.css">
+
+  
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <main class="contenido-principal">
+      <h2>Preguntas Frecuentes (FAQ)</h2>
+    
+      <details>
+        <summary>¿Cómo creo una nueva tarea?</summary>
+        <p>Ve a la sección <strong>Tareas</strong> y pulsa el botón “+”. Podrás asignarla a un miembro del hogar.</p>
+      </details>
+    
+      <details>
+        <summary>¿Cómo comparto mi hogar?</summary>
+        <p>En la sección <strong>Hogares</strong> puedes invitar a otros usuarios con su correo registrado.</p>
+      </details>
+    
+      <details>
+        <summary>¿Cómo recupero mi contraseña?</summary>
+        <p>En la pantalla de inicio selecciona “Olvidé mi contraseña o usuario”.</p>
+      </details>
+    
+      <details>
+        <summary>¿Qué hago si no se sincronizan mis datos?</summary>
+        <p>Comprueba tu conexión a internet. La app necesita conexión para sincronizar con el servidor AWS.</p>
+      </details>
+    
+      <!-- 🔹 BOTÓN VOLVER -->
+      <button class="btn-salir" onclick="window.history.back()">
+        Volver
+      </button>
+    </main>
+
+  </div>
+
+  <script>
+    fetch('logo.html').then(r=>r.text()).then(html=>document.getElementById('site-header').innerHTML=html);
+    fetch('topbar.html').then(r=>r.text()).then(html=>document.getElementById('site-topbar').innerHTML=html);
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Validación de tareas</title>
+
+  <!-- Estilos base del proyecto -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />
+
+  <!-- Estilos propios de esta pantalla -->
+  <link rel="stylesheet" href="css/validacion.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header (logo) -->
+    <div id="site-header" class="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <main class="contenedor" style="width:100%;">
+      <h1 class="page-title">Validación de tareas</h1>
+      <p class="page-sub">Solo administradores del hogar pueden validar tareas pendientes.</p>
+
+      <div id="homePill" class="info-pill">Hogar: —</div>
+
+
+      <div id="noAdmin" class="notice" style="display:none;">
+        <strong>Sin permisos:</strong> no eres administrador de este hogar.
+      </div>
+
+      <div id="state" class="state">Cargando tareas…</div>
+
+      <ul id="list" class="tlist"></ul>
+      <div id="empty" class="state" style="display:none;">No hay tareas <strong>pendientes</strong> para validar.</div>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- Toast (mensajes breves) -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ========== AMPLIFY (como en inicio.html) ========== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      if (!A) { console.error("aws-amplify no disponible"); return; }
+
+      const amplifyObj = (typeof A.configure === "function") ? A : A.Amplify;
+      if (!amplifyObj?.configure) { console.error("Amplify.configure no encontrado"); return; }
+
+      try {
+        amplifyObj.configure(window.aws_exports);
+      } catch (e) {
+        console.error("Error en Amplify.configure", e);
+        return;
+      }
+
+      const API  = A.API  || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+   <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+
+
+  <!-- Auth + Topbar -->
+  <script src="js/auth.js"></script>
+  <!-- ========== TOPBAR (HTML + lógica) ========== -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+
+<script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = A && (A.Auth || (A.Amplify && A.Amplify.Auth));
+
+      document.addEventListener('deviceready', check, false);
+      window.addEventListener('DOMContentLoaded', check);
+      async function check() {
+        try { await Auth.currentAuthenticatedUser(); }
+        catch { window.location.href = 'index.html'; }
+      }
+    })();
+  </script>
+
+
+
+  
+  <script src="js/comun.js"></script>
+
+  <!-- Lógica específica de esta pantalla -->
+  <script src="js/validacion.js"></script>
+
+  <!-- Redirección de juniors -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
+</body>
+</html>

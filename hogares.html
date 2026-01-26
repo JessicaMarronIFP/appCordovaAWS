@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Gestión de hogares</title>
+
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/hogares.css">
+  <link rel="stylesheet" href="css/topbar.css">
+
+
+ 
+</head>
+
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+
+    <!-- Contenido -->
+    <header>     <h1>Hogares</h1>    </header>
+
+
+<div class="hogares-actions">
+  <button onclick="window.location.href='crearhogar.html'">Crear hogar</button>
+  <button onclick="window.location.href='modificarhogar.html'">Modificar hogar</button>
+  <button onclick="window.location.href='eliminarhogar.html'">Eliminar hogar</button>
+  <button onclick="window.location.href='aceptar.html'">Aceptar invitación hogar</button>
+  <button onclick="window.location.href='invitar.html'">Crear invitación al hogar</button>
+</div>
+
+
+
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+
+  <!-- ================= Logo reutilizable ================= -->
+  <script>
+    (async () => {
+      try {
+        const html = await (await fetch('logo.html')).text();
+        const el = document.getElementById('site-header');
+        if (el) el.innerHTML = html;
+      } catch {}
+    })();
+  </script>
+
+
+  <!-- ================= Amplify (igual que en las otras páginas) ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
+
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+  <!-- ================= Topbar (JS sin defer) + montaje robusto ================= -->
+  <script src="js/topbar.js"></script>
+  <script>
+    (async function mountTopbar(){
+      try {
+        const html = await (await fetch('topbar.html')).text();
+        const mount = document.getElementById('site-topbar');
+        mount.innerHTML = html;
+
+
+        // Espera a que topbar.js haya definido initTopbar
+        const ready = () => typeof window.initTopbar === 'function';
+        if (ready()) {
+          window.initTopbar(mount);
+        } else {
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (ready()) { clearInterval(iv); window.initTopbar(mount); }
+            else if (++tries > 80) { clearInterval(iv); console.warn('initTopbar no disponible'); }
+          }, 50);
+        }
+      } catch (e) {
+        console.error('No se pudo montar el topbar:', e);
+      }
+    })();
+  </script>
+
+
+
+
+<script src="js/redirigirjunior.js"></script>
+<script>
+  redigirirJunior("inicio.html");  // o "mistareas.html" u otra
+</script>
+
+
+
+
+</body>
+</html>

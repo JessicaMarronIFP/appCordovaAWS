@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Tareas del Hogar</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/listartareas.css" />
+  <link rel="stylesheet" href="css/comun.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Cabecera -->
+    <header class="page-header">
+      <h1>Tareas del hogar</h1>
+      <div class="pill-stack">
+        <!-- Píldora Hogar -->
+        <div id="homePill" class="info-pill">Hogar: —</div>
+
+        <!-- Píldora Usuario -->
+        <div id="userPill" class="info-pill">Usuario: —</div>
+      </div>
+    </header>
+
+    <main class="contenido">
+
+      <!-- Controles -->
+      <div class="filtros-row">
+
+        <div class="filtro" id="filtroUsuario" hidden>
+          <label for="selAsignado">Asignado a</label>
+          <select id="selAsignado">
+            <option value="">— Cualquiera —</option>
+          </select>
+        </div>
+
+        <div class="filtro" id="filtroPrioridad" hidden>
+          <label for="selPrioridad">Prioridad</label>
+          <select id="selPrioridad">
+            <option value="">— Cualquiera —</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+
+        <div class="filtro">
+          <label for="selEstado">Estado</label>
+          <select id="selEstado">
+            <option value="">— Todos —</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+            <option value="caducada">Caducadas</option>
+          </select>
+        </div>
+
+        <div class="filtro" id="filtroCompletadas" hidden>
+          <label for="selRangoCompletadas">Rango (completadas)</label>
+          <select id="selRangoCompletadas">
+            <option value="semana" selected>Esta semana</option>
+            <option value="mes">Este mes</option>
+          </select>
+        </div>
+
+        <div class="filtro">
+          <label for="selOrden">Ordenar</label>
+          <select id="selOrden">
+            <option value="fecha_desc">Fecha (más recientes)</option>
+            <option value="fecha_asc">Fecha (más antiguas)</option>
+            <option value="prioridad_desc">Prioridad (alta→baja)</option>
+            <option value="prioridad_asc">Prioridad (baja→alta)</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Lista -->
+      <section id="lista" class="tareas-list">
+        <div class="empty">Selecciona un hogar en la barra superior…</div>
+      </section>
+
+      <a class="atras" href="tareas.html">Atrás</a>
+
+    </main>
+  </div>
+
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const html = await (await fetch('logo.html')).text();
+        document.getElementById('site-header').innerHTML = html;
+      } catch {}
+    });
+  </script>
+
+  <!-- Amplify -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- Auth + Topbar -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js"></script>
+  <script src="js/comun.js"></script>
+
+  <!-- Montar Topbar -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const mount = document.getElementById('site-topbar');
+        if (mount) {
+          const html = await fetch('topbar.html').then(r => r.text());
+          mount.innerHTML = html;
+
+          if (window.initTopbar) window.initTopbar(mount);
+          if (window.refreshTopbar) window.refreshTopbar(mount);
+
+          // ⭐ ACTIVAR actualización de la píldora de usuario
+          if (window.initUserPill) window.initUserPill();
+
+        }
+      } catch (e) {
+        console.warn('No se pudo montar el topbar:', e);
+      }
+    });
+  </script>
+
+  <!-- Lógica de Listado -->
+  <script src="js/listartareas.js"></script>
+
+</body>
+</html>

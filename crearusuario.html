@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+
+  <!-- Política CSP compatible con Cordova -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+
+  <!-- Adaptación móvil -->
+  <meta name="viewport"
+        content="initial-scale=1, width=device-width, viewport-fit=cover" />
+
+  <title>Crear usuario / junior</title>
+
+  <!-- ================================
+       ESTILOS BASE DEL PROYECTO
+     ================================ -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />   <!-- 🔵 Píldoras globales -->
+  <link rel="stylesheet" href="css/crearusuario.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ============================================================
+         LOGO (se inyecta dinámicamente)
+         ============================================================ -->
+    <div id="site-header"></div>
+
+    <!-- ============================================================
+         TOPBAR (selector de hogar, usuario, insignias…)
+         ============================================================ -->
+    <div id="site-topbar"></div>
+
+    <!-- ============================================================
+         TÍTULO PRINCIPAL
+         ============================================================ -->
+    <header>
+      <h1>Usuarios y perfiles</h1>
+    </header>
+
+    <!-- ============================================================
+         🔵 PÍLDORA DEL HOGAR (igual que el resto del proyecto)
+         ============================================================ -->
+    <div id="homePill"
+         class="info-pill"
+         style="margin:0 auto 20px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- ============================================================
+         SECCIÓN 1 — Crear Junior
+         ============================================================ -->
+    <section class="card" id="sec-junior">
+      <h2>Crear un perfil Junior <span class="badge">subperfil</span></h2>
+
+      <p class="muted">
+        Este perfil Junior estará vinculado a tu cuenta.
+      </p>
+
+      <form id="formJunior">
+
+        <label>Nombre del junior
+          <input id="juniorNombre"
+                 type="text"
+                 placeholder="p. ej. Lucas"
+                 required />
+        </label>
+
+        <!-- Aviso del hogar activo -->
+        <p class="muted" id="textoHogarActual">
+          El usuario Junior se creará como miembro del hogar actual:
+          <strong><span id="nombreHogarActual">cargando…</span></strong>
+        </p>
+
+        <div class="actions">
+          <button type="submit"
+                  class="btn primary"
+                  id="btnCrearJunior">Crear Junior</button>
+
+          <button type="button"
+                  class="btn"
+                  id="btnLimpiar">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="juniorMsg" class="center" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 2 — Cerrar sesión y crear cuenta nueva
+         ============================================================ -->
+    <section class="card" id="sec-logout">
+      <h2>Cerrar sesión y crear un usuario nuevo</h2>
+
+      <p class="muted">
+        Para crear un <strong>usuario completamente nuevo</strong>,
+        primero debes cerrar tu sesión actual.
+        Después podrás registrarte con otro correo electrónico.
+      </p>
+
+      <div class="actions">
+        <button class="btn danger" id="btnLogout">
+          Cerrar sesión y registrarme
+        </button>
+      </div>
+    </section>
+
+    <!-- Enlace atrás -->
+    <a class="atras" href="usuario.html">Atrás</a>
+  </div>
+
+
+  <!-- ============================================================
+       CARGA DEL LOGO
+       ============================================================ -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById("site-header").innerHTML = html;
+        });
+    });
+  </script>
+
+  <!-- ============================================================
+       AWS AMPLIFY — Autenticación + API
+       ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <script>
+    (function () {
+      // Configurar Amplify con aws-exports.js
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = A.configure ? A : A.Amplify;
+      AmplifyNS.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- ============================================================
+       TOPBAR — Montaje e inicialización
+       ============================================================ -->
+  <script src="js/topbar.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+
+      const mount = document.getElementById("site-topbar");
+
+      try {
+        const html = await fetch("topbar.html").then(r => r.text());
+        mount.innerHTML = html;
+
+        // Exponer getCurrentHome si el topbar aún no lo hizo
+        if (!window.getCurrentHome && window.currentHome)
+          window.getCurrentHome = window.currentHome;
+
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.refreshTopbar) window.refreshTopbar(mount);
+
+      } catch (e) {
+        console.warn("No se pudo montar el topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ============================================================
+       🔵 PÍLDORA DEL HOGAR (comun.js)
+       ============================================================ -->
+  <script src="js/comun.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+
+      // Actualizar aviso del nombre del hogar
+      const span = document.getElementById("nombreHogarActual");
+      const home = window.getCurrentHome?.();
+      if (span && home?.nombre) span.textContent = home.nombre;
+    });
+  </script>
+
+  <!-- ============================================================
+       LÓGICA DE ESTA PANTALLA
+       ============================================================ -->
+  <script src="js/crearusuario.js"></script>
+
+  <!-- Regla para perfiles Junior -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redirigirJunior("inicio.html");
+  </script>
+
+</body>
+</html>

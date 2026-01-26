@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Calendario</title>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/calendario.css">
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Logo -->
+  <div id="site-header"></div>
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+  
+
+  <!-- =======================
+       CONTENIDO DEL CALENDARIO
+       ======================= -->
+  <section class="cal">
+
+    <!-- Selector de vista -->
+    <div class="cal-views">
+      <button id="view-month" class="view-btn is-active">Mes</button>
+      <button id="view-week" class="view-btn">Semana</button>
+      <button id="view-day" class="view-btn">Día</button>
+    </div>
+
+    <!-- HEADER sin el nombre de hogar -->
+    <header class="cal-header">
+
+      <button class="nav-btn" id="prevPeriod" aria-label="Anterior">‹</button>
+
+      <div class="cal-title" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+
+        <!-- 🔹 TÍTULO DEL MES -->
+        <h1 id="calMonth">—</h1>
+      
+        <!-- 🔵 PILDORA DE HOGAR JUSTO DEBAJO DEL MES -->
+        <div id="homePill" class="info-pill">Hogar: —</div>
+      
+        <!-- 🔹 BOTÓN CREAR -->
+        <a class="btn-crear" id="btnCrearHeader" href="crearevento.html">Crear</a>
+      
+      </div>
+
+      <button class="nav-btn" id="nextPeriod" aria-label="Siguiente">›</button>
+
+    </header>
+
+    <!-- Leyenda -->
+    <div class="cal-legend" aria-hidden="true">
+      <span class="chip chip-publico"></span> Público
+      <span class="chip chip-privado"></span> Privado (mío)
+    </div>
+
+    <!-- Grid -->
+    <div class="cal-grid" id="calGrid" aria-live="polite"></div>
+
+    <!-- Sin eventos -->
+    <div id="emptyState" class="empty" hidden>
+      <img src="img/Calendario.png" alt="Calendario">
+      <p>No hay eventos para mostrar.</p>
+    </div>
+
+    <!-- Botón flotante -->
+    <a id="crearBtn" class="fab" href="crearevento.html" aria-label="Crear evento">＋</a>
+
+  </section>
+
+  <a class="atras" href="inicio.html">Atrás</a>
+
+</div>
+
+<!-- Logo -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    fetch('logo.html')
+      .then(r => r.text())
+      .then(html => { document.getElementById('site-header').innerHTML = html; })
+      .catch(console.error);
+  });
+</script>
+
+<!-- Amplify -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+<script>
+  (function () {
+    const A = window.aws_amplify?.default || window.aws_amplify;
+    if (!A) return;
+    const Amp = A.configure ? A : A.Amplify;
+    Amp.configure(window.aws_exports);
+    window.Auth = A.Auth || Amp.Auth;
+  })();
+</script>
+
+<!-- Topbar -->
+<script src="js/auth.js"></script>
+<script src="js/topbar.js"></script>
+
+<!-- Montaje topbar -->
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+
+  const mount = document.getElementById("site-topbar");
+  if (mount) {
+    const html = await fetch("topbar.html").then(r => r.text());
+    mount.innerHTML = html;
+    if (window.initTopbar) window.initTopbar(mount);
+    if (window.refreshTopbar) window.refreshTopbar(mount);
+  }
+});
+</script>
+
+<!-- Funciones globales -->
+<script src="js/comun.js"></script>
+
+<!-- Activación de píldora -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+window.addEventListener("homeChanged", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+</script>
+
+<!-- Calendario -->
+<script src="js/calendario.js" defer></script>
+
+</body>
+</html>

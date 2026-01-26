@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+
+  <!-- Política CSP para Cordova -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+
+  <!-- Adaptación móvil -->
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+
+  <title>Documentos</title>
+
+  <!-- ESTILOS DEL PROYECTO -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />
+  <link rel="stylesheet" href="css/documentos.css" />
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Logo -->
+  <div id="site-header"></div>
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+  <main class="contenido">
+
+    <!-- Cabecera -->
+    <header>
+      <h1 id="titulo">
+        <span class="icono">📁</span>
+        <span>¡Gestiona tus Documentos!</span>
+      </h1>
+      <p class="subtitulo">Sube, consulta o elimina archivos del hogar</p>
+    </header>
+
+    <!-- 🔵 Píldora del hogar -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- Carpetas -->
+    <section class="carpetas">
+      <button class="carpeta-card" data-mode="private">
+        <span class="carpeta-icono">🔒</span>
+        <span class="carpeta-titulo">Privados</span>
+        <span class="carpeta-desc">Solo tú</span>
+      </button>
+
+      <button class="carpeta-card" data-mode="shared">
+        <span class="carpeta-icono">👨‍👩‍👧</span>
+        <span class="carpeta-titulo">Compartidos</span>
+        <span class="carpeta-desc">Adultos del hogar</span>
+      </button>
+    </section>
+
+    <!-- Acciones -->
+    <section class="acciones">
+      <!-- Botón de subir -->
+      <button id="btnSubir" class="btn-primario" disabled>
+        Subir documento
+      </button>
+
+      <!-- Visibilidad DEBAJO del botón -->
+      <div class="visibilidad-group">
+        <label for="visibilidad" class="vis-label">Visibilidad</label>
+        <select id="visibilidad" class="vis-select" disabled>
+          <option value="private">Privado</option>
+          <option value="shared">Compartido</option>
+        </select>
+      </div>
+
+      <!-- Progreso -->
+      <span id="progress" class="progreso"></span>
+    </section>
+
+    <!-- Input real -->
+    <input id="filePicker" type="file" hidden />
+
+    <!-- Premium -->
+    <div id="documentosPremiumMsg" class="center mensaje-estado"></div>
+
+    <!-- Lista -->
+    <section id="listaDocumentos" class="lista-documentos">
+      <p id="empty" class="empty">Elige una carpeta para ver los documentos.</p>
+    </section>
+
+    <!-- Atrás -->
+    <a class="atras" href="inicio.html">Atrás</a>
+
+  </main>
+</div>
+
+
+<!-- =======================
+     LOGO
+======================= -->
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const html = await fetch("logo.html").then(r => r.text());
+    document.getElementById("site-header").innerHTML = html;
+  } catch (e) {}
+});
+</script>
+
+
+<!-- =======================
+     AMPLIFY + CONFIG
+======================= -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+
+<script>
+(function () {
+  const Amplify = window.aws_amplify?.default || window.aws_amplify;
+
+  // Config base generada por Amplify
+  Amplify.configure(window.aws_exports);
+
+  // Config extra para S3 / Identity Pool
+  Amplify.configure({
+    Auth: {
+      region: window.aws_exports.aws_cognito_region,
+      userPoolId: window.aws_exports.aws_user_pools_id,
+      userPoolWebClientId: window.aws_exports.aws_user_pools_web_client_id,
+      identityPoolId: "eu-west-1:2e48a176-a3fc-4580-8928-807da4f70333"
+    },
+    Storage: {
+      AWSS3: {
+        bucket: "hometaskmanager-documents",
+        region: "eu-west-1"
+      }
+    }
+  });
+})();
+</script>
+
+<!-- 🔵 CARGA DE CREDENCIALES S3 -->
+<script>
+(async () => {
+  try {
+    await aws_amplify.Auth.currentAuthenticatedUser();
+    await aws_amplify.Auth.currentCredentials();
+  } catch {}
+})();
+</script>
+
+
+<!-- =======================
+     TOPBAR
+======================= -->
+<script src="js/auth.js"></script>
+<script src="js/topbar.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try { await (window.Auth?.currentSession?.()); } catch {}
+
+  const mount = document.getElementById("site-topbar");
+
+  try {
+    const html = await fetch("topbar.html").then(r => r.text());
+    mount.innerHTML = html;
+    if (window.initTopbar) window.initTopbar(mount);
+    if (window.refreshTopbar) window.refreshTopbar(mount);
+  } catch {}
+});
+</script>
+
+
+<!-- 🔵 Píldora del hogar -->
+<script src="js/comun.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+window.addEventListener("homeChanged", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+</script>
+
+<!-- Notificación premium -->
+<script src="js/premiumnotificacion.js"></script>
+
+<!-- Lógica principal -->
+<script src="js/documentos.js" defer></script>
+
+<!-- Junior -->
+<script src="js/redirigirjunior.js"></script>
+<script>
+  redigirirJunior("inicio.html");
+</script>
+
+</body>
+</html>

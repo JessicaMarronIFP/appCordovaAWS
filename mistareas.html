@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Mis tareas</title>
+
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/mistareas.css">
+  <!-- Píldoras (usuario) -->
+  <link rel="stylesheet" href="css/comun.css">
+</head>
+
+
+<body>
+  <div class="app">
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+
+    <!-- Topbar (hogares / usuario / insignias) -->
+    <div id="site-topbar"></div>
+
+
+    <!-- Cabecera de la pantalla -->
+    <header>
+      <h1>Mis tareas</h1>
+
+
+      <!-- ✅ SOLO PÍLDORA USUARIO -->
+      <div id="userPill" class="info-pill">Usuario: —</div>
+    </header>
+
+
+   
+
+
+    <div id="contenedorTareas"></div>
+
+
+    <a class="atras" href="tareas.html">Atrás</a>
+  </div>
+
+
+  <div id="toast" class="toast" role="status"></div>
+
+
+  <!-- ================== Logo ================== -->
+  <script>
+    (async () => {
+      try {
+        const html = await (await fetch('logo.html')).text();
+        document.getElementById('site-header').innerHTML = html;
+      } catch {}
+    })();
+  </script>
+
+
+  <!-- ================== Amplify ================== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
+
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+  <!-- ================== Auth + Topbar ================== -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js"></script>
+  <script>
+    (async function mountTopbar(){
+      try {
+        const html = await (await fetch('topbar.html')).text();
+        const mount = document.getElementById('site-topbar');
+        mount.innerHTML = html;
+
+
+        const ready = () => typeof window.initTopbar === 'function';
+        if (ready()) {
+          window.initTopbar(mount);
+        } else {
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (ready()) {
+              clearInterval(iv);
+              window.initTopbar(mount);
+            } else if (++tries > 80) {
+              clearInterval(iv);
+            }
+          }, 50);
+        }
+      } catch(e){
+        console.error('Topbar error:', e);
+      }
+    })();
+  </script>
+
+
+  <!-- ================== Píldora Usuario ================== -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initUserPill) window.initUserPill();
+    });
+
+
+    window.addEventListener("profileChanged", () => {
+      if (window.initUserPill) window.initUserPill();
+    });
+  </script>
+
+
+  <!-- ================== Lógica propia de la pantalla ================== -->
+  <script src="js/mistareas.js"></script>
+
+
+</body>
+</html>

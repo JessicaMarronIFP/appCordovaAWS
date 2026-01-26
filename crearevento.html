@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Política CSP básica compatible con Cordova -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+
+  <!-- Adaptación a pantallas móviles -->
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+
+  <title>Crear evento</title>
+
+  <!-- ================================
+       ESTILOS BASE DEL PROYECTO
+     ================================ -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/calendario.css">
+  <link rel="stylesheet" href="css/crearevento.css">
+
+  <!-- Píldoras y estilos globales -->
+  <link rel="stylesheet" href="css/comun.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ============================================================
+         LOGO — cargado dinámicamente desde logo.html
+         ============================================================ -->
+    <div id="site-header"></div>
+
+    <!-- ============================================================
+         TOPBAR — selector de hogar, usuario, insignias, logout…
+         Se carga de topbar.html y se inicializa vía initTopbar().
+         ============================================================ -->
+    <div id="site-topbar"></div>
+
+    <!-- ============================================================
+         FORMULARIO DE CREACIÓN DE EVENTOS
+         ============================================================ -->
+    <section class="form-wrap">
+
+      <!-- Título centrado -->
+      <h1 style="text-align:center;">Nuevo evento</h1>
+
+      <!-- ========================================================
+           PÍLDORA DEL HOGAR — se actualiza con initHomePill()
+           ======================================================== -->
+      <div id="homePill" class="info-pill" style="margin:0 auto 16px; text-align:center;">
+        Hogar: —
+      </div>
+
+      <!-- ========================================================
+           FORMULARIO PRINCIPAL
+           ======================================================== -->
+      <form id="eventoForm">
+
+        <!-- Título del evento -->
+        <label>Título
+          <input id="titulo" required maxlength="100">
+        </label>
+
+        <!-- Descripción opcional -->
+        <label>Descripción
+          <textarea id="descripcion" rows="3"></textarea>
+        </label>
+
+        <!-- Inicio y fin del evento -->
+        <div class="row">
+          <label>Inicio
+            <input id="inicio" type="datetime-local" required>
+          </label>
+
+          <label>Fin
+            <input id="fin" type="datetime-local" required>
+          </label>
+        </div>
+
+        <!-- Todo el día -->
+        <label class="check">
+          <input id="todoElDia" type="checkbox"> Todo el día
+        </label>
+
+
+
+        <!-- Visibilidad del evento -->
+        <label>Visibilidad
+          <select id="visibilidad">
+            <option value="publico">Público (todos en el hogar)</option>
+            <option value="privado">Privado (solo yo)</option>
+          </select>
+          <small id="visNota" class="muted"></small>
+        </label>
+
+        <!-- Botones -->
+        <div class="actions">
+          <button type="submit" class="primary">Crear</button>
+          <button type="button" class="btn-secondary" onclick="location.href='calendario.html'">
+            Cancelar
+          </button>
+        </div>
+
+        <!-- Mensajes del sistema -->
+        <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Botón Atrás -->
+    <a class="atras" href="calendario.html">Atrás</a>
+
+  </div> <!-- /app -->
+
+  <!-- ============================================================
+       CARGA DEL LOGO
+       ============================================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r=>r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; });
+    });
+  </script>
+
+  <!-- ============================================================
+       AWS AMPLIFY — CONFIGURACIÓN DE AUTENTICACIÓN Y API
+       ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+
+  <script>
+    /*
+      Configura Amplify y añade las cabeceras JWT en cada llamada GraphQL.
+      Esta configuración asegura:
+      - Autenticación mediante Cognito
+      - Autorización correcta para AppSync
+    */
+    (function(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = (typeof A?.configure === "function") ? A : A?.Amplify;
+
+      if (amplifyObj?.configure) amplifyObj.configure(window.aws_exports);
+
+      const API  = A.API  || amplifyObj?.API;
+      const Auth = A.Auth || amplifyObj?.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ============================================================
+       TOPBAR — carga + inicialización
+       ============================================================ -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r=>r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        });
+    });
+  </script>
+
+  <!-- ============================================================
+       PÍLDORA DEL HOGAR (funciones globales)
+       ============================================================ -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ============================================================
+       LÓGICA PRINCIPAL DE ESTA PANTALLA
+       ============================================================ -->
+  <script src="js/crearevento.js" defer></script>
+
+</body>
+</html>

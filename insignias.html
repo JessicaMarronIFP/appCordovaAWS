@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Insignias</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/insignias.css" />
+
+
+  
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Mis Insignias</h1>
+      <p class="subtitulo">Desbloquea logros completando tareas y canjeando recompensas.</p>
+    </header>
+
+    <!-- Contenedor dinámico de insignias (lo llena insignias.js) -->
+    <section class="tabla-logros" id="tablaInsignias"></section>
+
+    <!-- Botón Atrás -->
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+  <!-- ================== Amplify ================== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- ================== Auth + Topbar ================== -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const [logoResp, topbarResp] = await Promise.all([
+          fetch("logo.html"),
+          fetch("topbar.html")
+        ]);
+        document.getElementById("site-header").innerHTML = await logoResp.text();
+        document.getElementById("site-topbar").innerHTML = await topbarResp.text();
+        if (window.initTopbar) window.initTopbar(document.getElementById("site-topbar"));
+      } catch (e) {
+        console.error("Error cargando logo o topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ================== Lógica dinámica de insignias ================== -->
+  <!-- Este script es el único que debe generar la tabla de logros -->
+  <script src="js/insignias.js" defer></script>
+
+</body>
+</html>

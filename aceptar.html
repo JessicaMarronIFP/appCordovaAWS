@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aceptar invitación</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/aceptar.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LOGO -->
+  <div id="site-header"></div>
+
+  <!-- TOPBAR -->
+  <div id="site-topbar"></div>
+
+  <main>
+    <h2>Invitación a un hogar</h2>
+    <div id="status">Cargando invitación...</div>
+
+    <div id="inviteBox" class="box" hidden>
+      <p>Has sido invitado a unirte al hogar:</p>
+      <h3 id="homeName"></h3>
+      <p>Rol asignado: <strong id="roleName"></strong></p>
+      <p class="muted" style="display: none;">Invitado: <strong id="invitedEmail"></strong></p>
+
+      <div class="box inner-box" style="display: none;">
+        <div class="muted">Enlace de invitación</div>
+        <div class="linkRow">
+          <a id="selfLink" href="#" target="_blank"></a>
+          <button id="btnCopy" type="button">Copiar enlace</button>
+          <button id="btnShare" type="button">Compartir</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnAceptar">Unirme al hogar</button>
+      </div>
+    </div>
+      <!-- Enlace atrás -->
+      <a class="atras" href="#" onclick="history.back(); return false;">Atrás</a>
+
+    
+  </main>
+
+</div>
+
+<!-- Amplify -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+
+<script src="js/index.js"></script>
+
+
+<!-- Topbar -->
+<script src="js/topbar.js" defer></script>
+
+<!-- Lógica -->
+<script src="js/aceptar.js"></script>
+
+</body>
+</html>

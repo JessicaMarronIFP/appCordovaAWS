@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Agregar Ingreso</title>
+
+  <!-- ================================
+       🔹 CSS GLOBAL DEL PROYECTO
+     ================================ -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" /> <!-- Necesario para la píldora -->
+  <link rel="stylesheet" href="css/agregarmovimiento.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Logo dinámico -->
+    <div id="site-header"></div>
+
+    <!-- Topbar dinámico -->
+    <div id="site-topbar"></div>
+
+    <main class="container">
+
+      <h1>Agregar Ingreso</h1>
+
+      <!-- 🔹 Píldora del hogar (se rellenará automáticamente) -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
+
+      <!-- ================================
+           FORMULARIO PRINCIPAL
+         ================================ -->
+      <form id="formIngreso" class="formulario">
+
+        <div class="campo">
+          <label for="mes">Mes</label>
+          <input type="month" id="mes" name="mes" required />
+          <p class="help">Este ingreso contará para el mes seleccionado.</p>
+        </div>
+
+        <div class="campo">
+          <label for="cantidad">Cantidad (€)</label>
+          <input type="number" id="cantidad" name="cantidad" step="0.01" min="0" inputmode="decimal" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción (opcional)</label>
+          <input type="text" id="descripcion" name="descripcion" maxlength="120" placeholder="Ej: Nómina, devolución, etc." />
+        </div>
+
+        <button type="submit" class="btn">Guardar</button>
+      </form>
+
+      <a class="atras" href="presupuestos.html">Atrás</a>
+
+    </main>
+  </div>
+
+  <!-- ======================================================
+       🔹 CARGA DEL LOGO
+     ====================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const html = await fetch('logo.html').then(r => r.text());
+        document.getElementById('site-header').innerHTML = html;
+      } catch {}
+    });
+  </script>
+
+  <!-- ======================================================
+       🔹 AWS AMPLIFY + CONFIG
+     ====================================================== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = A.configure ? A : A.Amplify;
+      AmplifyNS.configure(window.aws_exports);
+      window.Auth = A.Auth || AmplifyNS.Auth;
+    })();
+  </script>
+
+  <!-- ======================================================
+       🔹 AUTH + TOPBAR (sin defer)
+     ====================================================== -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js"></script>
+
+  <!-- ======================================================
+       🔹 MONTAJE OFICIAL DEL TOPBAR (sin errores)
+       Garantiza que:
+       ✔ initTopbar existe
+       ✔ refreshTopbar se dispara
+       ✔ homeChanged se emite
+       ✔ El hogar aparece sin F5
+     ====================================================== -->
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      await (window.Auth?.currentSession?.() || Promise.resolve());
+    } catch {}
+
+    const mount = document.getElementById("site-topbar");
+
+    if (mount) {
+      try {
+        const html = await fetch("topbar.html").then(r => r.text());
+        mount.innerHTML = html;
+
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.refreshTopbar) window.refreshTopbar(mount);
+
+      } catch (e) {
+        console.warn("Topbar no montado:", e);
+      }
+    }
+  });
+  </script>
+
+  <!-- ======================================================
+       🔹 FUNCIONES GLOBALES (initHomePill, getCurrentHome…)
+     ====================================================== -->
+  <script src="js/comun.js"></script>
+
+  <!-- ======================================================
+       🔹 LÓGICA DE ESTA PANTALLA
+     ====================================================== -->
+  <script src="js/agregaringreso.js" defer></script>
+
+  <!-- ======================================================
+       🔹 ACTIVAR PÍLDORA DEL HOGAR (SIN F5)
+     ====================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+</body>
+</html>

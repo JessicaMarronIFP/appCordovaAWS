@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Modificar recompensa</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/modificarrecompensa.css" />
+
+  
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- Título principal -->
+    <header>
+      <h1>Modificar recompensa</h1>
+      <p class="subtitulo">Aquí ves las recompensas <b>activas</b> de tu hogar y puedes editarlas.</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido container">
+      <form id="formModificarRecompensa" class="formulario card">
+        <div class="campo">
+          <label for="recompensa">Recompensa activa</label>
+          <select id="recompensa" required>
+            <option value="">— Selecciona —</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Ej. Día libre de tareas" required />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" placeholder="Actualiza la descripción..." rows="3" required></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="puntos">Puntos necesarios</label>
+          <input type="number" id="puntos" min="1" step="1" placeholder="Ej. 200" required />
+        </div>
+
+        <div class="campo">
+          <label for="fechaExpiracion">Fecha de expiración (opcional)</label>
+          <input type="date" id="fechaExpiracion" />
+        </div>
+
+        <div class="campo">
+          <label for="politicaUso">Política de uso</label>
+          <select id="politicaUso" required>
+            <option value="PERMANENTE">Siempre activa</option>
+            <option value="UN_USO">Se elimina al canjear</option>
+          </select>
+        </div>
+
+        <div class="campo inline">
+          <label class="checkbox">
+            <input type="checkbox" id="activa" checked />
+            <span>Activa</span>
+          </label>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn">Guardar cambios</button>
+          <button id="toggleEstado" type="button" class="btn secundario">Desactivar</button>
+        </div>
+      </form>
+
+      <a class="atras" href="gestionrecompensas.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- ================== Amplify ================== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- ================== Auth + Topbar ================== -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const [logoResp, topbarResp] = await Promise.all([
+          fetch("logo.html"),
+          fetch("topbar.html")
+        ]);
+        document.getElementById("site-header").innerHTML = await logoResp.text();
+        document.getElementById("site-topbar").innerHTML = await topbarResp.text();
+        if (window.initTopbar) {
+          window.initTopbar(document.getElementById("site-topbar"));
+        }
+      } catch (e) {
+        console.error("Error cargando logo o topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ================== LÓGICA (archivo separado) ================== -->
+  <script src="js/modificarrecompensa.js" defer></script>
+
+  <!-- Redirección si es junior -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");  // o "mistareas.html" u otra
+  </script>
+</body>
+</html>

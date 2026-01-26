@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Ranking mensual</title>
+
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/rankingmensual.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />              <!-- píldoras -->
+  <link rel="stylesheet" href="css/premiumnotificacion.css" /> <!-- tarjeta premium -->
+</head>
+
+
+<body>
+<div class="app">
+
+
+  <!-- Logo -->
+  <div id="site-header"></div>
+
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+
+  <!-- ========================== -->
+  <!-- Cabecera con píldora hogar -->
+  <!-- ========================== -->
+  <header>
+    <h1>Ranking mensual</h1>
+
+
+    <div id="homePill" class="info-pill">Hogar: —</div>
+
+
+    <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
+  </header>
+
+
+  <!-- TARJETA: MI PUNTUACIÓN -->
+  <section class="tarjeta tarjeta--mi-puntuacion">
+    <h2>Tu puntuación (mes actual)</h2>
+
+
+    <div class="mi-puntuacion-card">
+      <span class="icon-medal" aria-hidden="true">🏆</span>
+      <span id="miPuntuacion" class="mi-puntuacion-num">0</span>
+      <span class="mi-puntuacion-pts">pts</span>
+    </div>
+  </section>
+
+
+  <!-- TARJETA: RANKING -->
+  <section class="tarjeta tarjeta--ranking">
+    <div class="tarjeta__header">
+      <h2>Ranking del hogar</h2>
+      <div id="rangoFechas" class="subtitulo"></div>
+    </div>
+
+
+    <div id="state" class="estado" style="display:none;">Cargando ranking…</div>
+
+
+    <ul id="rankingLista" class="ranking-lista"></ul>
+  </section>
+
+
+  <!-- Botón para ir al ranking semanal -->
+<button id="btnSemanal" class="boton-historico-premium">Ver ranking semanal</button>
+
+
+
+
+  <!-- BOTÓN PREMIUM  -->
+  <!--  Botón Histórico  -->
+  <button id="btnHistoricoMensual" class="boton-historico-premium">
+
+
+    Histórico
+  </button>
+
+
+  <!-- Contenedor donde se pinta la tarjeta premium -->
+  <div id="rankingMensualPremiumMsg" class="center mensaje-estado"></div>
+
+
+  <a class="atras" href="rankingprincipal.html">Atrás</a>
+</div>
+
+
+
+
+<!-- ================= LOGO ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("logo.html")
+    .then(r => r.text())
+    .then(html => { document.getElementById("site-header").innerHTML = html; })
+    .catch(console.error);
+});
+</script>
+
+
+<!-- ================= AMPLIFY ================= -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+<script>
+(function () {
+  const A = window.aws_amplify?.default || window.aws_amplify;
+  const amplifyObj = typeof A?.configure === "function" ? A : A.Amplify;
+  if (amplifyObj?.configure) amplifyObj.configure(window.aws_exports);
+})();
+</script>
+
+
+<!-- ================= TOPBAR ================= -->
+<script src="js/auth.js"></script>
+<script src="js/topbar.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const html = await fetch("topbar.html").then(r => r.text());
+    const mount = document.getElementById("site-topbar");
+    mount.innerHTML = html;
+    if (window.initTopbar) window.initTopbar(mount);
+  } catch(e){ console.warn(e); }
+});
+</script>
+
+
+<!-- ================= PÍLDORAS (HOGAR) ================= -->
+<script src="js/comun.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+window.addEventListener("homeChanged", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+</script>
+
+
+<!-- ================= PREMIUM  ================= -->
+<script src="js/premiumnotificacion.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("btnHistoricoMensual");
+  if (btn && typeof actualizarPremium === "function") {
+    btn.addEventListener("click", () => {
+      actualizarPremium("rankingMensualPremiumMsg");
+    });
+  }
+});
+</script>
+
+
+
+
+<!-- ================= LÓGICA RANKING (JS NUEVO) ================= -->
+<script src="js/rankingmensual.js"></script>
+
+
+</body>
+</html>

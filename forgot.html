@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <title>Recuperar contraseña</title>
+
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/forgot.css">
+
+  <style>body:not(.ready) .app{visibility:hidden}</style>
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+
+    <div class="forgot-container">
+
+      <h2>Recuperar contraseña</h2>
+      <p>Introduce tu email y te enviaremos un código para restablecer tu contraseña.</p>
+
+      <form id="formForgot" novalidate>
+        <label for="email">Email:
+          <input id="email" type="email" placeholder="tu@correo.com" required autocomplete="email">
+        </label>
+        <button type="submit" class="botonIniciar">Enviar código</button>
+      </form>
+
+      <a class="atras" href="index.html">Volver</a>
+
+    </div> <!-- FIN forgot-container -->
+  </div> <!-- FIN app -->
+
+  <script src="cordova.js"></script>
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const ready = () => document.body.classList.add('ready');
+
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => document.getElementById('site-header').innerHTML = html);
+
+      const Amplify = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = Amplify?.Auth;
+
+      async function gate() {
+        try {
+          await Auth.currentAuthenticatedUser();
+          location.href = 'inicio.html';
+        } finally {
+          ready();
+        }
+      }
+
+      document.addEventListener('deviceready', gate);
+      window.addEventListener('DOMContentLoaded', gate);
+
+      document.getElementById('formForgot').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        if (!email) return alert('Escribe tu email.');
+
+        try {
+          await Auth.forgotPassword(email);
+          alert('Te hemos enviado un código a tu correo.');
+          location.href = 'reset.html?email=' + encodeURIComponent(email);
+        } catch (err) {
+          if (err?.code === 'UserNotFoundException') alert('No existe ese usuario. Revisa el email o regístrate.');
+          else if (err?.code === 'LimitExceededException') alert('Demasiados intentos. Espera unos minutos.');
+          else alert(err?.message || 'No se pudo iniciar la recuperación.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

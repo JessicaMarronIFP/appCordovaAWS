@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Ranking semanal</title>
+
+  <!-- Estilos (mismas rutas del proyecto) -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/rankingsemanal.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" /> <!--  AÑADIDO: píldoras -->
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
+
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable -->
+    <div id="site-header"></div>
+
+    <!-- Topbar (hogar/usuario) -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header>
+      <h1>Ranking semanal</h1>
+    
+      <!--  PÍLDORA HOGAR -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
+         
+    </header>
+
+    <section class="tarjeta tarjeta--mi-puntuacion">
+      <h2>Tu puntuación (semana actual)</h2>
+      <div class="mi-puntuacion-card">
+        <span class="icon-medal" aria-hidden="true">🏆</span>
+        <span id="miPuntuacion" class="mi-puntuacion-num">0</span>
+        <span class="mi-puntuacion-pts">pts</span>
+      </div>
+    </section>
+
+    <section class="tarjeta tarjeta--ranking">
+      <div class="tarjeta__header">
+        <h2>Ranking del hogar</h2>
+        <div class="subtitulo" id="rangoFechas"></div>
+      </div>
+
+      <div id="state" class="estado" style="display:none;">Cargando ranking…</div>
+      <ul id="rankingLista" class="ranking-lista"></ul>
+    </section>
+
+    <button id="btnVerRankingMensual" class="boton-principal">
+      Ver ranking mensual
+    </button>
+
+    <div class="premium-estadisticas-container">
+      <button id="btnRankingPremium" class="boton-principal">
+        Histórico
+      </button>
+    </div>
+
+    <div id="rankingPremiumMsg" class="center mensaje-estado"></div>
+
+    <a class="atras" href="rankingprincipal.html">Atrás</a>
+  </div>
+
+  <!-- ============ Amplify  ============ -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = typeof A?.configure === "function" ? A : A?.Amplify;
+      if (amplifyObj?.configure) {
+        try { amplifyObj.configure(window.aws_exports); } catch (e) { console.error("Amplify.configure", e); }
+      }
+      const API = A.API || amplifyObj?.API;
+      const Auth = A.Auth || amplifyObj?.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          },
+        });
+      }
+
+      if (!window.gql && API?.graphql) {
+        window.gql = async (query, variables) => {
+          const res = await API.graphql({ query, variables, authMode: "AMAZON_COGNITO_USER_POOLS" });
+          return res?.data || res;
+        };
+      }
+    })();
+  </script>
+
+  <!-- ============ Topbar  ============ -->
+  <script src="js/topbar.js" defer></script>
+  <script src="js/comun.js"></script> <!-- ✅ AÑADIDO: lógica de la píldora -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+    </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("topbar.html")
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById("site-topbar");
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ============ Logo  ============ -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then(r => r.text())
+        .then(html => {
+          const el = document.getElementById("site-header");
+          if (el) el.innerHTML = html;
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ============ Guardia de autenticación ============ -->
+  <script src="js/auth.js"></script>
+
+  <!-- ============ Mensaje Premium ============ -->
+  <script src="js/premiumnotificacion.js"></script>
+  <script>
+    // ============================================================
+    // BOTÓN HISTÓRICO (PREMIUM) → pinta la tarjeta azul
+    // ============================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("btnRankingPremium");
+      if (btn && typeof actualizarPremium === "function") {
+        btn.addEventListener("click", () => {
+          actualizarPremium("rankingPremiumMsg");
+        });
+      }
+    });
+  </script>
+  
+
+  <!-- Ir desde Ranking semanal a Ranking mensual -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnMensual = document.getElementById("btnVerRankingMensual");
+      if (btnMensual) {
+        btnMensual.addEventListener("click", () => {
+          window.location.href = "rankingmensual.html";
+        });
+      }
+    });
+  </script>
+
+  <!-- LÓGICA RANKING SEMANAL -->
+  <script src="js/rankingsemanal.js"></script>
+</body>
+</html>

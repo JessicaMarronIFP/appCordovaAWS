@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Tareas Recurrentes</title>
+
+  <!-- Estilos reutilizados -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/creartarea.css" />
+  <link rel="stylesheet" href="css/tareasrecurrentes.css" />
+
+  <!-- ⭐ Necesario para la píldora hogar -->
+  <link rel="stylesheet" href="css/comun.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+    <header class="container">
+      <h1>🔁 Tareas Recurrentes</h1>
+
+      <!-- ⭐ PÍLDORA HOGAR -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
+
+      <p>Programa tareas reutilizables.</p>
+    </header>
+
+    <main class="container">
+      <section class="card" id="crear">
+        <h2>Crear / Editar regla recurrente</h2>
+
+        <form id="formRegla" class="grid grid-3" autocomplete="off">
+          <div class="campo">
+            <label for="titulo">Título de la tarea</label>
+            <input id="titulo" name="titulo" required />
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <input id="descripcion" name="descripcion" />
+          </div>
+
+          <div class="campo">
+            <label for="asignado">Asignar a</label>
+            <select id="asignado" name="asignado" required>
+              <option value="">Cargando…</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo de recurrencia</label>
+            <select id="tipo" name="tipo" required>
+              <option value="semanal">Semanal</option>
+              <option value="diaria">Diaria</option>
+              <option value="mensual">Mensual</option>
+            </select>
+          </div>
+
+          <!-- Solo SEMANAL -->
+          <div class="campo" id="wrapDiasSemana">
+            <label>Días de la semana (para semanal)</label>
+            <div class="dias" id="diasSemana">
+              <label><input type="checkbox" value="1"><span>L</span></label>
+              <label><input type="checkbox" value="2"><span>M</span></label>
+              <label><input type="checkbox" value="3"><span>X</span></label>
+              <label><input type="checkbox" value="4"><span>J</span></label>
+              <label><input type="checkbox" value="5"><span>V</span></label>
+              <label><input type="checkbox" value="6"><span>S</span></label>
+              <label><input type="checkbox" value="0"><span>D</span></label>
+            </div>
+          </div>
+
+          <!-- Solo MENSUAL -->
+          <div class="campo" id="wrapDiaMes" style="display:none">
+            <label for="diaMes">Día del mes (para mensual)</label>
+            <input id="diaMes" name="diaMes" type="number" min="1" max="31" placeholder="1..31" />
+          </div>
+
+          <div class="campo">
+            <label for="fechaInicio">Fecha inicio</label>
+            <input id="fechaInicio" name="fechaInicio" type="date" required />
+          </div>
+
+          <!-- Para Semanal/Mensual -->
+          <div class="campo" id="wrapCaducaDias" style="display:none">
+            <label for="caducaDias">Caduca en (días)</label>
+            <input id="caducaDias" name="caducaDias" type="number" min="1" placeholder="Ej: 7" />
+          </div>
+
+          <!-- Prioridad -->
+          <div class="campo">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="puntosOverride">Puntos</label>
+            <input id="puntosOverride" name="puntosOverride" type="number" min="0" required/>
+          </div>
+
+          <div class="fila">
+            <label class="switch">
+              <input id="activa" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+            <span>Activa</span>
+          </div>
+
+          <div class="right">
+            <input type="hidden" id="reglaId" />
+            <button type="button" class="btn btn-ghost" id="cancelarEdicion" style="display:none">Cancelar</button>
+            <button type="submit" class="btn" id="btnGuardar">Guardar regla</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="disparador">
+        <div class="fila" style="justify-content: space-between; align-items: start;">
+          <div>
+            <h2>Disparador</h2>
+            <p class="muted small">Crea las tareas correspondientes a <strong>hoy</strong> según las reglas activas. </p>
+          </div>
+          <div class="fila" style="gap:.5rem;">
+            <button class="btn" id="btnRun">Ejecutar ahora</button>
+            
+          </div>
+        </div>
+        <!-- Resumen bonito -->
+<div id="runSummary" class="run-summary">
+  <div class="run-summary__top">
+    <div class="run-summary__title">Listo ✅</div>
+    <div class="run-summary__meta" id="runMeta">Aún no se ha ejecutado hoy</div>
+  </div>
+
+  <div class="run-summary__stats">
+    <div class="stat">
+      <div class="stat__num" id="statCreadas">0</div>
+      <div class="stat__label">Creadas</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num" id="statOmitidas">0</div>
+      <div class="stat__label">Omitidas</div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-ghost" id="btnToggleLog" aria-expanded="false">
+    Ver detalles
+  </button>
+
+  <!-- Log completo (oculto por defecto) -->
+  <pre id="log" class="mono run-log" hidden>Listo.</pre>
+</div>
+
+      </section>
+
+      <section class="card" id="lista">
+        <h2>Reglas del hogar</h2>
+        <div class="list" id="reglas"></div>
+      </section>
+
+      <a class="atras" href="creartarea.html">Atrás</a>
+    </main>
+  </div>
+
+  <!-- (Opcional) root para toast -->
+  <div id="toastRoot"></div>
+
+  <!-- ================= Amplify ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- ================= Auth + Topbar ================= -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  
+
+
+  <!-- Logo -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await fetch("logo.html").then(r => r.text());
+        document.getElementById("site-header").innerHTML = html;
+      } catch (e) { console.warn("No se pudo cargar el logo:", e); }
+    });
+  </script>
+
+  <!-- ⭐ Píldora hogar -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- Lógica propia -->
+  <script src="js/tareasrecurrentes.js"></script>
+
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <title>Modificar mi usuario</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />
+  <link rel="stylesheet" href="css/modificarusuario.css" />
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
+
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Header reutilizable (logo) -->
+  <div id="site-header"></div>
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+  <header>
+    <h1>Modificar mi usuario</h1>
+    <div id="userPill" class="badge-user">Usuario: —</div>
+  </header>
+
+  <!-- Botones para elegir qué sección ver -->
+  <div class="mod-user-toggle">
+    <button type="button" id="btnMostrarAvatar" class="tab-btn">
+      Cambiar avatar
+    </button>
+    <button type="button" id="btnMostrarNombre" class="tab-btn">
+      Cambiar nombre de usuario
+    </button>
+  </div>
+
+  <!-- SECCIÓN: Cambiar nombre de usuario -->
+  <section class="card" id="seccionNombre">
+    <h2>Nombre de usuario</h2>
+    <p class="muted">Modifica el nombre del usuario que tienes activo en la barra superior.</p>
+
+    <label for="nombreUsuarioInput">Nombre</label>
+    <input
+      id="nombreUsuarioInput"
+      type="text"
+      placeholder="Escribe tu nombre"
+      autocomplete="off"
+    />
+
+    <button id="guardarNombreBtn" type="button" class="btn-actualizar-nombre">
+      Actualizar nombre
+    </button>
+
+    <div id="nombreMsg" class="center" style="margin-top:10px;"></div>
+  </section>
+
+  <!-- SECCIÓN: Avatar -->
+  <section class="card" id="seccionAvatar">
+    <h2>Avatar</h2>
+    <p class="muted">Elige un avatar para el usuario que tienes activo en la barra superior.</p>
+
+    <label for="categoriaAvatar">Tipo de avatar</label>
+    <select id="categoriaAvatar">
+      <option value="mujer">Mujer</option>
+      <option value="hombre">Hombre</option>
+      <option value="ninia">Niña</option>
+      <option value="ninio">Niño</option>
+      <option value="criatura">Criatura</option>
+    </select>
+
+    <div class="avatar-layout">
+      <div class="avatar-preview-box">
+        <p class="muted">Avatar actual</p>
+        <img id="avatarActualImg" class="avatar-preview" src="img/Mujer2.png" alt="Avatar actual">
+      </div>
+
+      <div class="avatar-options">
+        <div id="gridAvataresMujer" class="avatar-grid"></div>
+      </div>
+    </div>
+
+    <div id="avatarMsg" class="center" style="margin-top:10px;"></div>
+  </section>
+
+  <!-- Enlace atrás -->
+  <a class="atras" href="javascript:history.back()">Atrás</a>
+
+</div>
+
+<!-- Logo -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('logo.html')
+    .then(r => r.text())
+    .then(html => { document.getElementById('site-header').innerHTML = html; })
+    .catch(console.error);
+});
+</script>
+
+<!-- ==========================================================
+     AMPLIFY + CONFIGURACIÓN
+     ========================================================== -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+<script>
+  (function () {
+    const A = window.aws_amplify?.default || window.aws_amplify;
+    const amplifyObj = A.configure ? A : A.Amplify;
+    amplifyObj.configure(window.aws_exports);
+  })();
+</script>
+
+<!-- ==========================================================
+     AUTENTICACIÓN + TOPBAR
+     ========================================================== -->
+<script src="js/auth.js"></script>
+<script src="js/topbar.js" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+    const mount = document.getElementById('site-topbar');
+    if (mount) {
+      try {
+        const html = await fetch('topbar.html').then(r => r.text());
+        mount.innerHTML = html;
+        if (!window.getCurrentHome && window.currentHome) window.getCurrentHome = window.currentHome;
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.refreshTopbar) window.refreshTopbar(mount);
+      } catch (e) { console.warn(e); }
+    }
+  });
+</script>
+
+<!-- LÓGICA DE ESTA PÁGINA (antes estaba aquí inline) -->
+ <script src="js/premiumnotificacion.js"></script>
+<script src="js/modificarusuario.js"></script>
+
+<script src="js/modificarusuario.js"></script>
+
+</body>
+</html>

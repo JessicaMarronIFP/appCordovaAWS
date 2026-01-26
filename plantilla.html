@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+  content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>HomeTaskManager</title>
+
+
+
+  <!-- CSS dentro de www/css
+   PONER EL CSS DE LA PÁGINA EN CONCRETO -->
+
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="#" />   
+  <link rel="stylesheet" href="css/topbar.css">
+
+</head>
+
+
+
+
+<body>
+  
+
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
+    <div id="site-topbar"></div>
+
+
+
+    <header><h1>Crear Hogar</h1></header>
+
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+
+
+
+
+    <a class="atras" href="inicio.html">Atrás</a>
+
+
+</div>
+
+
+  
+
+  <!-- ==========================================================
+       AMPLIFY (Cognito + AppSync) — debe estar disponible para topbar.js
+       ========================================================== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    // Inyecta siempre el JWT en GraphQL (útil para todas las páginas con topbar)
+    (function () {
+      // El bundle UMD de Amplify puede exponer:
+      //   - window.aws_amplify (objeto con { Amplify, Auth, API, ... })
+      //   - o un default que ya es el propio Amplify (con .configure)
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      if (!A) { console.error("aws-amplify no disponible"); return; }
+
+      // Toma el objeto que realmente tiene .configure:
+      const amplifyObj = (typeof A.configure === "function") ? A : A.Amplify;
+      if (!amplifyObj?.configure) { console.error("Amplify.configure no encontrado"); return; }
+
+      try {
+        amplifyObj.configure(window.aws_exports); // ✅ CONFIGURACIÓN CORRECTA
+      } catch (e) {
+        console.error("Error en Amplify.configure", e);
+        return;
+      }
+
+      // API/Auth pueden estar en A o en amplifyObj según el bundle
+      const API  = A.API  || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ==========================================================
+       TOPBAR (HTML + lógica)
+       ========================================================== -->
+  <script src="js/topbar.js" defer></script> <!-- espera a Amplify; el script ya hace waitForAmplify -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          // inicializa listeners definidos en topbar.js (carga hogares)
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ==========================================================
+       AUTENTICACIÓN (protección de ruta y logout)
+       ========================================================== -->
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = A && (A.Auth || (A.Amplify && A.Amplify.Auth));
+
+      // 1) Proteger la página: si no hay sesión => fuera
+      document.addEventListener('deviceready', check, false);
+      window.addEventListener('DOMContentLoaded', check);
+      async function check() {
+        try { await Auth.currentAuthenticatedUser(); }
+        catch { window.location.href = 'index.html'; }
+      }
+
+      
+    })();
+  </script>
+
+
+
+
+</body>
+</html>

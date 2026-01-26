@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <title>Listas</title>
+
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/listas.css">
+  <link rel="stylesheet" href="css/premiumnotificacion.css"> 
+  <link rel="stylesheet" href="css/comun.css">
+  
+</head>
+<body>
+  
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+  <div class="wrap">
+
+    <header><h1>Listas</h1></header>
+
+    <!-- ===========================
+         PÍLDORA DE HOGAR
+         =========================== -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <section class="toolbar">
+      <!-- Botón grande arriba -->
+      <button class="boton-principal" onclick="location.href='crearlista.html'">
+        Crear lista
+      </button>
+
+      <!-- Fila de búsqueda y filtro debajo -->
+      <div class="toolbar-row">
+        <input id="q" type="search" placeholder="Buscar por nombre…">
+        <select id="visFilter">
+          <option value="ALL" selected>Todas</option>
+          <option value="PUBLICA">Públicas</option>
+          <option value="PRIVADA">Privadas</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="container" class="grid" aria-live="polite"></section>
+
+    <button id="btnCrearCategoria" class="boton-secundario">
+      Crear categoría
+    </button>
+    <div id="premium-msg-categoria"></div>
+
+    <a class="back" href="inicio.html">Atrás</a>
+
+  </div>
+  </div>
+
+  <!-- Logo -->
+  <script>
+    (async () => {
+      try {
+        const html = await (await fetch('logo.html')).text();
+        const el = document.getElementById('site-header');
+        if (el) el.innerHTML = html;
+      } catch {}
+    })();
+  </script>
+
+  <!-- Amplify -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Polyfill gql + helpers -->
+  <script>
+    (function ensureGql(){
+      const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+      const API = A.API || A?.Amplify?.API;
+      if (!API?.graphql) {
+        let tries = 0;
+        const iv = setInterval(()=>{
+          const A2 = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+          const API2 = A2.API || A2?.Amplify?.API;
+          if (API2?.graphql) {
+            clearInterval(iv);
+            window.gql = async (query, variables) => {
+              const res = await API2.graphql({ query, variables, authMode: 'AMAZON_COGNITO_USER_POOLS' });
+              return res?.data || res;
+            };
+          } else if (++tries > 60) {
+            clearInterval(iv);
+            console.error('No se pudo inicializar window.gql');
+          }
+        }, 50);
+        return;
+      }
+
+      if (!window.gql) {
+        window.gql = async (query, variables) => {
+          const res = await API.graphql({ query, variables, authMode: 'AMAZON_COGNITO_USER_POOLS' });
+          return res?.data || res;
+        };
+      }
+    })();
+
+    async function getAuthSub(){
+      try{
+        const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+        const Auth = A.Auth || A?.Amplify?.Auth;
+        const s = await Auth.currentSession();
+        return s.getIdToken().payload.sub;
+      }catch{return null;}
+    }
+
+    function isJuniorProfile(){
+      try {
+        if (typeof window.getCurrentProfile === 'function') {
+          const p = window.getCurrentProfile();
+          if (p?.type === 'JUNIOR') return true;
+        }
+        const raw = localStorage.getItem('currentProfile');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p?.type === 'JUNIOR') return true;
+        }
+      } catch {}
+      return false;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnCat = document.getElementById("btnCrearCategoria");
+      if (btnCat) {
+        btnCat.addEventListener("click", () => {
+          actualizarPremium("premium-msg-categoria");
+        });
+      }
+    });
+  </script>
+
+  <script src="js/premiumnotificacion.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js"></script>
+  <script>
+    (async function mountTopbar(){
+      try {
+        const html = await (await fetch('topbar.html')).text();
+        const mount = document.getElementById('site-topbar');
+        mount.innerHTML = html;
+
+        const ready = () => typeof window.initTopbar === 'function';
+        if (ready()) window.initTopbar(mount);
+        else {
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (ready()) { clearInterval(iv); window.initTopbar(mount); }
+            else if (++tries > 80) { clearInterval(iv); }
+          }, 50);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- PÍLDORA HOGAR -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <script src="js/listas.js"></script>
+
+</body>
+</html>

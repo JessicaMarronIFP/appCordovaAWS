@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Política CSP (sin modificar) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+
+  <title>HomeTaskManager</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/tareas.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/comun.css"> <!-- ⭐ Píldora hogar -->
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Logo -->
+    <div id="site-header"></div>
+
+    <!-- Topbar -->
+    <div id="site-topbar"></div>
+
+    <!-- ⭐ NUEVA PÍLDORA HOGAR -->
+    <div id="homePill" class="info-pill" style="margin:15px auto;">Hogar: —</div>
+
+    <!-- Banner Mis tareas -->
+    <a href="mistareas.html" class="banner-tareas">
+      <span class="banner-text">¡Ir a Mis Tareas!</span>
+    </a>
+
+    <!-- Botones -->
+    <button onclick="window.location.href='creartarea.html'">Crear tarea</button>
+    <button onclick="window.location.href='editartarea.html'">Modificar tarea</button>
+    <button onclick="window.location.href='eliminartarea.html'">Eliminar tarea</button>
+    <button onclick="window.location.href='validacion.html'">Validar tarea</button>
+    <button onclick="window.location.href='listartareas.html'">Listado de tareas</button>
+
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- ================= Amplify ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Auth -->
+  <script src="js/auth.js"></script>
+
+  <!-- Topbar -->
+  <script src="js/topbar.js" defer></script>
+
+  <!-- Script global (píldora hogar) -->
+  <script src="js/comun.js"></script>
+
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => {
+          const header = document.getElementById('site-header');
+          if (header) header.innerHTML = html;
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- Cargar topbar -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          if (!mount) return;
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+          if (window.refreshTopbar) window.refreshTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ⭐ Activar píldora hogar -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+
+
+
+</body>
+</html>

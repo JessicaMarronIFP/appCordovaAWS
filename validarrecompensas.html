@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light">
+  <title>Validar Recompensas</title>
+
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/comun.css">
+  <link rel="stylesheet" href="css/gestionrecompensas.css">
+  <link rel="stylesheet" href="css/validarrecompensas.css">
+</head>
+
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+    <div id="site-topbar"></div>
+
+    <header>
+      <h1>Validar recompensas solicitadas</h1>
+    </header> 
+
+    <div class="contenido">
+      <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+        Hogar: —
+      </div>
+     
+      <div id="emptyStateValidar" class="empty-state" style="display:none;">
+        No hay recompensas pendientes de validar.
+      </div>
+
+      <ul id="listaCanjesPendientes" class="lista"></ul>
+
+      <a class="atras" href="gestionrecompensas.html">Atrás</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then(r => r.text())
+        .then(html => {
+          const header = document.getElementById("site-header");
+          if (header) header.innerHTML = html;
+        })
+        .catch(e => console.warn("No se pudo cargar el logo:", e));
+    });
+  </script>
+
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A   = window.aws_amplify?.default || window.aws_amplify;
+      const amp = A.configure ? A : A.Amplify;
+      amp.configure(window.aws_exports);
+    })();
+  </script>
+
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        if (window.Auth?.currentSession) await window.Auth.currentSession();
+      } catch (e) {
+        console.warn("Sesión no válida o no iniciada:", e);
+      }
+
+      const mount = document.getElementById('site-topbar');
+      if (mount) {
+        try {
+          const html = await fetch('topbar.html').then(r => r.text());
+          mount.innerHTML = html;
+
+          if (!window.getCurrentHome && window.currentHome) {
+            window.getCurrentHome = window.currentHome;
+          }
+
+          if (window.initTopbar) window.initTopbar(mount);
+          if (window.refreshTopbar) window.refreshTopbar(mount);
+        } catch (e) {
+          console.warn("Error cargando topbar:", e);
+        }
+      }
+    });
+  </script>
+
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
+  <!-- Lógica de validación -->
+  <script src="js/validarrecompensas.js"></script>
+</body>
+</html>

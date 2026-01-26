@@ -1,0 +1,57 @@
+<!-- topbar.html (versión corregida y comentada) -->
+<div class="header-row topbar">
+  <div class="usuarioYhogar">
+
+    <!-- =======================================================
+         BOTÓN HOGAR
+         - ID obligatorio: topbarHome
+         - Lleva IMG del icono + etiqueta .label que topbar.js actualiza
+         ======================================================= -->
+    <button
+      class="avatarHogar"
+      id="topbarHome"
+      type="button"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="topbarHomeDropdown">
+
+      <!-- Icono del hogar -->
+      <img src="img/Hogar.png" alt="Hogar">
+
+      <!-- ⭐ NECESARIO: el JS actualiza aquí el nombre del hogar -->
+      <span class="label">Hogar</span>
+    </button>
+
+    <!-- Dropdown de hogares -->
+    <div class="user-dropdown" id="topbarHomeDropdown" hidden>
+      <ul class="user-list" id="homeList"></ul>
+    </div>
+
+
+    <!-- =======================================================
+         BOTÓN USUARIO
+         - ID obligatorio: topbarAvatar
+         - El JS sustituye la imagen por el avatar del perfil activo
+         ======================================================= -->
+    <button
+      class="avatarUsuario"
+      id="topbarAvatar"
+      type="button">
+
+      <img src="img/avatares/mujer2.png" alt="Usuario">
+    </button>
+
+    <!-- Dropdown de usuarios -->
+    <div class="user-dropdown" id="topbarDropdown" hidden>
+      <ul class="user-list" id="userList"></ul>
+    </div>
+
+  </div>
+
+  <!-- =======================================================
+       BOTÓN INSIGNIAS
+       ======================================================= -->
+  <a class="estrella" href="insignias.html">
+    <img src="img/insigniaestrella.png" alt="Favoritos">
+  </a>
+</div>
