@@ -1,48 +1,200 @@
-/* =====================================
-   PANTALLA CREAR HOGAR
-   ===================================== */
+/* ============================================================
+   🎨 ESTILOS – PANTALLA CREAR HOGAR (HomeTaskManager)
+   ------------------------------------------------------------
+   Define:
+   - Título
+   - Formulario
+   - Selector de avatar (preview + grid)
+   - Botón principal
+   - Enlace "Atrás"
+   - Píldoras (se usan desde comun.css pero aquí no se redefinen)
+   ============================================================ */
 
-/* Contenedor: centra el bloque del formulario */
+
+/* ------------------------------
+   🔹 VARIABLES DEL PROYECTO
+------------------------------ */
+:root {
+  --azul-pizarra: #4A6584;
+  --azul-claro: #E1EBF9;
+  --gris: #697586;
+}
+
+
+/* ============================================================
+   🔹 LAYOUT GENERAL
+   ============================================================ */
+.app {
+  background-color: #F5F8FA;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+
+/* ============================================================
+   🔹 TÍTULO PRINCIPAL
+   ============================================================ */
+.titulo-crear-hogar {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4b587c;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+
+/* ============================================================
+   🔹 CONTENEDOR DEL FORMULARIO
+   ============================================================ */
 .formCrearHogar {
   width: 100%;
   display: flex;
-  justify-content: center;   /* centra el form dentro de .app */
-  margin-top: 118px;         /* separa del topbar */
+  justify-content: center;
+  margin-top: 16px;
 }
 
-/* Formulario: columna compacta */
 .formCrearHogar form {
   width: 100%;
-  max-width: 312px;          /* ancho visual del formulario */
+  max-width: 312px;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 18px;                 /* espacio entre controles */
+  gap: 18px;
 }
 
-/* Etiqueta + input alineados a la izquierda */
+
+/* ============================================================
+   🔹 CAMPOS DEL FORMULARIO
+   ============================================================ */
 .formCrearHogar label {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  color: #4A6584;
+  color: var(--azul-pizarra);
   font-weight: 700;
-  margin: 0;
 }
 
-/* Campo de texto */
 #nombrehogar {
   width: 100%;
   height: 40px;
   margin-top: 6px;
   padding: 10px;
-  border: 2px solid #4A6584;
-  border-radius: 4px;
-  box-sizing: border-box;
+  border: 2px solid var(--azul-pizarra);
+  border-radius: 6px;
   background: #fff;
+  font-size: 15px;
 }
 
-/* Botón principal */
+
+/* ============================================================
+   🔹 SELECTOR DE AVATAR
+   ============================================================ */
+.selector-avatar-hogar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selector-avatar-hogar select {
+  margin-top: 4px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--azul-pizarra);
+  padding: 8px;
+}
+
+
+/* ============================================================
+   🔹 VISTA PREVIA DEL AVATAR
+   ============================================================ */
+.avatar-preview-box {
+  width: 100%;
+  text-align: center;
+  margin: 10px 0 4px 0;
+}
+
+.avatar-preview-title {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.avatar-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  border: 2px solid var(--azul-pizarra);
+  object-fit: cover;
+  background-color: #fff;
+}
+
+
+/* ============================================================
+   🔹 GRID DE AVATARES
+   ============================================================ */
+
+.avatar-options {
+  display: flex;           /* centra el contenido dentro */
+  justify-content: center; /* 🔥 centrado horizontal */
+  width: 100%;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  grid-auto-rows: 72px;
+  gap: 16px;
+  justify-content: center; /* 🔥 centra las columnas del grid */
+}
+
+
+/* ============================================================
+   🔹 BOTONES DE AVATAR
+   ============================================================ */
+.avatar-btn {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #ccd6e4;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  transition: transform .08s ease,
+              box-shadow .08s ease,
+              border-color .08s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+/* Seleccionado */
+.avatar-btn.selected {
+  border-color: var(--azul-pizarra);
+  box-shadow: 0 0 0 2px var(--azul-claro);
+}
+
+/* Premium bloqueado */
+.avatar-btn.disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   🔹 BOTÓN PRINCIPAL
+   ============================================================ */
 .botonCrearHogar {
   width: 100%;
   height: 47px;
@@ -50,24 +202,33 @@
   font-size: 16px;
   font-weight: 700;
   border-radius: 12px;
-  background-color: #E1EBF9;
-  color: #697586;
-  border: 2px solid #4A6584;
+  background-color: var(--azul-claro);
+  color: var(--gris);
+  border: 2px solid var(--azul-pizarra);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
 }
 
 .botonCrearHogar:hover {
-  background-color: #4A6584;
-  color: #E1EBF9;
+  background-color: var(--azul-pizarra);
+  color: var(--azul-claro);
 }
 
-/* Enlace "Atrás" centrado bajo el formulario */
+
+/* ============================================================
+   🔹 ENLACE ATRÁS
+   ============================================================ */
 .atras {
   display: block;
-  width: fit-content;
-  margin: 27px auto 0;       /* centrado respecto a .app */
-  color: #697586;
+  text-align: center;
+  margin: 28px auto 0;
+  color: var(--gris);
   text-decoration: none;
-  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.atras:hover {
+  text-decoration: underline;
+  color: var(--azul-pizarra);
 }

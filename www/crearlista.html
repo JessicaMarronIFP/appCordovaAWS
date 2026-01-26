@@ -2,41 +2,73 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="msapplication-tap-highlight" content="no">
-  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <title>Crear/Editar lista – HomeTaskManager</title>
 
-  <!-- Estilos -->
+  <!-- Política CSP para Cordova -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+
+  <!-- Adaptación al móvil -->
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+
+  <title>Crear lista</title>
+
+  <!-- Estilos base -->
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/topbar.css">
   <link rel="stylesheet" href="css/crearlista.css">
+
+  <!-- Píldoras globales (Hogar / Usuario) -->
+  <link rel="stylesheet" href="css/comun.css">
 </head>
 
 <body>
   <div class="app">
+
+    <!-- Logo dinámico -->
     <div id="site-header"></div>
+
+    <!-- Topbar dinámico -->
     <div id="site-topbar"></div>
 
     <div class="wrap">
-      <header><h1 id="title">Crear lista</h1></header>
 
+      <!-- Título centrado -->
+      <header><h2 id="title">Crear lista</h2></header>
+
+      <!-- Píldora hogar -->
+      <div id="homePill" class="info-pill" style="margin: 0 auto 18px; text-align:center;">Hogar: —</div>
+
+      <!-- ============================
+           FORMULARIO PRINCIPAL
+      ============================= -->
       <form id="f" class="form">
         <input type="hidden" id="id">
         <input type="hidden" id="vis">
 
+        <!-- Nombre -->
         <div class="campo">
           <label for="nombre">Nombre *</label>
           <input id="nombre" placeholder="Ej. Compra semanal" required>
         </div>
 
+        <!-- Descripción -->
         <div class="campo">
           <label for="descripcion">Descripción</label>
           <textarea id="descripcion" rows="3" placeholder="Opcional"></textarea>
-          <small class="muted">El contenido de los ítems se gestiona en su propia pantalla.</small>
         </div>
 
+        <!-- Ítems -->
+        <div class="campo">
+          <label>Elementos de la lista</label>
+
+          <div class="fila-items">
+            <input type="text" id="nuevo-item" placeholder="Ej. Leche entera">
+            <button type="button" id="btn-add-item" class="btn-secundario">Añadir</button>
+          </div>
+
+          <ul id="lista-items" class="lista-items"></ul>
+        </div>
+
+        <!-- Privacidad -->
         <div class="fila">
           <div class="campo">
             <label for="priv">Privacidad</label>
@@ -47,26 +79,146 @@
           </div>
         </div>
 
-        <button class="btn" type="submit">Guardar</button>
+        <!-- Botón guardar -->
+        <button class="btn" type="submit" id="submit">Guardar</button>
       </form>
 
-      <a class="back" href="listas.html">← Volver</a>
+      <a class="back" href="listas.html">Atrás</a>
     </div>
-
-    <div id="site-footer"></div>
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ============================================================
+       LOGO
+  ============================================================ -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await fetch("logo.html").then(r => r.text());
+        document.getElementById("site-header").innerHTML = html;
+      } catch {}
+    });
+  </script>
+
+  <!-- ============================================================
+       AWS AMPLIFY
+  ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
 
-  <!-- Topbar -->
+  <script>
+    (function(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (AmplifyNS?.configure) AmplifyNS.configure(window.aws_exports);
+
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ============================================================
+       TOPBAR
+  ============================================================ -->
   <script src="js/topbar.js"></script>
 
-  <!-- Lógica común (Amplify, auth, logo, topbar) -->
-  <script src="js/comunes.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await fetch("topbar.html").then(r => r.text());
+        const mount = document.getElementById("site-topbar");
+        mount.innerHTML = html;
 
-  <!-- Lógica específica de crear/editar lista -->
-  <script src="js/crearlista.js"></script>
+        if (window.initTopbar) window.initTopbar(mount);
+      } catch (e) {
+        console.warn("Topbar no cargado:", e);
+      }
+    });
+  </script>
+
+  <!-- ============================================================
+       PÍLDORA GLOBAL DE HOGAR
+  ============================================================ -->
+  <script src="js/comun.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ============================================================
+       POLYFILL GQL + getAuthSub (NECESARIO)
+  ============================================================ -->
+  <script>
+    (function ensureGql() {
+      const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+      const API = A.API || A?.Amplify?.API;
+
+      if (!API?.graphql) {
+        let tries = 0;
+        const iv = setInterval(() => {
+          const A2 = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+          const API2 = A2.API || A2?.Amplify?.API;
+
+          if (API2?.graphql) {
+            clearInterval(iv);
+            window.gql = async (query, variables) => {
+              const res = await API2.graphql({
+                query,
+                variables,
+                authMode: "AMAZON_COGNITO_USER_POOLS"
+              });
+              return res?.data || res;
+            };
+          } else if (++tries > 60) {
+            clearInterval(iv);
+            console.error("No se pudo inicializar window.gql");
+          }
+        }, 50);
+        return;
+      }
+
+      window.gql = async (query, variables) => {
+        const res = await API.graphql({
+          query,
+          variables,
+          authMode: "AMAZON_COGNITO_USER_POOLS"
+        });
+        return res?.data || res;
+      };
+    })();
+
+    async function getAuthSub() {
+      try {
+        const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
+        const Auth = A.Auth || A?.Amplify?.Auth;
+        const s = await Auth.currentSession();
+        return s.getIdToken().payload.sub;
+      } catch {
+        return null;
+      }
+    }
+  </script>
+
+  <!-- ============================================================
+       LÓGICA PRINCIPAL
+  ============================================================ -->
+  <script src="js/crearlista.js" defer></script>
+
 </body>
 </html>

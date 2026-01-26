@@ -1,51 +1,212 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="msapplication-tap-highlight" content="no" />
-  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
-  <meta name="color-scheme" content="light" />
-  <title>HomeTaskManager</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear Hogar</title>
 
-  <!-- Hojas de estilos externas -->
+  <!-- ================================
+       🔹 CSS GLOBAL DEL PROYECTO
+     ================================ -->
   <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />
   <link rel="stylesheet" href="css/crearhogar.css" />
-  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
 
 </head>
 
 <body>
+
+  <!-- ================================================
+       🔹 CONTENEDOR PRINCIPAL (mantiene layout y fondo)
+     ================================================ -->
   <div class="app">
-    <!-- Header reutilizable (logo) -->
+
+    <!-- ================================================
+         🔹 LOGO REUTILIZABLE (cargado dinámicamente)
+     ================================================ -->
     <div id="site-header"></div>
 
-    <!-- Barra superior (topbar) -->
+    <!-- ================================================
+         🔹 TOPBAR (iconos, cambio hogar/usuario...)
+     ================================================ -->
     <div id="site-topbar"></div>
 
-    <header><h1>Crear Hogar</h1></header>
+    <!-- ================================================
+         🔹 TÍTULO DE LA PÁGINA
+         (NO SE MUEVE — se mantiene como en tu estructura)
+     ================================================ -->
+    <h2 class="titulo-crear-hogar">Crear hogar</h2>
 
-    <main class="formCrearHogar">
+    <!-- =====================================================
+         🔹 PÍLDORA "Hogar: X"
+         Comentario: reubicada DEBAJO DEL TÍTULO para imitar
+         exactamente la estructura visual de modificarusuario.html
+     ===================================================== -->
+     <div id="homePill" class="info-pill">Hogar: —</div>
+
+    <!-- ================================================
+         🔹 FORMULARIO PRINCIPAL
+     ================================================ -->
+    <div class="formCrearHogar">
       <form>
+
+        <!-- ===============================
+             📌 Campo: Nombre del hogar
+        ================================ -->
         <label for="nombrehogar">Nombre del hogar:</label>
-        <input type="text" id="nombrehogar" name="nombrehogar" placeholder="Ej: Casa López" required />
-        <button type="submit">Crear</button>
+        <input
+          type="text"
+          id="nombrehogar"
+          name="nombrehogar"
+          placeholder="Escribe el nombre"
+          required
+        />
+
+        <!-- ===============================
+             📌 Selector de avatar del hogar
+        ================================ -->
+        <div class="selector-avatar-hogar">
+          <label for="categoriaAvatarHogar">Avatar del hogar</label>
+
+          <select id="categoriaAvatarHogar" name="categoriaAvatarHogar">
+            <option value="hogares">Hogares</option>
+            <option value="especiales">Especiales</option>
+          </select>
+
+          <!-- =====================================================
+               🔹 VISTA PREVIA DEL AVATAR
+               Comentario: reordenada para aparecer ARRIBA, igual
+               que en modificarusuario.html
+          ===================================================== -->
+          <div class="avatar-preview-box" style="margin: 15px auto 10px;">
+            <p class="avatar-preview-title">Vista previa</p>
+            <img
+              id="avatarHogarPreview"
+              class="avatar-preview"
+              src="img/hogares/hogar1.png"
+              alt="Avatar hogar seleccionado"
+            />
+          </div>
+
+          <!-- =====================================================
+               🔹 GRID DE AVATARES
+               Comentario: posicionado DEBAJO de la vista previa,
+               tal como se muestra en modificarusuario.html
+          ===================================================== -->
+          <div class="avatar-options" style="margin-top: 10px;">
+            <div id="gridAvataresHogar" class="avatar-grid"></div>
+          </div>
+
+        </div>
+
+        <!-- Mensaje premium si se eligen avatares especiales -->
+        <div id="avatarHogarMsg" class="center mensaje-estado"></div>
+
+        <!-- ===============================
+             📌 Botón principal
+        ================================ -->
+        <button type="submit" class="botonCrearHogar">Crear hogar</button>
+
       </form>
-    </main>
+    </div>
 
-    <a class="atras" href="inicio.html">Atrás</a>
-  </div>
+    <!-- =====================================================
+         🔹 BOTÓN ATRÁS
+     ===================================================== -->
+     <a class="atras" href="#" onclick="history.back(); return false;">Atrás</a>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+
+  </div> <!-- /app -->
+
+  <!-- ================================================
+       🔹 Cargar logo dinámico
+     ================================================ -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    fetch('logo.html')
+      .then(r => r.text())
+      .then(html => { document.getElementById('site-header').innerHTML = html; })
+      .catch(console.error);
+  });
+  </script>
+
+  <!-- ================================================
+       🔹 AMPLIFY + CONFIG
+     ================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+  <!-- ================================================
+       🔹 AUTENTICACIÓN + TOPBAR
+     ================================================ -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
 
-  <!-- Lógica hogares, amplify, logo y topbar -->
-  <script src="js/comunes.js"></script>
-  <script src="js/crearhogar.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        await (window.Auth?.currentSession?.() || Promise.resolve());
+      } catch {}
+
+      const mount = document.getElementById("site-topbar");
+      if (mount) {
+        try {
+          const html = await fetch("topbar.html").then((r) => r.text());
+          mount.innerHTML = html;
+
+          if (window.initTopbar) window.initTopbar(mount);
+          if (window.refreshTopbar) window.refreshTopbar(mount);
+
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    });
+  </script>
+
+  <!-- ================================================
+       🔹 Redirección para perfil JUNIOR
+     ================================================ -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
+  <!-- ================================================
+       🔹 Notificación Premium
+     ================================================ -->
+  <script src="js/premiumnotificacion.js"></script>
+
+  <!-- ================================================
+       🔹 Lógica de creación de hogar
+     ================================================ -->
+  <script src="js/crearhogar.js" defer></script>
+
+  <!-- ================================================
+       🔹 Funciones globales (píldoras hogar/usuario)
+     ================================================ -->
+  <script src="js/comun.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // forzar refresco al entrar en esta pantalla
+      if (window.initHomePill) window.initHomePill();
+    
+      // si cambia el hogar desde la topbar, actualizar también aquí
+      window.addEventListener("homeChanged", () => {
+        if (window.initHomePill) window.initHomePill();
+      });
+    });
+    </script>
+
 </body>
 </html>

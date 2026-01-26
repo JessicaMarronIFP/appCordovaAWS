@@ -1,286 +1,288 @@
-/* ====================== Fechas ====================== */
+/* ============================================================
+   RANKING MENSUAL - LÓGICA PRINCIPAL
+   Extraído del HTML original y refactorizado
+   ============================================================ */
+
+
+// ---------------------------
+// Utilidades de fechas
+// ---------------------------
 function awsDate(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
-function toAWSDateTimeISO(d) { return new Date(d).toISOString(); }
 
-// Mes actual: 1 → último día del mes
+// Rango del MES ACTUAL
 function currentMonthRange(today = new Date()) {
-  const first = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
-  const last  = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
-  return { start: awsDate(first), end: awsDate(last), startDate: first, endDate: last };
-}
-function fmtDateRangeDDMM(d1, d2) {
-  const dd = (d) => String(d.getDate()).padStart(2, "0");
-  const mm = (d) => String(d.getMonth() + 1).padStart(2, "0");
-  return `${dd(d1)}/${mm(d1)} — ${dd(d2)}/${mm(d2)}`;
+  const first = new Date(today.getFullYear(), today.getMonth(), 1);
+  const last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+  first.setHours(0,0,0,0);
+  last.setHours(23,59,59,999);
+
+  return {
+    start: awsDate(first),
+    end: awsDate(last),
+    startDate: first,
+    endDate: last
+  };
 }
 
-/* ====================== Helpers home/profile ====================== */
-function readLocalHome() {
+function fmtDDMM(d) {
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}`;
+}
+
+function fmtRangeText(d1, d2) {
+  return `${fmtDDMM(d1)} — ${fmtDDMM(d2)}`;
+}
+
+// ---------------------------
+// Helpers de topbar (idénticos)
+// ---------------------------
+function getCurrentHome() {
   try { return JSON.parse(localStorage.getItem("currentHome") || "null"); }
   catch { return null; }
 }
+
 function getCurrentProfile() {
   try { return JSON.parse(localStorage.getItem("currentProfile") || "null"); }
   catch { return null; }
 }
 
-// Evita recursión si existe una función global con el mismo nombre
-function safeGetHome() {
-  const externalFn =
-    typeof window.getCurrentHome === "function" &&
-    window.getCurrentHome !== safeGetHome
-      ? window.getCurrentHome
-      : null;
-
-  if (externalFn) {
-    try {
-      const h = externalFn();
-      if (h && h.id) return h;
-    } catch {}
+// ---------------------------
+// GraphQL queries
+// ---------------------------
+const Q_USUARIOS_HOGAR = `query Usuarios($hogarId: ID!) {
+  usuarioHogarByHogar(hogarId: $hogarId) {
+    items {
+      usuarioId
+      usuario { nombre avatarUrl }
+    }
   }
-  return readLocalHome();
+}`;
+
+const Q_JUNIORS_HOGAR = `query Juniors($hogarId: ID!) {
+  juniorHogarByHogar(hogarId: $hogarId) {
+    items { junior { id nombre avatarUrl } }
+  }
+}`;
+
+const Q_TAREAS = `query ListTareas($filter: ModelTareaFilterInput, $limit: Int, $nextToken: String) {
+  listTareas(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items { usuarioId juniorId puntuacion estado updatedAt hogarId }
+    nextToken
+  }
+}`;
+
+const Q_RETOS = `query ListRetoCompletados($filter: ModelRetoCompletadoFilterInput, $limit: Int, $nextToken: String) {
+  listRetoCompletados(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items { usuarioId juniorId puntosOtorgados fecha hogarId }
+    nextToken
+  }
+}`;
+
+// ---------------------------
+// Normalizar avatares
+// ---------------------------
+function normalizeAvatarUrl(raw) {
+  if (!raw) return null;
+  if (raw.startsWith("img/")) return raw;
+  if (/https?:/.test(raw)) return raw;
+  return `img/avatares/${raw}`;
 }
 
-function waitForHome(timeoutMs = 6000, intervalMs = 150) {
-  return new Promise((resolve, reject) => {
-    const start = Date.now();
-    const tick = () => {
-      const h = safeGetHome();
-      if (h && h.id) return resolve(h);
-      if (Date.now() - start > timeoutMs) return reject(new Error("No se pudo obtener el hogar activo."));
-      setTimeout(tick, intervalMs);
-    };
-    tick();
-  });
-}
-
-/* ====================== GraphQL ====================== */
-const Q_USUARIOS_HOGAR = /* GraphQL */ `
-  query UsuariosDelHogar($hogarId: ID!) {
-    usuarioHogarByHogar(hogarId: $hogarId) {
-      items {
-        usuarioId
-        usuario { nombre }
-      }
-    }
-  }
-`;
-const Q_JUNIORS_HOGAR = /* GraphQL */ `
-  query JuniorsDelHogar($hogarId: ID!) {
-    juniorHogarByHogar(hogarId: $hogarId) {
-      items { junior { id nombre avatarUrl } }
-    }
-  }
-`;
-const Q_LIST_TAREAS = /* GraphQL */ `
-  query ListTareas($filter: ModelTareaFilterInput, $limit: Int, $nextToken: String) {
-    listTareas(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items { usuarioId juniorId puntuacion estado updatedAt hogarId }
-      nextToken
-    }
-  }
-`;
-const Q_LIST_RETO_COMPLETADOS = /* GraphQL */ `
-  query ListRetoCompletados($filter: ModelRetoCompletadoFilterInput, $limit: Int, $nextToken: String) {
-    listRetoCompletados(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items { usuarioId juniorId puntosOtorgados fecha hogarId }
-      nextToken
-    }
-  }
-`;
-
-/* ====================== Data fetchers ====================== */
+// ---------------------------
+// Obtener miembros del hogar
+// ---------------------------
 async function fetchMembers(hogarId) {
   const [u, j] = await Promise.all([
-    window.gql(Q_USUARIOS_HOGAR, { hogarId }).catch(() => ({ usuarioHogarByHogar: { items: [] } })),
-    window.gql(Q_JUNIORS_HOGAR,  { hogarId }).catch(() => ({ juniorHogarByHogar:  { items: [] } })),
+    window.gql(Q_USUARIOS_HOGAR, { hogarId }),
+    window.gql(Q_JUNIORS_HOGAR, { hogarId })
   ]);
 
-  const ownerFromTopbar = (getCurrentProfile()?.type === "OWNER") ? getCurrentProfile() : null;
+  const adultos = (u?.usuarioHogarByHogar?.items || []).map(x => ({
+    type: "OWNER",
+    id: x.usuarioId,
+    nombre: x.usuario?.nombre || "Usuario",
+    avatarUrl: normalizeAvatarUrl(x.usuario?.avatarUrl) || "img/Mujer2.png"
+  }));
 
-  const usuarios = (u?.usuarioHogarByHogar?.items || [])
-    .filter(x => x && x.usuarioId)
-    .map(x => {
-      const id = x.usuarioId;
-      let nombre = x.usuario?.nombre || null;
-      if (!nombre && ownerFromTopbar && ownerFromTopbar.id === id) {
-        nombre = ownerFromTopbar.nombre || "Yo";
-      }
-      if (!nombre) {
-        const suf = String(id).slice(-4).padStart(4, "•");
-        nombre = `Usuario ${suf}`;
-      }
-      return { type: "OWNER", id, nombre, avatarUrl: null };
-    });
+  const juniors = (j?.juniorHogarByHogar?.items || []).map(x => ({
+    type: "JUNIOR",
+    id: x.junior.id,
+    nombre: x.junior.nombre,
+    avatarUrl: normalizeAvatarUrl(x.junior.avatarUrl) || "img/nino.png"
+  }));
 
-  const juniors = (j?.juniorHogarByHogar?.items || [])
-    .map(x => x?.junior).filter(Boolean)
-    .map(x => ({ type: "JUNIOR", id: x.id, nombre: x.nombre || "Junior", avatarUrl: x.avatarUrl || "img/nino.png" }));
-
-  return [...usuarios, ...juniors];
+  return [...adultos, ...juniors];
 }
 
-async function fetchMonthlyScores(hogarId, startAWSDate, endAWSDate) {
-  const [y1,m1,d1] = startAWSDate.split("-").map(Number);
-  const [y2,m2,d2] = endAWSDate.split("-").map(Number);
-  const startDt = new Date(Date.UTC(y1, m1 - 1, d1, 0, 0, 0, 0));
-  const endDt   = new Date(Date.UTC(y2, m2 - 1, d2, 23, 59, 59, 999));
-  const startISO = toAWSDateTimeISO(startDt);
-  const endISO   = toAWSDateTimeISO(endDt);
-
+// ---------------------------
+// Puntos de tareas completadas
+// ---------------------------
+async function fetchMonthlyTasks(hogarId, startAWS, endAWS) {
   const scores = new Map();
-  let nextToken = null;
+  let next = null;
 
-  const baseFilter = {
-    hogarId:   { eq: hogarId },
-    estado:    { eq: "completada" },
-    updatedAt: { between: [startISO, endISO] }
-  };
-
-  do {
-    const resp = await window.gql(Q_LIST_TAREAS, { filter: baseFilter, limit: 500, nextToken });
-    const items = resp?.listTareas?.items || [];
-    for (const t of items) {
-      const pts = Number(t?.puntuacion) || 0;
-      if (t?.usuarioId) {
-        const k = `OWNER:${t.usuarioId}`;
-        scores.set(k, (scores.get(k) || 0) + pts);
-      }
-      if (t?.juniorId) {
-        const k = `JUNIOR:${t.juniorId}`;
-        scores.set(k, (scores.get(k) || 0) + pts);
-      }
-    }
-    nextToken = resp?.listTareas?.nextToken || null;
-  } while (nextToken);
-
-  return scores;
-}
-
-async function fetchMonthlyChallengeScores(hogarId, startAWSDate, endAWSDate) {
-  const scores = new Map();
-  let nextToken = null;
-
-  const baseFilter = {
+  const filter = {
     hogarId: { eq: hogarId },
-    fecha:   { between: [startAWSDate, endAWSDate] } // AWSDate "YYYY-MM-DD"
+    estado: { eq: "completada" },
+    updatedAt: { between: [startAWS + "T00:00:00Z", endAWS + "T23:59:59Z"] }
   };
 
   do {
-    const resp = await window.gql(Q_LIST_RETO_COMPLETADOS, { filter: baseFilter, limit: 500, nextToken });
-    const items = resp?.listRetoCompletados?.items || [];
-    for (const rc of items) {
-      const pts = Number(rc?.puntosOtorgados) || 0;
-      if (rc?.usuarioId) {
-        const k = `OWNER:${rc.usuarioId}`;
-        scores.set(k, (scores.get(k) || 0) + pts);
-      }
-      if (rc?.juniorId) {
-        const k = `JUNIOR:${rc.juniorId}`;
-        scores.set(k, (scores.get(k) || 0) + pts);
-      }
+    const r = await window.gql(Q_TAREAS, { filter, limit: 500, nextToken: next });
+    const items = r?.listTareas?.items || [];
+
+    for (const t of items) {
+      const pts = Number(t.puntuacion) || 0;
+
+      if (t.usuarioId)
+        scores.set(`OWNER:${t.usuarioId}`, (scores.get(`OWNER:${t.usuarioId}`) || 0) + pts);
+
+      if (t.juniorId)
+        scores.set(`JUNIOR:${t.juniorId}`, (scores.get(`JUNIOR:${t.juniorId}`) || 0) + pts);
     }
-    nextToken = resp?.listRetoCompletados?.nextToken || null;
-  } while (nextToken);
+
+    next = r?.listTareas?.nextToken || null;
+  } while (next);
 
   return scores;
 }
 
-function mergeScores(...maps) {
+// ---------------------------
+// Puntos de retos completados
+// ---------------------------
+async function fetchMonthlyChallenges(hogarId, startAWS, endAWS) {
+  const scores = new Map();
+  let next = null;
+
+  const filter = {
+    hogarId: { eq: hogarId },
+    fecha: { between: [startAWS, endAWS] }
+  };
+
+  do {
+    const r = await window.gql(Q_RETOS, { filter, limit: 500, nextToken: next });
+    const items = r?.listRetoCompletados?.items || [];
+
+    for (const rc of items) {
+      const pts = Number(rc.puntosOtorgados) || 0;
+
+      if (rc.usuarioId)
+        scores.set(`OWNER:${rc.usuarioId}`, (scores.get(`OWNER:${rc.usuarioId}`) || 0) + pts);
+
+      if (rc.juniorId)
+        scores.set(`JUNIOR:${rc.juniorId}`, (scores.get(`JUNIOR:${rc.juniorId}`) || 0) + pts);
+    }
+
+    next = r?.listRetoCompletados?.nextToken || null;
+  } while (next);
+
+  return scores;
+}
+
+// ---------------------------
+// Combinar mapas
+// ---------------------------
+function combineScores(...maps) {
   const out = new Map();
   for (const m of maps) m.forEach((v, k) => out.set(k, (out.get(k) || 0) + v));
   return out;
 }
 
-/* ====================== Render ====================== */
-function setLoading(on, msg = "Cargando ranking…") {
-  const state = document.getElementById("state");
-  if (!state) return;
-  state.style.display = on ? "block" : "none";
-  state.textContent = on ? msg : "";
-}
-function renderHeaderRangeText(startDate, endDate) {
+// ---------------------------
+// Render
+// ---------------------------
+function renderHeaderRange(startDate, endDate) {
   const el = document.getElementById("rangoFechas");
-  if (el) el.textContent = fmtDateRangeDDMM(startDate, endDate);
+  if (el) el.textContent = fmtRangeText(startDate, endDate);
 }
-function renderMine(points) {
+
+function renderMyScore(points) {
   const el = document.getElementById("miPuntuacion");
   if (!el) return;
-  el.textContent = (points || 0).toLocaleString("es-ES");
+
+  el.textContent = points.toLocaleString("es-ES");
   el.classList.remove("pop");
   void el.offsetWidth;
   el.classList.add("pop");
 }
+
 function renderRanking(members, scores, myKey) {
   const ul = document.getElementById("rankingLista");
   if (!ul) return;
 
-  const rows = members.map(m => {
-    const k = `${m.type}:${m.id}`;
-    return { ...m, puntos: scores.get(k) || 0, key: k };
-  });
+  let rows = members.map(m => ({
+    ...m,
+    puntos: scores.get(`${m.type}:${m.id}`) || 0,
+    key: `${m.type}:${m.id}`
+  }));
 
   rows.sort((a, b) => (b.puntos - a.puntos) || a.nombre.localeCompare(b.nombre));
+
   const max = Math.max(1, ...rows.map(r => r.puntos));
 
   ul.innerHTML = rows.map((d, i) => `
-    <li class="usuario ${i === 0 ? 'top1' : ''} ${d.key === myKey ? 'yo' : ''}">
+    <li class="usuario ${d.key === myKey ? "yo" : ""}">
       <div class="posicion">${i + 1}</div>
-      <img class="avatar" src="${d.avatarUrl || 'img/Mujer2.png'}" alt="${d.nombre}">
+      <img class="avatar" src="${d.avatarUrl}" alt="${d.nombre}">
       <div class="info">
         <div class="fila">
           <span class="nombre">${d.nombre}</span>
-          <span class="puntos">${d.puntos.toLocaleString('es-ES')} pts</span>
+          <span class="puntos">${d.puntos} pts</span>
         </div>
         <div class="barra">
           <div class="progreso" style="width:${Math.round((d.puntos / max) * 100)}%"></div>
         </div>
       </div>
-      ${i === 0 ? '<span class="crown" aria-hidden="true">👑</span>' : ''}
+      ${i === 0 ? `<span class="crown">👑</span>` : ""}
     </li>
-  `).join('');
+  `).join("");
+
+  const me = rows.find(r => r.key === myKey) || rows[0];
+  renderMyScore(me.puntos);
 }
 
-/* ====================== Controlador ====================== */
-async function loadMonthly() {
+// ---------------------------
+// Controlador principal
+// ---------------------------
+async function loadRankingMensual() {
   try {
-    setLoading(true);
-    const home = await waitForHome();
-
-    const nombreEl = document.getElementById("nombreHogar");
-    if (nombreEl && home?.nombre) nombreEl.textContent = home.nombre;
+    const home = getCurrentHome();
+    if (!home?.id) return;
 
     const { start, end, startDate, endDate } = currentMonthRange(new Date());
-    renderHeaderRangeText(startDate, endDate);
+    renderHeaderRange(startDate, endDate);
 
-    const [members, tareaScores, retoScores] = await Promise.all([
+    const [members, tasks, retos] = await Promise.all([
       fetchMembers(home.id),
-      fetchMonthlyScores(home.id, start, end),
-      fetchMonthlyChallengeScores(home.id, start, end),
+      fetchMonthlyTasks(home.id, start, end),
+      fetchMonthlyChallenges(home.id, start, end)
     ]);
 
-    const scores = mergeScores(tareaScores, retoScores);
+    const scores = combineScores(tasks, retos);
 
-    const profile = getCurrentProfile(); // { type: "OWNER"|"JUNIOR", id }
-    const myKey = (profile?.type && profile?.id) ? `${profile.type}:${profile.id}` : null;
-    const myPoints = myKey ? (scores.get(myKey) || 0) : 0;
+    const profile = getCurrentProfile();
+    const myKey = profile ? `${profile.type}:${profile.id}` : null;
 
-    renderMine(myPoints);
     renderRanking(members, scores, myKey);
+
   } catch (e) {
-    console.error(e);
-    alert(e?.message || "No se pudo cargar el ranking.");
-  } finally {
-    setLoading(false);
+    console.error("Error en ranking mensual:", e);
   }
 }
 
-/* ====================== Eventos ====================== */
-window.addEventListener("DOMContentLoaded", loadMonthly);
-window.addEventListener("homeChanged", loadMonthly);
-window.addEventListener("profileChanged", loadMonthly);
+// ---------------------------
+// Eventos
+// ---------------------------
+window.addEventListener("DOMContentLoaded", loadRankingMensual);
+window.addEventListener("homeChanged", loadRankingMensual);
+window.addEventListener("profileChanged", loadRankingMensual);
+document.getElementById("btnSemanal")?.addEventListener("click", () => {
+  window.location.href = "rankingsemanal.html";
+});

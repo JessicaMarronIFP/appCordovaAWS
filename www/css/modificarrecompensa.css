@@ -78,3 +78,21 @@
     text-decoration: underline;
     color: var(--azul-pizarra);
   }
+  /* ------------------------------
+   CHECKBOX "ACTIVA"
+------------------------------ */
+.campo.inline {
+  display: block;
+  text-align: left;
+  margin-top: 8px;
+}
+
+.campo.inline label.checkbox {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+
+.campo.inline span {
+  white-space: nowrap;
+}

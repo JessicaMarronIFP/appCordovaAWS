@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliminar Hogar</title>
+
+  <!-- ================================
+       ESTILOS BASE DEL PROYECTO
+     ================================ -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/eliminarhogar.css" />
+
+  <!-- Píldoras globales (Hogar / Usuario) -->
+  <link rel="stylesheet" href="css/comun.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ============================================================
+         LOGO REUTILIZABLE (cargado desde logo.html)
+         ============================================================ -->
+    <div id="site-header"></div>
+
+    <!-- ============================================================
+         TOPBAR (selector de hogar, usuario, insignias…)
+         ============================================================ -->
+    <div id="site-topbar"></div>
+
+    <!-- ============================================================
+         TÍTULO PRINCIPAL + PÍLDORA HOGAR
+         ============================================================ -->
+    <header>
+      <h1>Eliminar hogar</h1>
+    </header>
+
+    <!-- Píldora del hogar actual (se rellena desde comun.js) -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- ============================================================
+         CONTENEDOR PRINCIPAL DE LA PANTALLA
+         ============================================================ -->
+    <div class="eliminar-hogar-container">
+      <h2>Hogares de los que eres administrador</h2>
+      <p id="infoHogarAdmin">
+        Aquí puedes eliminar hogares en los que tengas rol <strong>ADMIN</strong>.
+      </p>
+
+      <!-- Lista donde se pintarán los hogares administrados -->
+      <div id="listaHogaresAdmin" class="hogares-admin-list"></div>
+
+      <!-- Mensaje cuando no hay hogares para eliminar -->
+      <p id="textoVacio" class="texto-vacio" style="display:none;">
+        No hay hogares para eliminar.
+      </p>
+
+      <!-- Mensajes de estado (errores, confirmaciones, etc.) -->
+      <div id="mensajeEstado" class="mensaje-estado"></div>
+    </div>
+
+    <!-- Enlace para volver a la pantalla de hogares -->
+    <a class="atras" href="hogares.html">Atrás</a>
+
+  </div> <!-- /app -->
+
+  <!-- ============================================================
+       CARGA DEL LOGO
+       ============================================================ -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then(r => r.text())
+        .then(html => {
+          const header = document.getElementById("site-header");
+          if (header) header.innerHTML = html;
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ============================================================
+       AMPLIFY + CONFIGURACIÓN AWS
+       ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      // Obtenemos la instancia de Amplify (bundle o namespace)
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+
+      // Configuramos Amplify con el aws-exports del proyecto
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
+
+  <!-- ============================================================
+       AUTENTICACIÓN + TOPBAR
+       ============================================================ -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    /*
+      Monta la barra superior:
+        - Fuerza sesión (si es posible) antes de montarla
+        - Inyecta topbar.html dentro de #site-topbar
+        - Llama a initTopbar() y refreshTopbar() si existen
+    */
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        if (window.Auth && window.Auth.currentSession) {
+          await window.Auth.currentSession();
+        }
+      } catch (e) {
+        console.warn("No se pudo obtener la sesión antes de la topbar:", e);
+      }
+
+      const mount = document.getElementById("site-topbar");
+      if (!mount) return;
+
+      try {
+        const html = await fetch("topbar.html").then(r => r.text());
+        mount.innerHTML = html;
+
+        // Si el topbar expone getCurrentHome, lo reutilizamos;
+        // si no, usamos currentHome (definido en otros scripts).
+        if (!window.getCurrentHome && window.currentHome) {
+          window.getCurrentHome = window.currentHome;
+        }
+
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.refreshTopbar) window.refreshTopbar(mount);
+      } catch (e) {
+        console.warn("Error montando topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ============================================================
+       PÍLDORAS GLOBALES (Hogar / Usuario)
+       ============================================================ -->
+  <script src="js/comun.js"></script>
+  <script>
+    /*
+      Actualiza la píldora de hogar al cargar la pantalla
+      y cada vez que se cambie de hogar en la topbar.
+    */
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ============================================================
+       REGLA GLOBAL: JUNIORS NO PUEDEN ENTRAR AQUÍ
+       ============================================================ -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
+  <!-- Notificación premium (reutilizable en varias pantallas) -->
+  <script src="js/premiumnotificacion.js"></script>
+
+  <!-- ============================================================
+       LÓGICA ESPECÍFICA DE ELIMINAR HOGAR
+       ============================================================ -->
+  <script src="js/eliminarhogar.js" defer></script>
+
+</body>
+</html>

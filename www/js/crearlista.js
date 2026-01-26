@@ -1,175 +1,260 @@
-// js/crearlista.js
+/* ============================================================================
+   crearlista.js
+   ----------------------------------------------------------------------------
+   Lógica de creación y edición de Listas en HomeTaskManager.
+
+   Gestión incluida:
+     • Añadir / eliminar ítems dinámicamente
+     • Cargar lista existente (modo edición)
+     • Crear o actualizar lista pública / privada
+     • Bloqueos automáticos para perfiles JUNIOR
+     • Lectura de hogar activo (topbar)
+     • Validación y envío a AWS AppSync (GraphQL)
+   ============================================================================ */
+
 (() => {
-  'use strict';
 
-  // ---------------- Amplify/graphql helpers (comunes.js ya monta Amplify) ----------------
-  function ensureGql() {
-    if (typeof window.gql === 'function') return;
+  /* ---------------------------------------------------------
+     Acceso rápido al DOM
+  --------------------------------------------------------- */
+  const $ = id => document.getElementById(id);
 
-    const fromAmp = () => (window.__AMP__?.API && typeof window.__AMP__.API.graphql === 'function') ? window.__AMP__.API : null;
-    const fromGlobal = () => {
-      const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify || {};
-      return A.API || A?.Amplify?.API || null;
-    };
+  /* ---------------------------------------------------------
+     Alias a window.gql (GraphQL de Amplify)
+     IMPORTANTE: esto arregla el "gql is not defined"
+  --------------------------------------------------------- */
+  const gql = (...args) => window.gql(...args);
 
-    const API = fromAmp() || fromGlobal();
-    if (API && typeof API.graphql === 'function') {
-      window.gql = async (query, variables) => {
-        const res = await API.graphql({ query, variables, authMode: 'AMAZON_COGNITO_USER_POOLS' });
-        return res?.data || res;
-      };
+  // Lista de ítems (se renderiza dinámicamente)
+  let itemsLista = [];
+
+  /* ---------------------------------------------------------
+     GraphQL Queries / Mutations necesarias
+  --------------------------------------------------------- */
+  const Q_GET_PUB = `query($id:ID!){
+    getListaPublica(id:$id){ id nombre descripcion items }
+  }`;
+
+  const Q_GET_PRI = `query($id:ID!){
+    getListaPrivada(id:$id){ id nombre descripcion items }
+  }`;
+
+  const M_CREATE_PUB = `mutation($input:CreateListaPublicaInput!){
+    createListaPublica(input:$input){ id }
+  }`;
+
+  const M_CREATE_PRI = `mutation($input:CreateListaPrivadaInput!){
+    createListaPrivada(input:$input){ id }
+  }`;
+
+  const M_UPDATE_PUB = `mutation($input:UpdateListaPublicaInput!){
+    updateListaPublica(input:$input){ id }
+  }`;
+
+  const M_UPDATE_PRI = `mutation($input:UpdateListaPrivadaInput!){
+    updateListaPrivada(input:$input){ id }
+  }`;
+
+  /* ---------------------------------------------------------
+     Helpers globales (perfil + hogar)
+  --------------------------------------------------------- */
+  const getHome = () => {
+    try { return JSON.parse(localStorage.getItem("currentHome")); }
+    catch { return null; }
+  };
+
+  const isJunior = () => {
+    try {
+      const raw = localStorage.getItem("currentProfile");
+      const p = raw ? JSON.parse(raw) : null;
+      return p?.type === "JUNIOR";
+    } catch { return false; }
+  };
+
+  /* ---------------------------------------------------------
+     Renders de ítems dinámicos
+  --------------------------------------------------------- */
+  function escapeHtml(str) {
+    return (str || "").replace(/[&<>"]/g, c => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]
+    ));
+  }
+
+  function renderItems() {
+    const ul = $("lista-items");
+    ul.innerHTML = "";
+
+    if (!itemsLista.length) {
+      const li = document.createElement("li");
+      li.className = "items-empty";
+      li.textContent = "No hay elementos aún.";
+      ul.appendChild(li);
       return;
     }
 
-    let tries = 0;
-    const iv = setInterval(() => {
-      const APIrt = fromAmp() || fromGlobal();
-      if (APIrt && typeof APIrt.graphql === 'function') {
-        clearInterval(iv);
-        window.gql = async (query, variables) => {
-          const res = await APIrt.graphql({ query, variables, authMode: 'AMAZON_COGNITO_USER_POOLS' });
-          return res?.data || res;
-        };
-      } else if (++tries > 80) {
-        clearInterval(iv);
-        console.error('No se pudo inicializar window.gql');
-      }
-    }, 50);
-  }
-  ensureGql();
-
-  // ---------------- Utils ----------------
-  const $ = (id) => document.getElementById(id);
-
-  const getHome = () => {
-    if (typeof window.getCurrentHome === 'function') return window.getCurrentHome();
-    try { return JSON.parse(localStorage.getItem('currentHome')); } catch { return null; }
-  };
-
-  const isJuniorProfile = () => {
-    try {
-      if (typeof window.getCurrentProfile === 'function') {
-        const p = window.getCurrentProfile();
-        if (p?.type === 'JUNIOR') return true;
-      }
-      const raw = localStorage.getItem('currentProfile');
-      if (raw) {
-        const p = JSON.parse(raw);
-        if (p?.type === 'JUNIOR') return true;
-      }
-    } catch {}
-    return false;
-  };
-
-  async function getAuthSub() {
-    try {
-      const s = await window.__AMP__?.Auth?.currentSession();
-      return s.getIdToken().payload.sub;
-    } catch { return null; }
+    itemsLista.forEach((txt, idx) => {
+      const li = document.createElement("li");
+      li.className = "item-row";
+      li.innerHTML = `
+        <span class="item-text">${escapeHtml(txt)}</span>
+        <button type="button" class="item-del" data-idx="${idx}">✕</button>
+      `;
+      ul.appendChild(li);
+    });
   }
 
-  function params() {
+  /* ---------------------------------------------------------
+     Parámetros URL (modo editar)
+  --------------------------------------------------------- */
+  function getParams() {
     const p = new URLSearchParams(location.search);
-    return { id: p.get('id') || null, vis: (p.get('vis') || '').toUpperCase() || null };
-    // vis puede venir preseleccionado cuando se edita
+    return {
+      id:  p.get("id"),
+      vis: p.get("vis"),
+    };
   }
 
-  // ---------------- GraphQL ----------------
-  const Q_GET_PUB   = `query($id:ID!){ getListaPublica(id:$id){ id nombre descripcion } }`;
-  const Q_GET_PRI   = `query($id:ID!){ getListaPrivada(id:$id){ id nombre descripcion } }`;
+  /* ---------------------------------------------------------
+     Cargar datos si se está editando
+  --------------------------------------------------------- */
+  async function cargarEdicion() {
+    const { id, vis } = getParams();
+    if (!id || !vis) return;     // modo "crear", no editar
 
-  const M_CREATE_PUB= `mutation($input:CreateListaPublicaInput!){ createListaPublica(input:$input){ id } }`;
-  const M_CREATE_PRI= `mutation($input:CreateListaPrivadaInput!){ createListaPrivada(input:$input){ id } }`;
+    // Cambiar el título de la página si existe un <header><h1>
+    const titleEl = document.querySelector("header h1");
+    if (titleEl) titleEl.textContent = "Editar lista";
 
-  const M_UPDATE_PUB= `mutation($input:UpdateListaPublicaInput!){ updateListaPublica(input:$input){ id } }`;
-  const M_UPDATE_PRI= `mutation($input:UpdateListaPrivadaInput!){ updateListaPrivada(input:$input){ id } }`;
-
-  // ---------------- Carga de edición ----------------
-  async function cargarEdicionSiAplica() {
-    const { id, vis } = params();
-    if (!id || !vis) return; // modo "crear"
-
-    $('title').textContent = 'Editar lista';
-    $('id').value = id;
-    $('vis').value = vis;
-    $('priv').value = vis;
+    // Guardar info en campos ocultos (si existen)
+    if ($("id"))  $("id").value  = id;
+    if ($("vis")) $("vis").value = vis;
+    if ($("priv")) $("priv").value = vis;
 
     try {
-      const q = vis === 'PUBLICA' ? Q_GET_PUB : Q_GET_PRI;
-      const key = vis === 'PUBLICA' ? 'getListaPublica' : 'getListaPrivada';
-      const res = await window.gql(q, { id });
-      const it = res?.[key];
-      if (!it) return;
-      $('nombre').value = it.nombre || '';
-      $('descripcion').value = it.descripcion || '';
-    } catch (e) {
-      console.error(e);
-      alert(e?.errors?.[0]?.message || e?.message || 'No se pudo cargar la lista.');
+      const query = vis === "PUBLICA" ? Q_GET_PUB : Q_GET_PRI;
+      const key   = vis === "PUBLICA" ? "getListaPublica" : "getListaPrivada";
+      const res   = await gql(query, { id });
+
+      const data = res?.[key];
+      if (!data) return;
+
+      $("nombre").value      = data.nombre || "";
+      $("descripcion").value = data.descripcion || "";
+
+      itemsLista = Array.isArray(data.items) ? [...data.items] : [];
+      renderItems();
+
+    } catch (err) {
+      console.error(err);
+      alert("No se pudo cargar la lista.");
     }
   }
 
-  // ---------------- Guardar ----------------
+  /* ---------------------------------------------------------
+     Guardar lista (crear o actualizar)
+  --------------------------------------------------------- */
   async function onSubmit(ev) {
     ev.preventDefault();
 
     const home = getHome();
-    if (!home?.id) { alert('Selecciona un hogar.'); return; }
+    if (!home?.id) return alert("Selecciona un hogar en la barra superior.");
 
-    const { id, vis: visFromUrl } = params();
-    let vis = visFromUrl || $('priv').value;
-    if (isJuniorProfile()) vis = 'PUBLICA'; // junior no puede crear privadas
+    const { id, vis: visURL } = getParams();
+    let vis = visURL || $("priv").value;
 
-    const nombre = $('nombre').value.trim();
-    const descripcion = $('descripcion').value.trim() || null;
-    if (!nombre) { alert('El nombre es obligatorio.'); return; }
+    // Junior NO puede crear listas privadas
+    if (isJunior()) vis = "PUBLICA";
 
-    const base = { hogarId: home.id, nombre, descripcion };
+    const nombre = $("nombre").value.trim();
+    const descripcion = $("descripcion").value.trim() || null;
+    if (!nombre) return alert("El nombre es obligatorio.");
+
+    const base = {
+      hogarId: home.id,
+      nombre,
+      descripcion,
+      items: itemsLista,
+    };
 
     try {
       if (!id) {
-        // crear
-        if (vis === 'PUBLICA') {
-          await window.gql(M_CREATE_PUB, { input: base });
+        // ----- Crear -----
+        if (vis === "PUBLICA") {
+          await gql(M_CREATE_PUB, { input: base });
         } else {
           const sub = await getAuthSub();
-          await window.gql(M_CREATE_PRI, { input: { ...base, ownerId: sub } });
+          await gql(M_CREATE_PRI, { input: { ...base, ownerId: sub } });
         }
       } else {
-        // actualizar
-        const upd = { id, nombre, descripcion };
-        if (vis === 'PUBLICA') await window.gql(M_UPDATE_PUB, { input: upd });
-        else                   await window.gql(M_UPDATE_PRI, { input: upd });
+        // ----- Actualizar -----
+        const upd = { id, nombre, descripcion, items: itemsLista };
+
+        if (vis === "PUBLICA") {
+          await gql(M_UPDATE_PUB, { input: upd });
+        } else {
+          await gql(M_UPDATE_PRI, { input: upd });
+        }
       }
-      location.href = 'listas.html';
-    } catch (e) {
-      console.error(e);
-      alert(e?.errors?.[0]?.message || e?.message || 'No se pudo guardar la lista.');
+
+      location.href = "listas.html";
+
+    } catch (err) {
+      console.error("Error guardando lista:", err);
+      alert("No se pudo guardar la lista.");
     }
   }
 
-  // ---------------- Init ----------------
-  window.addEventListener('DOMContentLoaded', async () => {
-    // Si el perfil es junior, bloquear opción "Privada"
-    if (isJuniorProfile()) {
-      const sel = $('priv');
-      if (sel) {
-        sel.value = 'PUBLICA';
-        Array.from(sel.options).forEach(o => { if (o.value === 'PRIVADA') o.hidden = true; });
+  /* ---------------------------------------------------------
+     Inicialización de la pantalla
+  --------------------------------------------------------- */
+  document.addEventListener("DOMContentLoaded", async () => {
+
+    // Bloqueo por perfil JUNIOR
+    if (isJunior()) {
+      const priv = $("priv");
+      if (priv) {
+        priv.value = "PUBLICA";
+        [...priv.options].forEach(o => {
+          if (o.value === "PRIVADA") o.hidden = true;
+        });
       }
     }
 
-    await cargarEdicionSiAplica();
-    $('f')?.addEventListener('submit', onSubmit);
+    // Lista vacía inicial
+    renderItems();
 
-    // Si cambian el perfil desde la topbar, reflejarlo
-    window.addEventListener('profileChanged', () => {
-      if (isJuniorProfile()) {
-        const sel = $('priv');
-        if (sel) {
-          sel.value = 'PUBLICA';
-          Array.from(sel.options).forEach(o => { if (o.value === 'PRIVADA') o.hidden = true; });
-        }
+    // Añadir ítems
+    $("btn-add-item").addEventListener("click", () => {
+      const txt = $("nuevo-item").value.trim();
+      if (!txt) return;
+
+      itemsLista.push(txt);
+      $("nuevo-item").value = "";
+      renderItems();
+    });
+
+    $("nuevo-item").addEventListener("keydown", ev => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        $("btn-add-item").click();
       }
     });
+
+    // Eliminar ítems
+    $("lista-items").addEventListener("click", ev => {
+      const btn = ev.target.closest(".item-del");
+      if (!btn) return;
+
+      const i = Number(btn.dataset.idx);
+      itemsLista.splice(i, 1);
+      renderItems();
+    });
+
+    // Cargar modo edición si corresponde
+    await cargarEdicion();
+
+    // Guardar
+    $("f").addEventListener("submit", onSubmit);
   });
+
 })();

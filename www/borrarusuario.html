@@ -25,8 +25,8 @@
 
     <header><h1>Eliminar mi cuenta</h1></header>
 
-    <!-- ELIMINAR USUARIO ACTUAL -->
-    <section class="danger-card">
+    <!-- CONTENIDO -->
+    <section class="card danger-card">
       <p class="lead">
         Esta acción es <strong>permanente</strong> y no se puede deshacer.
         Se eliminarán tus invitaciones, tu pertenencia a hogares, tus tareas y tu perfil de Usuario.
@@ -56,62 +56,438 @@
       </div>
     </section>
 
+    <a class="atras" href="#" onclick="history.back(); return false;">Atrás</a>
 
-
-    <!-- =======================
-         BLOQUE: ELIMINAR JUNIOR DEL HOGAR
-         ======================= -->
-    <section class="danger-card">
-      <h2>Eliminar junior del hogar</h2>
-      <p class="lead">
-        Esto eliminará las tareas asignadas al junior, sus vínculos con el hogar y su perfil de junior.
-      </p>
-
-      <!-- selector del junior del hogar activo -->
-      <div class="campo">
-        <label for="selJunior">Selecciona el junior a eliminar</label>
-        <select id="selJunior">
-          <option value="">— Seleccionar —</option>
-        </select>
-      </div>
-
-      <ul class="bullets">
-        <li>Debes estar autenticado.</li>
-        <li>Debes seleccionar un hogar en la barra superior.</li>
-        <li>Escribe <code>ELIMINAR</code> y marca la casilla para continuar.</li>
-      </ul>
-
-      <div class="confirm">
-        <label>
-          <input type="checkbox" id="chkConfirmJ" />
-          Confirmo que deseo eliminar al junior seleccionado y sus datos.
-        </label>
-        <div class="typecheck">
-          <input id="txtConfirmJ" type="text" placeholder="Escribe: ELIMINAR" autocomplete="off" />
-        </div>
-        <button id="btnDeleteJunior" class="btn danger" disabled>Eliminar junior</button>
-      </div>
-
-      <div id="progressJ" class="progress">
-        <div class="row"><span>Estado:</span> <span id="statusJ">Esperando confirmación…</span></div>
-        <div class="log" id="logJ"></div>
-      </div>
-    </section>
-
-
-
-    <a class="atras" href="inicio.html">Atrás</a>
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+
+
+
+  <!-- ====== Amplify / Configuración como en tu plantilla ====== -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    // Config Amplify + inyección de JWT para AppSync (igual que en plantilla.html)
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      if (!A) { console.error("aws-amplify no disponible"); return; }
+      const amplifyObj = (typeof A.configure === "function") ? A : A.Amplify;
+      if (!amplifyObj?.configure) { console.error("Amplify.configure no encontrado"); return; }
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+      try { amplifyObj.configure(window.aws_exports); } catch (e) { console.error(e); }
 
-  <!-- Lógica hogares, amplify, logo y topbar -->
-  <script src="js/comunes.js"></script>
-  <script src="js/borrarusuario.js"></script>
+      const API  = A.API  || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+      window.__AMP__ = { API, Auth }; // acceso sencillo
+    })();
+  </script>
+
+  <!-- ====== Protección de ruta (debe haber sesión) ====== -->
+  <script>
+    (function () {
+      function check() {
+        const { Auth } = window.__AMP__ || {};
+        if (!Auth) return;
+        Auth.currentAuthenticatedUser().catch(() => {
+          window.location.href = 'index.html';
+        });
+      }
+      document.addEventListener('deviceready', check, false);
+      window.addEventListener('DOMContentLoaded', check);
+    })();
+  </script>
+
+  <!-- ====== Lógica de borrado ====== -->
+<script>
+  (function () {
+    const $btnDelete  = document.getElementById('btnDelete');
+    const $chkConfirm = document.getElementById('chkConfirm');
+    const $txtConfirm = document.getElementById('txtConfirm');
+    const $status     = document.getElementById('status');
+    const $log        = document.getElementById('log');
+
+    const { API, Auth } = window.__AMP__ || {};
+    if (!API || !Auth) {
+      console.error("No se encontraron API/Auth en window.__AMP__");
+      return;
+    }
+
+    function log(msg) {
+      const p = document.createElement('p');
+      p.textContent = msg;
+      $log.prepend(p);
+    }
+    function setStatus(s) { $status.textContent = s; }
+
+    function validateGate() {
+      const ok = $chkConfirm.checked && ($txtConfirm.value.trim().toUpperCase() === 'ELIMINAR');
+      $btnDelete.disabled = !ok;
+    }
+    $chkConfirm.addEventListener('change', validateGate);
+    $txtConfirm.addEventListener('input', validateGate);
+    validateGate();
+
+    // ==== GraphQL ====
+
+    // Invitaciones
+    const LIST_INVITACIONES = /* GraphQL */ `
+      query ListInvitaciones($filter: ModelInvitacionFilterInput, $limit: Int, $nextToken: String) {
+        listInvitacions(filter: $filter, limit: $limit, nextToken: $nextToken) {
+          items { id }
+          nextToken
+        }
+      }
+    `;
+    const DELETE_INVITACION = /* GraphQL */ `
+      mutation DeleteInvitacion($input: DeleteInvitacionInput!) {
+        deleteInvitacion(input: $input) { id }
+      }
+    `;
+
+    // Pertenencia a hogares por usuario (con rol y nombre de hogar)
+    const USUARIO_HOGAR_BY_USUARIO = /* GraphQL */ `
+      query UsuarioHogarByUsuario($usuarioId: ID!, $limit: Int, $nextToken: String) {
+        usuarioHogarByUsuario(usuarioId: $usuarioId, limit: $limit, nextToken: $nextToken) {
+          items {
+            id
+            hogarId
+            rol
+            hogar { id nombre }
+          }
+          nextToken
+        }
+      }
+    `;
+
+    // Pertenencia a hogares por hogar (para contar admins)
+    const USUARIO_HOGAR_BY_HOGAR = /* GraphQL */ `
+      query UsuarioHogarByHogar($hogarId: ID!, $limit: Int, $nextToken: String) {
+        usuarioHogarByHogar(hogarId: $hogarId, limit: $limit, nextToken: $nextToken) {
+          items {
+            id
+            usuarioId
+            rol
+          }
+          nextToken
+        }
+      }
+    `;
+
+    const DELETE_USUARIO_HOGAR = /* GraphQL */ `
+      mutation DeleteUsuarioHogar($input: DeleteUsuarioHogarInput!) {
+        deleteUsuarioHogar(input: $input) { id }
+      }
+    `;
+
+    // Juniors del usuario
+    const LIST_JUNIORS = /* GraphQL */ `
+      query ListJuniors($filter: ModelJuniorFilterInput, $limit: Int, $nextToken: String) {
+        listJuniors(filter: $filter, limit: $limit, nextToken: $nextToken) {
+          items { id }
+          nextToken
+        }
+      }
+    `;
+
+    const JUNIOR_HOGAR_BY_JUNIOR = /* GraphQL */ `
+      query JuniorHogarByJunior($juniorId: ID!, $limit: Int, $nextToken: String) {
+        juniorHogarByJunior(juniorId: $juniorId, limit: $limit, nextToken: $nextToken) {
+          items { id hogarId }
+          nextToken
+        }
+      }
+    `;
+
+    const DELETE_JUNIOR_HOGAR = /* GraphQL */ `
+      mutation DeleteJuniorHogar($input: DeleteJuniorHogarInput!) {
+        deleteJuniorHogar(input: $input) { id }
+      }
+    `;
+
+    const DELETE_JUNIOR = /* GraphQL */ `
+      mutation DeleteJunior($input: DeleteJuniorInput!) {
+        deleteJunior(input: $input) { id }
+      }
+    `;
+
+    // Perfil Usuario
+    const DELETE_USUARIO = /* GraphQL */ `
+      mutation DeleteUsuario($input: DeleteUsuarioInput!) {
+        deleteUsuario(input: $input) { id }
+      }
+    `;
+
+    // ==== Helpers ====
+
+    // deleteAll genérico con nextToken parametrizable
+    async function deleteAll(listQuery, listVars, getItems, getNextToken, deleteMutation) {
+      let nextToken = null, count = 0;
+      do {
+        const res = await API.graphql({
+          query: listQuery,
+          variables: { ...listVars, nextToken, limit: 100 },
+          authMode: "AMAZON_COGNITO_USER_POOLS"
+        });
+        const items = getItems(res) || [];
+        for (const it of items) {
+          await API.graphql({
+            query: deleteMutation,
+            variables: { input: { id: it.id } },
+            authMode: "AMAZON_COGNITO_USER_POOLS"
+          });
+          count++;
+        }
+        nextToken = getNextToken(res);
+      } while (nextToken);
+      return count;
+    }
+
+    // Comprueba que en los hogares donde este usuario es ADMIN haya al menos otro ADMIN
+    async function ensureOtherAdmins(usuarioId) {
+      const hogaresAdmin = [];
+      let nextToken = null;
+
+      // 1) Obtener todas las relaciones de este usuario con hogares
+      do {
+        const res = await API.graphql({
+          query: USUARIO_HOGAR_BY_USUARIO,
+          variables: { usuarioId, nextToken, limit: 100 },
+          authMode: "AMAZON_COGNITO_USER_POOLS"
+        });
+        const data  = res?.data?.usuarioHogarByUsuario;
+        const items = data?.items || [];
+        for (const it of items) {
+          if (it.rol === "ADMIN" && it.hogarId) {
+            hogaresAdmin.push({
+              hogarId: it.hogarId,
+              nombre: it.hogar?.nombre || "(hogar sin nombre)"
+            });
+          }
+        }
+        nextToken = data?.nextToken || null;
+      } while (nextToken);
+
+      const hogaresSinOtroAdmin = [];
+      const vistos = new Set();
+
+      // 2) Para cada hogar administrado, contar cuántos ADMIN hay
+      for (const h of hogaresAdmin) {
+        if (vistos.has(h.hogarId)) continue;
+        vistos.add(h.hogarId);
+
+        let totalAdmins = 0;
+        let nt = null;
+        do {
+          const res = await API.graphql({
+            query: USUARIO_HOGAR_BY_HOGAR,
+            variables: { hogarId: h.hogarId, nextToken: nt, limit: 100 },
+            authMode: "AMAZON_COGNITO_USER_POOLS"
+          });
+          const data  = res?.data?.usuarioHogarByHogar;
+          const items = data?.items || [];
+          totalAdmins += items.filter((u) => u.rol === "ADMIN").length;
+          nt = data?.nextToken || null;
+        } while (nt);
+
+        if (totalAdmins <= 1) {
+          hogaresSinOtroAdmin.push(h.nombre);
+        }
+      }
+
+      return hogaresSinOtroAdmin;
+    }
+
+    // Borra todos los juniors cuyo ownerId == sub, junto con sus JuniorHogar
+    async function deleteJuniorsOfUser(ownerId) {
+      let totalDeletedJuniors = 0;
+      let nextToken = null;
+
+      do {
+        const res = await API.graphql({
+          query: LIST_JUNIORS,
+          variables: { filter: { ownerId: { eq: ownerId } }, nextToken, limit: 100 },
+          authMode: "AMAZON_COGNITO_USER_POOLS"
+        });
+        const data    = res?.data?.listJuniors;
+        const juniors = data?.items || [];
+
+        for (const jr of juniors) {
+          const juniorId = jr.id;
+
+          // Borrar todos los JuniorHogar de ese junior
+          let nt = null;
+          do {
+            const resJH = await API.graphql({
+              query: JUNIOR_HOGAR_BY_JUNIOR,
+              variables: { juniorId, nextToken: nt, limit: 100 },
+              authMode: "AMAZON_COGNITO_USER_POOLS"
+            });
+            const dataJH  = resJH?.data?.juniorHogarByJunior;
+            const jhItems = dataJH?.items || [];
+
+            for (const jh of jhItems) {
+              await API.graphql({
+                query: DELETE_JUNIOR_HOGAR,
+                variables: { input: { id: jh.id } },
+                authMode: "AMAZON_COGNITO_USER_POOLS"
+              });
+            }
+
+            nt = dataJH?.nextToken || null;
+          } while (nt);
+
+          // Borrar el propio junior
+          await API.graphql({
+            query: DELETE_JUNIOR,
+            variables: { input: { id: juniorId } },
+            authMode: "AMAZON_COGNITO_USER_POOLS"
+          });
+          totalDeletedJuniors++;
+        }
+
+        nextToken = data?.nextToken || null;
+      } while (nextToken);
+
+      return totalDeletedJuniors;
+    }
+
+    // ==== Handler principal ====
+
+    async function handleDelete() {
+      // por si acaso, revalidamos la "puerta"
+      validateGate();
+      if ($btnDelete.disabled) return;
+
+      $btnDelete.disabled = true;
+      setStatus('Preparando…');
+
+      try {
+        const user = await Auth.currentAuthenticatedUser();
+        const sub  = user?.attributes?.sub;
+        if (!sub) throw new Error('No se pudo obtener el id de usuario (sub).');
+
+        // 0) Comprobar que no deja hogares sin ADMIN
+        setStatus('Comprobando hogares administrados…');
+        const hogaresSinAdmin = await ensureOtherAdmins(sub);
+        if (hogaresSinAdmin.length > 0) {
+          setStatus('❌ No se puede eliminar la cuenta.');
+          log('Debes asignar otro administrador en estos hogares antes de eliminar tu cuenta:');
+          hogaresSinAdmin.forEach((nombre) => log(' - ' + nombre));
+          $btnDelete.disabled = false;
+          return;
+        }
+
+        // 1) Invitaciones creadas por mí
+        setStatus('Eliminando invitaciones…');
+        const invCount = await deleteAll(
+          LIST_INVITACIONES,
+          { filter: { ownerId: { eq: sub } } },
+          (r) => r?.data?.listInvitacions?.items || [],
+          (r) => r?.data?.listInvitacions?.nextToken || null,
+          DELETE_INVITACION
+        );
+        log(`Invitaciones eliminadas: ${invCount}`);
+
+        // 2) Juniors que cuelgan de este usuario
+        setStatus('Eliminando juniors y sus vínculos…');
+        const juniorsCount = await deleteJuniorsOfUser(sub);
+        log(`Juniors eliminados: ${juniorsCount}`);
+
+        // 3) Vínculos a hogares (UsuarioHogar)
+        setStatus('Eliminando pertenencia a hogares…');
+        const uhCount = await deleteAll(
+          USUARIO_HOGAR_BY_USUARIO,
+          { usuarioId: sub },
+          (r) => r?.data?.usuarioHogarByUsuario?.items || [],
+          (r) => r?.data?.usuarioHogarByUsuario?.nextToken || null,
+          DELETE_USUARIO_HOGAR
+        );
+        log(`Vínculos a hogares eliminados: ${uhCount}`);
+
+        // 4) Registro de Usuario (perfil)
+        setStatus('Eliminando perfil de usuario…');
+        try {
+          await API.graphql({
+            query: DELETE_USUARIO,
+            variables: { input: { id: sub } },
+            authMode: "AMAZON_COGNITO_USER_POOLS"
+          });
+          log('Perfil de usuario eliminado.');
+        } catch (e) {
+          log('Perfil de usuario no encontrado o ya eliminado.');
+        }
+
+        // 5) Borrar cuenta de Cognito
+        setStatus('Eliminando cuenta de acceso…');
+        await Auth.deleteUser();
+        log('Cuenta eliminada en Cognito.');
+
+        setStatus('✅ Todo eliminado. Cerrando sesión…');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+      } catch (e) {
+        console.error(e);
+        const msg = e?.errors?.[0]?.message || e.message || String(e);
+        setStatus('❌ Error al eliminar.');
+        log(msg);
+
+        if (/not authorized|expired|refresh/i.test(msg) || /password.*recent/i.test(msg)) {
+          log('Vuelve a iniciar sesión e inténtalo de nuevo.');
+        }
+        $btnDelete.disabled = false;
+      }
+    }
+
+    $btnDelete.addEventListener('click', handleDelete);
+  })();
+</script>
+
+
+  <!-- Topbar (HTML + lógica), igual que en tu plantilla -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- Auth helpers comunes (si los usas en otras páginas) -->
+  <script src="js/auth.js"></script>
+
+
+  <script src="js/redirigirjunior.js"></script>
+<script>
+  redigirirJunior("inicio.html");  // o "mistareas.html" u otra
+</script>
+
+
+
 </body>
 </html>

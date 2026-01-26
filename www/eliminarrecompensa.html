@@ -5,21 +5,25 @@
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <title>Eliminar Recompensa</title>
 
-  <!-- Estilos -->
+  <!-- Estilos globales -->
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/eliminarrecompensa.css" />
-  
- 
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
 </head>
 
 <body>
   <div class="app">
+
     <!-- Logo -->
     <div id="site-header"></div>
 
     <!-- Topbar -->
-    <div id="site-topbar"></div>
+    <div id="site-topbar"></div> 
 
     <!-- Título -->
     <header>
@@ -27,38 +31,69 @@
       <p class="subtitulo danger">Cuidado: aquí puedes borrar recompensas definitivamente.</p>
     </header>
 
-    <!-- Contenido principal -->
-    <main class="contenido container">
-      <form id="formEliminarRecompensa" class="formulario card">
+    <!-- Contenido principal (sin tarjetas ni paneles) -->
+    <main class="contenido">
+      <form id="formEliminarRecompensa">
+
         <div class="campo">
           <label for="recompensa">Selecciona la recompensa que deseas eliminar</label>
-          <select id="recompensa" name="recompensa" required>
+          <select id="recompensa" required>
             <option value="">— Selecciona —</option>
           </select>
         </div>
 
-        <div class="acciones">
-          <button type="submit" class="btn btn-eliminar">Eliminar seleccionada</button>
-          <button id="btnEliminarTodas" type="button" class="btn btn-eliminar-todas">Eliminar TODAS</button>
-        </div>
+        <button type="submit" class="btn btn-eliminar">Eliminar seleccionada</button>
+        <button id="btnEliminarTodas" type="button" class="btn btn-eliminar-todas">Eliminar TODAS</button>
+
         <div id="progress" class="progress" style="display:none;"></div>
+
       </form>
 
       <a class="atras" href="gestionrecompensas.html">Atrás</a>
     </main>
   </div>
 
-    <!-- ============ Amplify + exports ============ -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- Logo y topbar -->
+  <script>
+    (async () => {
+      try {
+        const logoHtml = await (await fetch("logo.html")).text();
+        document.getElementById("site-header").innerHTML = logoHtml;
+
+        const topbarHtml = await (await fetch("topbar.html")).text();
+        const mount = document.getElementById("site-topbar");
+        mount.innerHTML = topbarHtml;
+
+        if (window.initTopbar) window.initTopbar(mount);
+      } catch (e) {
+        console.warn("Error cargando logo o topbar:", e);
+      }
+    })();
+  </script>
+
+  <!-- Amplify -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify() {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <!-- Auth + Topbar -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
 
-  <!-- ============ Lógica de eliminar recompensa ============ -->
-  <script src="js/eliminarrecompensa.js"></script>
+  <!-- JS limpio de eliminar recompensa -->
+  <script src="js/eliminarrecompensa.js" defer></script>
 
-  
+  <!-- Redirección si es junior -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
 </body>
 </html>

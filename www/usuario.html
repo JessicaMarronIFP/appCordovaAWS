@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Usuario</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/usuario.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
+
+    <!-- Barra superior -->
+    <div id="site-topbar"></div>
+
+    <!-- Contenido principal -->
+    <header><h1>Usuario</h1></header>
+
+    <!-- Botones principales -->
+    <div class="contenedor-botones">
+      <button onclick="window.location.href='crearusuario.html'">Crear usuario</button>
+      <button onclick="window.location.href='modificarusuario.html'">Modificar usuario</button>
+      <button onclick="window.location.href='miembros.html'">Miembros del hogar</button>
+      <button onclick="window.location.href='borrarusuario.html'">Eliminar cuenta</button>
+    </div>
+
+    <!-- Enlace atrás -->
+    <a class="atras" href="inicio.html">Atrás</a>
+  </div>
+
+  <!-- ======================================
+       CARGA DE COMPONENTES REUTILIZABLES
+       ====================================== -->
+
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ========== AMPLIFY (como en inicio.html) ========== -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      if (!A) { console.error("aws-amplify no disponible"); return; }
+
+      const amplifyObj = (typeof A.configure === "function") ? A : A.Amplify;
+      if (!amplifyObj?.configure) { console.error("Amplify.configure no encontrado"); return; }
+
+      try {
+        amplifyObj.configure(window.aws_exports);
+      } catch (e) {
+        console.error("Error en Amplify.configure", e);
+        return;
+      }
+
+      const API  = A.API  || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ========== TOPBAR (HTML + lógica) ========== -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ========== AUTENTICACIÓN (protección de ruta) ========== -->
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = A && (A.Auth || (A.Amplify && A.Amplify.Auth));
+
+      document.addEventListener('deviceready', check, false);
+      window.addEventListener('DOMContentLoaded', check);
+      async function check() {
+        try { await Auth.currentAuthenticatedUser(); }
+        catch { window.location.href = 'index.html'; }
+      }
+    })();
+  </script>
+  <!-- ========== EFECTO VISUAL DE CLIC EN BOTONES ========== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("button[onclick]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          btn.classList.add("clic");
+          setTimeout(() => btn.classList.remove("clic"), 200);
+        });
+      });
+    });
+  </script>
+
+  <script src="js/redirigirjunior.js"></script>
+<script>
+  redigirirJunior("inicio.html");  // o "mistareas.html" u otra
+</script>
+
+
+</body>
+</html>

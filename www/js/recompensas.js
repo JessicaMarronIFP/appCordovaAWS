@@ -1,322 +1,473 @@
+(function () {
+  // ===== Amplify =====
+  const API = window.aws_amplify?.API;
+  const graphqlOperation = window.aws_amplify?.graphqlOperation;
 
-  (function () {
-    /* ------------ Helpers topbar/profile ------------ */
-    function readLocalHome() { try { return JSON.parse(localStorage.getItem("currentHome") || "null"); } catch { return null; } }
-    function getCurrentProfile() { try { return JSON.parse(localStorage.getItem("currentProfile") || "null"); } catch { return null; } }
-    function getHome() {
-      if (typeof window.getCurrentHome === "function") { const h = window.getCurrentHome(); if (h && h.id) return h; }
-      return readLocalHome();
+  if (!API) {
+    console.error("Amplify API no disponible (window.aws_amplify.API). Revisa libs/aws-amplify.min.js");
+    return;
+  }
+
+  async function gql(query, variables) {
+    try {
+      if (graphqlOperation) return await API.graphql(graphqlOperation(query, variables));
+      return await API.graphql({ query, variables });
+    } catch (e) {
+      console.error("GraphQL error RAW:", e);
+      if (e?.errors) console.error("GraphQL errors:", e.errors);
+      if (e?.data) console.error("GraphQL data:", e.data);
+      if (e?.errors?.[0]?.message) console.error("GraphQL message:", e.errors[0].message);
+      throw e;
     }
-    async function waitForHome(timeoutMs = 6000, intervalMs = 150) {
-      return new Promise((resolve, reject) => {
-        const start = Date.now();
-        (function tick() {
-          const h = getHome();
-          if (h && h.id) return resolve(h);
-          if (Date.now() - start > timeoutMs) return reject(new Error("No se pudo obtener el hogar activo."));
-          setTimeout(tick, intervalMs);
-        })();
-      });
+  }
+
+  // ===== DOM =====
+  const elPuntosDisponibles = document.getElementById("puntosDisponibles");
+  const elKpiGanados = document.getElementById("kpiGanados");
+  const elKpiGastados = document.getElementById("kpiGastados");
+  const elKpiDisponibles = document.getElementById("kpiDisponibles");
+
+  const listaRecompensas = document.getElementById("listaRecompensas");
+  const emptyState = document.getElementById("emptyState");
+
+
+  const listaSolicitadas = document.getElementById("listaRecompensasSolicitadas");
+  const emptySolicitadas = document.getElementById("emptyStateSolicitadas");
+
+  // ===== Helpers =====
+  function getMesActual() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    return `${y}-${m}-01`; // AWSDate
+  }
+
+  function getRangoMesActualAWSDate() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = d.getMonth(); // 0..11
+    const first = new Date(y, m, 1);
+    const last = new Date(y, m + 1, 0);
+
+    const awsDate = (dd) =>
+      `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
+
+    return { start: awsDate(first), end: awsDate(last) };
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function formatFecha(dtStr) {
+    try {
+      const d = new Date(dtStr);
+      return d.toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+    } catch {
+      return dtStr || "";
+    }
+  }
+
+  function setEmpty(el, show) {
+    if (!el) return;
+    el.style.display = show ? "block" : "none";
+  }
+
+  // ✅ Leer hogar/perfil 
+  function getHogarIdActual() {
+    const home = window.getCurrentHome?.();
+    if (home?.id) return home.id;
+
+    try {
+      const raw = localStorage.getItem("currentHome");
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed?.id || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function getPersonaActual() {
+    const p = window.getCurrentProfile?.();
+    if (p?.id) {
+      const tipo = (p.type || "").toUpperCase() === "JUNIOR" ? "JUNIOR" : "USUARIO";
+      return { type: tipo, id: p.id };
     }
 
-    /* ------------ Fechas ------------ */
-    function toAWSDateTimeISO(d) { return new Date(d).toISOString(); }
-    function currentMonthRange(today = new Date()) {
-      const first = new Date(today.getFullYear(), today.getMonth(), 1, 0, 0, 0, 0);
-      const last  = new Date(today.getFullYear(), today.getMonth() + 1, 0, 23, 59, 59, 999);
-      const awsDate = (dd) => `${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,"0")}-${String(dd.getDate()).padStart(2,"0")}`;
-      return { start: awsDate(first), end: awsDate(last) };
+    try {
+      const raw = localStorage.getItem("currentProfile");
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (!parsed?.id) return { type: "USUARIO", id: "" };
+      const tipo = (parsed.type || "").toUpperCase() === "JUNIOR" ? "JUNIOR" : "USUARIO";
+      return { type: tipo, id: parsed.id };
+    } catch {
+      return { type: "USUARIO", id: "" };
     }
-    function firstDayOfMonthYMD(d = new Date()) {
-      const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,"0");
-      return `${y}-${m}-01`;
-    }
-    function currentProfileKey() {
-      const p = getCurrentProfile(); // { type: "OWNER"|"JUNIOR", id }
-      if (!p?.type || !p?.id) return null;
-      return { key: `${p.type}:${p.id}`, type: p.type, id: p.id };
-    }
+  }
 
-    /* ------------ GraphQL ------------ */
-    const gql = window.gql;
+  window.getPersonaActual = getPersonaActual;
+  window.getHogarIdActual = getHogarIdActual;
 
-    // Recompensas
-    const Q_BY_HOGAR = /* GraphQL */ `
-      query RecompensasByHogar($hogarId: ID!, $limit: Int) {
-        recompensasByHogar(hogarId: $hogarId, limit: $limit) {
-          items { id nombre descripcion puntos politicaUso activa fechaExpiracion vecesCanjeada updatedAt }
-          nextToken
+  // ===== GraphQL =====
+  const RECOMPENSAS_BY_HOGAR = /* GraphQL */ `
+    query RecompensasByHogar($hogarId: ID!, $limit: Int) {
+      recompensasByHogar(hogarId: $hogarId, limit: $limit) {
+        items {
+          id
+          hogarId
+          nombre
+          descripcion
+          puntos
+          activa
+          politicaUso
+          fechaExpiracion
+          vecesCanjeada
         }
       }
+    }
+  `;
+
+  const MOVIMIENTOS_BY_HOGAR_BY_MES = /* GraphQL */ `
+    query MovimientosByHogarByMes($hogarId: ID!, $mes: ModelStringKeyConditionInput, $limit: Int) {
+      movimientosByHogarByMes(hogarId: $hogarId, mes: $mes, limit: $limit) {
+        items {
+          id
+          tipo
+          origen
+          referenciaId
+          puntos
+          usuarioId
+          juniorId
+          createdAt
+        }
+      }
+    }
+  `;
+
+  const Q_LIST_TAREAS = /* GraphQL */ `
+    query ListTareas($filter: ModelTareaFilterInput, $limit: Int, $nextToken: String) {
+      listTareas(filter: $filter, limit: $limit, nextToken: $nextToken) {
+        items { usuarioId juniorId puntuacion estado fecha eliminada hogarId }
+        nextToken
+      }
+    }
+  `;
+
+  const Q_LIST_RETO_COMPLETADOS = /* GraphQL */ `
+    query ListRetoCompletados($filter: ModelRetoCompletadoFilterInput, $limit: Int, $nextToken: String) {
+      listRetoCompletados(filter: $filter, limit: $limit, nextToken: $nextToken) {
+        items { usuarioId juniorId puntosOtorgados fecha hogarId }
+        nextToken
+      }
+    }
+  `;
+
+  const CANJES_BY_HOGAR = /* GraphQL */ `
+    query CanjesByHogar($hogarId: ID!, $limit: Int) {
+      canjesByHogar(hogarId: $hogarId, limit: $limit) {
+        items {
+          id
+          recompensaId
+          recompensaNombre
+          puntos
+          usuarioId
+          juniorId
+          estado
+          createdAt
+        }
+      }
+    }
+  `;
+
+  const CREATE_CANJE = /* GraphQL */ `
+    mutation CreateCanjeRecompensa($input: CreateCanjeRecompensaInput!) {
+      createCanjeRecompensa(input: $input) {
+        id
+        estado
+        createdAt
+      }
+    }
+  `;
+
+  const CREATE_MOV = /* GraphQL */ `
+    mutation CreateMovimientoPuntos($input: CreateMovimientoPuntosInput!) {
+      createMovimientoPuntos(input: $input) { id }
+    }
+  `;
+
+  // ===== Render =====
+  function renderRecompensaItem(recompensa, { puedeCanjear, onCanjear }) {
+    const li = document.createElement("li");
+    li.className = "recompensa";
+
+    li.innerHTML = `
+      <div class="info">
+        <div class="nombre">${escapeHtml(recompensa.nombre)}</div>
+        <div class="costo">${recompensa.puntos} pts</div>
+      </div>
+      <button class="btn-canjear ${puedeCanjear ? "" : "disabled"}" ${puedeCanjear ? "" : "disabled"}>
+        Canjear
+      </button>
     `;
-    const M_UPDATE = /* GraphQL */ `
-      mutation UpdateRecompensa($input: UpdateRecompensaInput!) {
-        updateRecompensa(input: $input) { id activa vecesCanjeada }
-      }
+
+    const btn = li.querySelector("button");
+    btn.addEventListener("click", () => onCanjear(btn));
+    return li;
+  }
+
+  function badgeEstado(estado) {
+    const e = (estado || "").toUpperCase();
+    if (e === "COMPLETADA") return `<span class="badge-estado badge-estado--completada">COMPLETADA</span>`;
+    if (e === "RECHAZADA") return `<span class="badge-estado badge-estado--rechazada">RECHAZADA</span>`;
+    return `<span class="badge-estado badge-estado--solicitada">SOLICITADA</span>`;
+  }
+
+  function renderSolicitadaItem(canje) {
+    const li = document.createElement("li");
+    li.className = "recompensa";
+
+    li.innerHTML = `
+      <div class="info">
+        <div class="nombre">
+          ${escapeHtml(canje.recompensaNombre || "Recompensa")}
+          &nbsp;${badgeEstado(canje.estado)}
+        </div>
+        <div class="costo">${canje.puntos} pts · ${formatFecha(canje.createdAt)}</div>
+      </div>
+      <div></div>
     `;
+    return li;
+  }
 
-    // Calcular ganados (idéntico a ranking)
-    const Q_LIST_TAREAS = /* GraphQL */ `
-      query ListTareas($filter: ModelTareaFilterInput, $limit: Int, $nextToken: String) {
-        listTareas(filter: $filter, limit: $limit, nextToken: $nextToken) {
-          items { usuarioId juniorId puntuacion estado updatedAt hogarId }
-          nextToken
-        }
+  // ===== GANADOS =====
+  async function fetchMonthlyTaskScores(hogarId, startAWSDate, endAWSDate) {
+    const scores = new Map();
+    let nextToken = null;
+
+    const estadoOr = [
+      { estado: { eq: "COMPLETADA" } },
+      { estado: { eq: "completada" } },
+      { estado: { eq: "HECHA" } },
+      { estado: { eq: "hecha" } },
+      { estado: { eq: "DONE" } },
+      { estado: { eq: "done" } },
+    ];
+
+    const baseFilter = {
+      hogarId: { eq: hogarId },
+      eliminada: { ne: true },
+      fecha: { between: [startAWSDate, endAWSDate] },
+      or: estadoOr,
+    };
+
+    do {
+      const resp = await gql(Q_LIST_TAREAS, { filter: baseFilter, limit: 500, nextToken });
+      const items = resp?.data?.listTareas?.items || resp?.listTareas?.items || [];
+
+      for (const t of items) {
+        const pts = Number(t?.puntuacion) || 0;
+        if (t?.usuarioId) scores.set(`USUARIO:${t.usuarioId}`, (scores.get(`USUARIO:${t.usuarioId}`) || 0) + pts);
+        if (t?.juniorId)  scores.set(`JUNIOR:${t.juniorId}`, (scores.get(`JUNIOR:${t.juniorId}`) || 0) + pts);
       }
-    `;
-    const Q_LIST_RETO_COMPLETADOS = /* GraphQL */ `
-      query ListRetoCompletados($filter: ModelRetoCompletadoFilterInput, $limit: Int, $nextToken: String) {
-        listRetoCompletados(filter: $filter, limit: $limit, nextToken: $nextToken) {
-          items { usuarioId juniorId puntosOtorgados fecha hogarId }
-          nextToken
-        }
+
+      nextToken = resp?.data?.listTareas?.nextToken || resp?.listTareas?.nextToken || null;
+    } while (nextToken);
+
+    return scores;
+  }
+
+  async function fetchMonthlyChallengeScores(hogarId, startAWSDate, endAWSDate) {
+    const scores = new Map();
+    let nextToken = null;
+
+    const baseFilter = {
+      hogarId: { eq: hogarId },
+      fecha: { between: [startAWSDate, endAWSDate] },
+    };
+
+    do {
+      const resp = await gql(Q_LIST_RETO_COMPLETADOS, { filter: baseFilter, limit: 500, nextToken });
+      const items = resp?.data?.listRetoCompletados?.items || resp?.listRetoCompletados?.items || [];
+
+      for (const rc of items) {
+        const pts = Number(rc?.puntosOtorgados) || 0;
+        if (rc?.usuarioId) scores.set(`USUARIO:${rc.usuarioId}`, (scores.get(`USUARIO:${rc.usuarioId}`) || 0) + pts);
+        if (rc?.juniorId)  scores.set(`JUNIOR:${rc.juniorId}`, (scores.get(`JUNIOR:${rc.juniorId}`) || 0) + pts);
       }
-    `;
 
-    // Movimientos de puntos (ledger)
-    const M_CREATE_MOV = /* GraphQL */ `
-      mutation CreateMovimiento($input: CreateMovimientoPuntosInput!) {
-        createMovimientoPuntos(input: $input) { id }
+      nextToken = resp?.data?.listRetoCompletados?.nextToken || resp?.listRetoCompletados?.nextToken || null;
+    } while (nextToken);
+
+    return scores;
+  }
+
+  function calcularPuntosComoAntes({ persona, taskScores, retoScores, gastado }) {
+    const key = `${persona.type}:${persona.id}`;
+    const earned = (taskScores.get(key) || 0) + (retoScores.get(key) || 0);
+    const saldo = earned - gastado;
+    return { saldo, ganado: earned, gastado };
+  }
+
+  // ===== Canje =====
+  async function solicitarCanje({ hogarId, persona, recompensa }) {
+    await gql(CREATE_CANJE, {
+      input: {
+        hogarId,
+        recompensaId: recompensa.id,
+        recompensaNombre: recompensa.nombre || "",
+        puntos: recompensa.puntos,
+        estado: "SOLICITADA",
+        ...(persona.type === "JUNIOR" ? { juniorId: persona.id } : { usuarioId: persona.id }),
       }
-    `;
-    const Q_MOVS_POR_PERSONA_Y_MES = /* GraphQL */ `
-      query MovimientosByPersonaByMes($key: String!, $limit: Int, $nextToken: String) {
-        movimientosByPersonaByMes(byPersonaByMes: $key, limit: $limit, nextToken: $nextToken) {
-          items { id tipo puntos mes }
-          nextToken
-        }
-      }
-    `;
+    });
 
-    /* ------------ Cálculo de puntos ------------ */
-    async function fetchMonthlyTaskScores(hogarId, startAWSDate, endAWSDate) {
-      const [y1,m1,d1] = startAWSDate.split("-").map(Number);
-      const [y2,m2,d2] = endAWSDate.split("-").map(Number);
-      const startDt = new Date(Date.UTC(y1, m1 - 1, d1, 0, 0, 0, 0));
-      const endDt   = new Date(Date.UTC(y2, m2 - 1, d2, 23, 59, 59, 999));
-      const startISO = toAWSDateTimeISO(startDt);
-      const endISO   = toAWSDateTimeISO(endDt);
-
-      const scores = new Map();
-      let nextToken = null;
-      const baseFilter = { hogarId: { eq: hogarId }, estado: { eq: "completada" }, updatedAt: { between: [startISO, endISO] } };
-
-      do {
-        const resp = await gql(Q_LIST_TAREAS, { filter: baseFilter, limit: 500, nextToken });
-        const items = resp?.listTareas?.items || [];
-        for (const t of items) {
-          const pts = Number(t?.puntuacion) || 0;
-          if (t?.usuarioId) scores.set(`OWNER:${t.usuarioId}`, (scores.get(`OWNER:${t.usuarioId}`) || 0) + pts);
-          if (t?.juniorId)  scores.set(`JUNIOR:${t.juniorId}`, (scores.get(`JUNIOR:${t.juniorId}`) || 0) + pts);
-        }
-        nextToken = resp?.listTareas?.nextToken || null;
-      } while (nextToken);
-
-      return scores;
-    }
-
-    async function fetchMonthlyChallengeScores(hogarId, startAWSDate, endAWSDate) {
-      const scores = new Map();
-      let nextToken = null;
-      const baseFilter = { hogarId: { eq: hogarId }, fecha: { between: [startAWSDate, endAWSDate] } };
-
-      do {
-        const resp = await gql(Q_LIST_RETO_COMPLETADOS, { filter: baseFilter, limit: 500, nextToken });
-        const items = resp?.listRetoCompletados?.items || [];
-        for (const rc of items) {
-          const pts = Number(rc?.puntosOtorgados) || 0;
-          if (rc?.usuarioId) scores.set(`OWNER:${rc.usuarioId}`, (scores.get(`OWNER:${rc.usuarioId}`) || 0) + pts);
-          if (rc?.juniorId)  scores.set(`JUNIOR:${rc.juniorId}`, (scores.get(`JUNIOR:${rc.juniorId}`) || 0) + pts);
-        }
-        nextToken = resp?.listRetoCompletados?.nextToken || null;
-      } while (nextToken);
-
-      return scores;
-    }
-
-    async function fetchMonthlySpent(person, mesYmd) {
-      if (!person) return 0;
-      const personaKey = `${person.id}#${mesYmd}`;
-
-      let spent = 0;
-      let nextToken = null;
-      do {
-        const resp = await gql(Q_MOVS_POR_PERSONA_Y_MES, { key: personaKey, limit: 500, nextToken });
-        const items = resp?.movimientosByPersonaByMes?.items || [];
-        for (const mv of items) {
-          if (mv.tipo === "GASTADO") spent += Number(mv.puntos) || 0;
-        }
-        nextToken = resp?.movimientosByPersonaByMes?.nextToken || null;
-      } while (nextToken);
-
-      return spent;
-    }
-
-    const sumMaps = (...maps) => { const out = new Map(); for (const m of maps) m.forEach((v,k)=>out.set(k,(out.get(k)||0)+v)); return out; };
-
-    /* ------------ Listado / Canje ------------ */
-    function todayYMD() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-    const isExpired = (f) => !!(f && f < todayYMD());
-
-    let MY_POINTS = 0;     // disponibles = ganados - gastados
-    let EARNED = 0;        // ganados
-    let SPENT = 0;         // gastados
-
-    function renderPoints() {
-      const fmt = (n) => (n || 0).toLocaleString("es-ES");
-      document.getElementById("puntosDisponibles").textContent = fmt(MY_POINTS);
-      document.getElementById("kpiGanados").textContent = fmt(EARNED);
-      document.getElementById("kpiGastados").textContent = fmt(SPENT);
-      document.getElementById("kpiDisponibles").textContent = fmt(MY_POINTS);
-    }
-
-    function renderList(items) {
-      const ul = document.getElementById("listaRecompensas");
-      const empty = document.getElementById("emptyState");
-      ul.innerHTML = "";
-
-      const disponibles = items.filter(r => r.activa && !isExpired(r.fechaExpiracion));
-      if (!disponibles.length) { empty.style.display = "block"; return; }
-      empty.style.display = "none";
-
-      for (const r of disponibles) {
-        const costo = Number(r.puntos) || 0;
-        const puedeCanjear = (MY_POINTS >= costo);
-        const li = document.createElement("li");
-        li.className = "recompensa";
-        li.innerHTML = `
-          <div class="info">
-            <span class="nombre">${r.nombre}</span>
-            <span class="costo">${costo} pts</span>
-          </div>
-          <button class="btn-canjear ${puedeCanjear ? '' : 'disabled'}" data-id="${r.id}" ${puedeCanjear ? '' : 'disabled'}>
-            ${puedeCanjear ? 'Canjear' : 'Insuficientes'}
-          </button>
-        `;
-        const btn = li.querySelector(".btn-canjear");
-        btn.addEventListener("click", async () => { if (!puedeCanjear) return; await canjearRecompensa(r, btn); });
-        ul.appendChild(li);
-      }
-    }
-
-    async function loadRecompensas() {
-      const home = getHome(); if (!home?.id || typeof gql !== "function") return;
-      try {
-        const res = await gql(Q_BY_HOGAR, { hogarId: home.id, limit: 200 });
-        const items = (res?.recompensasByHogar?.items || [])
-          .filter(Boolean)
-          .sort((a,b) => {
-            if (a.politicaUso !== b.politicaUso) return a.politicaUso === "PERMANENTE" ? -1 : 1;
-            const fa = a.fechaExpiracion || "9999-12-31";
-            const fb = b.fechaExpiracion || "9999-12-31";
-            return fa.localeCompare(fb);
-          });
-        renderList(items);
-      } catch (e) { console.error("No se pudieron cargar recompensas:", e); }
-    }
-
-    async function canjearRecompensa(reward, btnEl) {
-      const costo = Number(reward.puntos) || 0;
-      const confirmText = reward.politicaUso === "UN_USO"
-        ? `¿Canjear "${reward.nombre}" por ${costo} puntos? (Se desactivará)`
-        : `¿Canjear "${reward.nombre}" por ${costo} puntos? (Recompensa permanente)`;
-      if (!confirm(confirmText)) return;
-
-      const home = getHome();
-      const person = currentProfileKey();
-      if (!home?.id || !person?.id) return alert("No se pudo identificar hogar o perfil actual.");
-      if (MY_POINTS < costo) return alert("No tienes puntos suficientes para canjear esta recompensa.");
-
-      // 1) Registrar gasto mensual
-      const mes = firstDayOfMonthYMD();
-      const movInput = {
-        hogarId: home.id,
+    const mes = getMesActual();
+    await gql(CREATE_MOV, {
+      input: {
+        hogarId,
         mes,
         tipo: "GASTADO",
         origen: "CANJE_RECOMPENSA",
-        referenciaId: reward.id,
-        puntos: costo,
-        byPersonaByMes: `${person.id}#${mes}`,
-        ...(person.type === "OWNER" ? { usuarioId: person.id } : { juniorId: person.id }),
-      };
-
-      // 2) Actualizar recompensa (vecesCanjeada y, si UN_USO, desactivarla)
-      const updateInput = { id: reward.id, vecesCanjeada: (reward.vecesCanjeada || 0) + 1 };
-      if (reward.politicaUso === "UN_USO") updateInput.activa = false;
-
-      try {
-        btnEl.disabled = true;
-        await gql(M_CREATE_MOV, { input: movInput });
-        await gql(M_UPDATE, { input: updateInput });
-
-        // Actualiza panel/saldo
-        SPENT += costo;
-        MY_POINTS = Math.max(0, EARNED - SPENT);
-        renderPoints();
-
-        // Feedback UI
-        if (reward.politicaUso === "UN_USO") {
-          await loadRecompensas();
-        } else {
-          btnEl.textContent = "Canjeado";
-          btnEl.classList.add("canjeado");
-          if (MY_POINTS < costo) {
-            btnEl.textContent = "Insuficientes";
-            btnEl.disabled = true;
-            btnEl.classList.add("disabled");
-            btnEl.classList.remove("canjeado");
-          }
-        }
-      } catch (e) {
-        console.error(e);
-        alert(e?.errors?.[0]?.message || e?.message || "No se pudo canjear la recompensa.");
-        btnEl.disabled = false;
+        referenciaId: recompensa.id,
+        puntos: recompensa.puntos,
+        ...(persona.type === "JUNIOR" ? { juniorId: persona.id } : { usuarioId: persona.id }),
+        byPersonaByMes: `${persona.id}#${mes}`,
       }
-    }
-
-    /* ------------ Init ------------ */
-    async function initPage() {
-      try {
-        const home = await waitForHome();
-        const person = currentProfileKey();
-        const { start, end } = currentMonthRange(new Date());
-        const mes = firstDayOfMonthYMD();
-
-        // Ganados
-        const [taskScores, challengeScores] = await Promise.all([
-          fetchMonthlyTaskScores(home.id, start, end),
-          fetchMonthlyChallengeScores(home.id, start, end),
-        ]);
-        const scores = sumMaps(taskScores, challengeScores);
-        EARNED = person ? (scores.get(person.key) || 0) : 0;
-
-        // Gastados
-        SPENT = await fetchMonthlySpent(person, mes);
-
-        // Disponibles
-        MY_POINTS = Math.max(0, EARNED - SPENT);
-
-        renderPoints();
-        await loadRecompensas();
-
-        // Recalcular si cambia hogar o perfil
-        window.addEventListener("homeChanged", initPage, { once: true });
-        window.addEventListener("profileChanged", initPage, { once: true });
-      } catch (e) {
-        console.error(e);
-        alert(e?.message || "No se pudo inicializar la página de recompensas.");
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", initPage);
-  })();
-
-
-
-
-  if (!localStorage.getItem('visited:recompensas')) {
-    localStorage.setItem('visited:recompensas', '1');
+    });
   }
+
+  async function waitForContext(maxMs = 3000, stepMs = 150) {
+    const start = Date.now();
+    while (Date.now() - start < maxMs) {
+      const hogarId = getHogarIdActual();
+      const persona = getPersonaActual();
+      if (hogarId && persona.id) return { hogarId, persona };
+      await new Promise(r => setTimeout(r, stepMs));
+    }
+    return null;
+  }
+
+  async function loadAll() {
+    const ctx = await waitForContext();
+    if (!ctx) {
+      console.warn("Falta hogarId o profileId (currentHome/currentProfile) aún no listos.");
+      setEmpty(emptyState, true);
+      setEmpty(emptySolicitadas, true);
+      return;
+    }
+
+    const { hogarId, persona } = ctx;
+    const mes = getMesActual();
+    const { start, end } = getRangoMesActualAWSDate();
+
+    let recompRes, movRes, canjeRes, taskScores, retoScores;
+
+    try {
+      [recompRes, movRes, canjeRes, taskScores, retoScores] = await Promise.all([
+        gql(RECOMPENSAS_BY_HOGAR, { hogarId, limit: 200 }),
+        gql(MOVIMIENTOS_BY_HOGAR_BY_MES, { hogarId, mes: { eq: mes }, limit: 300 }),
+        gql(CANJES_BY_HOGAR, { hogarId, limit: 300 }),
+        fetchMonthlyTaskScores(hogarId, start, end),
+        fetchMonthlyChallengeScores(hogarId, start, end),
+      ]);
+    } catch (e) {
+      console.error("Error cargando datos:", e);
+      setEmpty(emptyState, true);
+      setEmpty(emptySolicitadas, true);
+      return;
+    }
+
+    const recompensas = recompRes?.data?.recompensasByHogar?.items || recompRes?.recompensasByHogar?.items || [];
+    const movimientos = movRes?.data?.movimientosByHogarByMes?.items || movRes?.movimientosByHogarByMes?.items || [];
+    const canjes = canjeRes?.data?.canjesByHogar?.items || canjeRes?.canjesByHogar?.items || [];
+
+    // Ledger SOLO de mi persona
+    const myMovs = (movimientos || []).filter((m) => {
+      if (persona.type === "JUNIOR") return m.juniorId === persona.id;
+      return m.usuarioId === persona.id;
+    });
+
+    // GASTADO bruto (canjes)
+    const gastadoBruto = myMovs
+      .filter(m => m.tipo === "GASTADO")
+      .reduce((a, m) => a + (Number(m.puntos) || 0), 0);
+
+    // ✅ DEVOLUCIONES (rechazo) -> se guardan como GANADO + origen AJUSTE
+    const devoluciones = myMovs
+      .filter(m => m.tipo === "GANADO" && m.origen === "AJUSTE")
+      .reduce((a, m) => a + (Number(m.puntos) || 0), 0);
+
+    // ✅ Gastado neto (lo que realmente “se ha gastado” tras rechazos)
+    const gastadoNeto = Math.max(0, gastadoBruto - devoluciones);
+
+    // Ganado “real” (tareas + retos). NO se suma devoluciones aquí.
+    const { saldo, ganado } = calcularPuntosComoAntes({
+      persona,
+      taskScores,
+      retoScores,
+      gastado: gastadoNeto
+    });
+
+    // KPIs
+    elPuntosDisponibles && (elPuntosDisponibles.textContent = String(saldo));
+    elKpiGanados && (elKpiGanados.textContent = String(ganado));
+    elKpiGastados && (elKpiGastados.textContent = String(gastadoNeto));
+    elKpiDisponibles && (elKpiDisponibles.textContent = String(saldo));
+
+    // Disponibles
+    if (listaRecompensas) listaRecompensas.innerHTML = "";
+    const disponibles = (recompensas || []).filter(r => r?.activa);
+    setEmpty(emptyState, disponibles.length === 0);
+
+    disponibles
+      .sort((a, b) => (a.puntos ?? 0) - (b.puntos ?? 0))
+      .forEach((r) => {
+        const puede = saldo >= (r.puntos || 0);
+        const li = renderRecompensaItem(r, {
+          puedeCanjear: puede,
+          onCanjear: async (btn) => {
+            btn.disabled = true;
+            const old = btn.textContent;
+            btn.textContent = "Solicitando...";
+
+            try {
+              await solicitarCanje({ hogarId, persona, recompensa: r });
+              await loadAll();
+            } catch (e) {
+              console.error("Error solicitando canje:", e);
+              alert("No se pudo solicitar la recompensa.");
+              btn.disabled = false;
+              btn.textContent = old;
+            }
+          }
+        });
+
+        listaRecompensas?.appendChild(li);
+      });
+
+    // Solicitadas (mías) - SOLO últimos 30 días
+    if (listaSolicitadas) listaSolicitadas.innerHTML = "";
+
+    const hace30dias = new Date();
+    hace30dias.setDate(hace30dias.getDate() - 30);
+
+    const mias = (canjes || [])
+      .filter(c => (persona.type === "JUNIOR" ? c.juniorId === persona.id : c.usuarioId === persona.id))
+      .filter(c => {
+        const f = new Date(c.createdAt);
+        return !isNaN(f.getTime()) && f >= hace30dias;
+      })
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    setEmpty(emptySolicitadas, mias.length === 0);
+    mias.forEach(c => listaSolicitadas?.appendChild(renderSolicitadaItem(c)));
+  }
+
+  document.addEventListener("DOMContentLoaded", loadAll);
+  window.addEventListener("homeChanged", loadAll);
+})();

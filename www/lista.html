@@ -2,66 +2,155 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="msapplication-tap-highlight" content="no">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>Detalle de lista – HomeTaskManager</title>
 
-  <!-- Estilos -->
+  <title>Detalle de lista</title>
+
+  <!-- ESTILOS -->
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/topbar.css">
   <link rel="stylesheet" href="css/lista.css">
+  <link rel="stylesheet" href="css/comun.css">
 </head>
 
 <body>
-  <div class="app">
-    <div id="site-header"></div>
-    <div id="site-topbar"></div>
+<div class="app">
 
-    <div class="wrap">
-      <header><h1 id="titulo">Lista</h1></header>
+  <!-- LOGO -->
+  <div id="site-header"></div>
 
-      <div class="meta">
-        <span id="chip" class="chip">PUBLICA</span>
-        <div class="row"><span>Creada:</span> <strong id="f-creacion">—</strong></div>
-        <div class="row"><span>Última edición:</span> <strong id="f-edicion">—</strong></div>
-        <div class="row"><span>Creador/a:</span> <strong id="creador">—</strong></div>
-      </div>
+  <!-- TOPBAR -->
+  <div id="site-topbar"></div>
 
-      <section class="box">
-        <h3 class="box-title">Descripción</h3>
-        <p id="descripcion" class="muted">—</p>
-      </section>
+  <div class="wrap">
 
-      <section class="box">
-        <h3 class="box-title">Elementos de la lista</h3>
-        <div id="items" class="items"></div>
-        <div id="items-empty" class="empty" style="display:none">Esta lista aún no tiene elementos.</div>
-      </section>
+    <!-- TÍTULO -->
+    <header>
+      <h1 id="titulo">Lista</h1>
+    </header>
 
-      <div class="actions">
-        <button class="btn btn-outline" id="btnVolver">← Volver</button>
-        <button class="btn btn-primary" id="btnEditar">Editar</button>
-      </div>
-
-      <a class="back" href="listas.html">← Atrás</a>
+    <!-- PÍLDORA HOGAR -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
     </div>
 
-    <div id="site-footer"></div>
+    <!-- METADATOS -->
+    <div class="meta">
+      <span id="chip" class="chip">—</span>
+      <div class="row"><span>Creada:</span> <strong id="f-creacion">—</strong></div>
+      <div class="row"><span>Última edición:</span> <strong id="f-edicion">—</strong></div>
+      <div class="row"><span>Creador/a:</span> <strong id="creador">—</strong></div>
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <section class="box">
+      <h3 style="margin:0 0 6px; font-size:15px;">Descripción</h3>
+      <p id="descripcion" class="muted" style="margin:0">—</p>
+    </section>
+
+    <!-- ITEMS -->
+    <section class="box">
+      <h3 style="margin:0 0 6px; font-size:15px;">Elementos de la lista</h3>
+
+      <div id="items" class="items"></div>
+
+      <div id="items-empty" class="empty" style="display:none">
+        Esta lista aún no tiene elementos.
+      </div>
+    </section>
+
+    <!-- ACCIONES -->
+    <div class="actions">
+      <button class="btn-editar" id="btnEditar">Editar</button>
+    </div>
+
+    <a class="back" href="listas.html">Atrás</a>
   </div>
+</div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
-  <script src="src/aws-exports.js"></script>
+<!-- ================= LOGO ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const html = await fetch("logo.html").then(r => r.text());
+    document.getElementById("site-header").innerHTML = html;
+  } catch (e) {
+    console.warn("No se pudo cargar el logo:", e);
+  }
+});
+</script>
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+<!-- ================= AMPLIFY ================= -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
 
-  <!-- Lógica común: logo, topbar, amplify, auth, hogares -->
-  <script src="js/comunes.js"></script>
+<script>
+(function () {
+  const A = window.aws_amplify?.default || window.aws_amplify;
+  const Amp = A.configure ? A : A.Amplify;
+  Amp.configure(window.aws_exports);
 
-  <!-- Lógica específica del detalle de lista -->
-  <script src="js/lista.js"></script>
+  const API  = A.API  || Amp.API;
+  const Auth = A.Auth || Amp.Auth;
+
+  if (API?.configure && Auth?.currentSession) {
+    API.configure({
+      graphql_headers: async () => {
+        try {
+          const s = await Auth.currentSession();
+          return { Authorization: s.getIdToken().getJwtToken() };
+        } catch {
+          return {};
+        }
+      }
+    });
+  }
+
+  if (!window.gql && API?.graphql) {
+    window.gql = async (query, variables) => {
+      const res = await API.graphql({
+        query,
+        variables,
+        authMode: "AMAZON_COGNITO_USER_POOLS"
+      });
+      return res?.data || res;
+    };
+  }
+})();
+</script>
+
+<!-- ================= TOPBAR ================= -->
+<script src="js/topbar.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const mount = document.getElementById("site-topbar");
+  try {
+    const html = await fetch("topbar.html").then(r => r.text());
+    mount.innerHTML = html;
+    if (window.initTopbar) window.initTopbar(mount);
+    if (window.refreshTopbar) window.refreshTopbar(mount);
+  } catch (e) {
+    console.warn("Topbar no montado:", e);
+  }
+});
+</script>
+
+<!-- ================= COMÚN ================= -->
+<script src="js/comun.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+window.addEventListener("homeChanged", () => {
+  if (window.initHomePill) window.initHomePill();
+});
+</script>
+
+<!-- ================= LÓGICA LISTA ================= -->
+<script src="js/lista.js"></script>
+
 </body>
 </html>

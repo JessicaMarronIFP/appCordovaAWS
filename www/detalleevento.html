@@ -2,26 +2,21 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
-  <title>Detalle del evento – HomeTaskManager</title>
+  <title>Detalle del evento</title>
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="css/index.css">
-  <link rel="stylesheet" href="css/topbar.css">
+    <link rel="stylesheet" href="css/topbar.css">
+
   <link rel="stylesheet" href="css/calendario.css">
   <link rel="stylesheet" href="css/detalleevento.css">
 </head>
-
 <body>
   <div class="app">
-
-    <!-- Header (logo) -->
     <div id="site-header"></div>
-
-    <!-- Topbar -->
     <div id="site-topbar"></div>
 
-    <!-- Contenido -->
     <section id="view" class="de-wrap" hidden>
       <div class="de-head">
         <span id="deBadge" class="de-badge">Evento</span>
@@ -57,7 +52,7 @@
         </div>
       </div>
 
-      <a class="atras" href="calendario.html">← Volver</a>
+      <a class="atras" href="calendario.html">Atrás</a>
     </section>
 
     <section id="loading" class="de-loading">
@@ -65,20 +60,49 @@
     </section>
 
     <section id="error" class="de-error" hidden>
-      No pudimos cargar el evento.
-      <a class="link" href="calendario.html">Volver</a>
+      No pudimos cargar el evento. <a class="link" href="calendario.html">Volver</a>
     </section>
   </div>
 
+  <!-- Logo/topbar -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html').then(r=>r.text()).then(h=>{document.getElementById('site-header').innerHTML=h;});
+    });
+  </script>
+
   <!-- Amplify -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (amplifyObj?.configure) amplifyObj.configure(window.aws_exports);
+      const API = A.API || amplifyObj?.API, Auth = A.Auth || amplifyObj?.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try { const s = await Auth.currentSession(); return { Authorization: s.getIdToken().getJwtToken() }; }
+            catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
 
-  <!-- Topbar, sesiones, logo y hogar -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html').then(r=>r.text()).then(html=>{
+        const mount = document.getElementById('site-topbar');
+        mount.innerHTML = html;
+        if (window.initTopbar) window.initTopbar(mount);
+      });
+    });
+  </script>
 
-  <!-- Lógica detalle del evento -->
-  <script src="js/detalleevento.js"></script>
+  <!-- Lógica -->
+  <script src="js/detalleevento.js" defer></script>
 </body>
 </html>

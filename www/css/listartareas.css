@@ -3,160 +3,198 @@
    Respeta la paleta y tipografías de index.css
    ===================================== */
 
-/* Encabezado */
-header h1 {
-  text-align: center;
-  font-family: 'Inter', sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  color: #4A6584;
-  margin-top: 50px;
-  margin-bottom: 20px;
-}
-
-/* Para el wrapper del título + badge del hogar (HTML usa .page-header) */
-.page-header { text-align: center; margin-bottom: 1.2rem; }
-.page-header h1 { margin: 0; } /* sin romper el estilo anterior */
-.home-badge {
-  display: block;
-  margin-top: .3rem;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: #5a6775; /* var(--text-3) si la usas */
-}
-
-/* Filtros */
-.filtros {
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto 8px;
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.seg-btn {
-  background-color: #E1EBF9;
-  color: #4A6584;
-  border: 2px solid #4A6584;
-  border-radius: 12px;
-  padding: 10px 12px;
-  height: auto;
-  font-size: 16px;
-}
-.seg-btn.active {
-  background-color: #4A6584;
-  color: #E1EBF9;
-}
-
-.filtros-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.filtro label {
-  display:block;
-  margin-bottom:6px;
-  color:#4A6584;
-  font-weight:600;
-  font-size: 14px;
-}
-.filtro select {
-  width:100%;
-  padding:10px;
-  border-radius:10px;
-  border:1px solid #ccd6e4;
-  font-size:15px;
-  background: #fff;
-}
-
-/* Lista */
-.tareas-list {
-  width: 100%;
-  max-width: 720px;
-  margin: 12px auto 16px;
-  display: grid;
-  gap: 12px;
-}
-
-.tarea-card {
-  background: #fff;
-  border: 1px solid #ccd6e4;
-  border-radius: 14px;
-  padding: 12px;
-  box-shadow: 0 3px 6px rgba(0,0,0,.06);
-}
-
-.tarea-head {
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.tarea-titulo {
-  margin: 0;
-  color: #4A6584;
-  font-size: 18px;
-  line-height: 1.2;
-}
-
-.pill {
-  display:inline-block;
-  padding: 4px 8px;
-  border-radius: 999px;
-  border: 1px solid #ccd6e4;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.pill.prio-alta { background:#ffeaea; }
-.pill.prio-media { background:#fff6e5; }
-.pill.prio-baja { background:#eef8ff; }
-.pill.prio-none { background:#f2f4f7; }
-
-.tarea-desc {
-  margin: 4px 0 10px;
-  color: #697586;
-  font-weight: normal;
-}
-
-.tarea-meta {
-  display:flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  font-size: 13px;
-  color: #697586;
-}
-
-.empty {
-  text-align:center;
-  color:#697586;
-  padding: 16px 8px;
-  border: 2px dashed #ccd6e4;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.cta-crear {
-  display: block;
-  text-align: center;
-  color: #697586;
-  font-weight: bold;
-  font-family: 'Inter', sans-serif;
-  text-decoration: none;
-  margin-top: 10px;
-  margin-bottom: 20px;
-  font-size: 15px;
-}
-.cta-crear:hover { text-decoration: underline; }
-
-/* Responsive pequeño */
-@media (max-width: 400px) {
-  .filtros-row { grid-template-columns: 1fr; }
-}
+   header h1 {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #4A6584;
+    margin-top: 50px; 
+    margin-bottom: 20px;
+  }
+  
+  .filtros {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 8px;
+  }
+  
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .seg-btn {
+    background-color: #E1EBF9;
+    color: #4A6584;
+    border: 2px solid #4A6584;
+    border-radius: 12px;
+    padding: 10px 12px;
+    height: auto;
+    font-size: 16px;
+  }
+  .seg-btn.active {
+    background-color: #4A6584;
+    color: #E1EBF9;
+  }
+  
+  .filtros-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .filtro label {
+    display:block;
+    margin-bottom:6px;
+    color:#4A6584;
+    font-weight:600;
+    font-size: 14px;
+  }
+  .filtro select {
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccd6e4;
+    font-size:15px;
+    background: #fff;
+  }
+  
+  /* Lista */
+  .tareas-list {
+    width: 100%;
+    max-width: 720px;
+    margin: 12px auto 16px;
+    display: grid;
+    gap: 12px;
+  }
+  
+  .tarea-card {
+    background: #fff;
+    border: 1px solid #ccd6e4;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 3px 6px rgba(0,0,0,.06);
+  }
+  
+  .tarea-head {
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  
+  .tarea-titulo {
+    margin: 0;
+    color: #4A6584;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  
+  .pill {
+    display:inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid #ccd6e4;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .pill.prio-alta { background:#ffeaea; }
+  .pill.prio-media { background:#fff6e5; }
+  .pill.prio-baja { background:#eef8ff; }
+  .pill.prio-none { background:#f2f4f7; }
+  
+  .tarea-desc {
+    margin: 4px 0 10px;
+    color: #697586;
+    font-weight: normal;
+  }
+  
+  .tarea-meta {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 13px;
+    color: #697586;
+  }
+  
+  .empty {
+    text-align:center;
+    color:#697586;
+    padding: 16px 8px;
+    border: 2px dashed #ccd6e4;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .cta-crear {
+    display: block;
+    text-align: center;
+    color: #697586;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+  .cta-crear:hover { text-decoration: underline; }
+  
+  /* Responsive pequeño */
+  @media (max-width: 400px) {
+    .filtros-row { grid-template-columns: 1fr; }
+  }
+  
+  /* ============================
+     BOTÓN "ATRÁS" ESTILO HTM
+     ============================ */
+  .atras {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 25px 0 35px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #697586;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .atras:hover {
+    text-decoration: underline;
+    color: #4A6584;
+  }
+  
+  /* ============================
+     ESTILOS PROPIOS DE ESTA PANTALLA
+     (extraídos del <style> del HTML)
+     ============================ */
+  
+  /* Píldora de hogar (badge original) */
+  .badge-home {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #E1EBF9;
+    border: 2px solid #4A6584;
+    color: #697586;
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  
+  /* Cabecera de la página */
+  .page-header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+  
+  .page-header h1 {
+    margin: 0;
+    color: var(--text-1, #2c3e50);
+  }
+  

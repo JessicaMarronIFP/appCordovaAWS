@@ -4,7 +4,7 @@
     mutation CreateGasto($input: CreateGastoInput!) {
       createGasto(input: $input) { id }
     }
-  `;
+  `; 
 
   function monthToYYYYMM01(value) {
     if (!value || !/^\d{4}-\d{2}$/.test(value)) return null;

@@ -2,8 +2,6 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="msapplication-tap-highlight" content="no">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Preguntas Frecuentes – HomeTaskManager</title>
@@ -11,9 +9,9 @@
   <!-- Estilos -->
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/topbar.css">
-  <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/faq.css">
 
+  
 </head>
 
 <body>
@@ -23,42 +21,38 @@
 
     <main class="contenido-principal">
       <h2>Preguntas Frecuentes (FAQ)</h2>
-
+    
       <details>
         <summary>¿Cómo creo una nueva tarea?</summary>
         <p>Ve a la sección <strong>Tareas</strong> y pulsa el botón “+”. Podrás asignarla a un miembro del hogar.</p>
       </details>
-
+    
       <details>
         <summary>¿Cómo comparto mi hogar?</summary>
         <p>En la sección <strong>Hogares</strong> puedes invitar a otros usuarios con su correo registrado.</p>
       </details>
-
+    
       <details>
         <summary>¿Cómo recupero mi contraseña?</summary>
         <p>En la pantalla de inicio selecciona “Olvidé mi contraseña o usuario”.</p>
       </details>
-
+    
       <details>
         <summary>¿Qué hago si no se sincronizan mis datos?</summary>
         <p>Comprueba tu conexión a internet. La app necesita conexión para sincronizar con el servidor AWS.</p>
       </details>
-
-      <button class="btn-salir" onclick="window.history.back()">Volver</button>
+    
+      <!-- 🔹 BOTÓN VOLVER -->
+      <button class="btn-salir" onclick="window.history.back()">
+        Volver
+      </button>
     </main>
 
-    <div id="site-footer"></div>
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
-  <script src="src/aws-exports.js"></script>
-
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
-
-  <!-- Lógica hogares, amplify, logo y topbar -->
-  <script src="js/comunes.js"></script>
-
+  <script>
+    fetch('logo.html').then(r=>r.text()).then(html=>document.getElementById('site-header').innerHTML=html);
+    fetch('topbar.html').then(r=>r.text()).then(html=>document.getElementById('site-topbar').innerHTML=html);
+  </script>
 </body>
 </html>

@@ -1,0 +1,152 @@
+/* =====================================
+   FORMULARIO DE REGISTRO / LOGIN
+   ===================================== */
+
+   .formularioRegistro {
+    width: 80%;
+    max-width: 400px;
+  }
+  
+  /* -------------------------------------
+     LABEL + INPUT (en columna)
+     ------------------------------------- */
+  .formularioRegistro label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;                /* espacio entre texto y campo */
+    margin-bottom: 10px;     /* espacio entre campos */
+    font-weight: bold;
+    color: #4A6584;
+  }
+  
+  /* -------------------------------------
+     INPUTS
+     ------------------------------------- */
+  .formularioRegistro input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #4A6584;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .formularioRegistro input:focus {
+    outline: none;
+    border-color: #4A6584;
+    box-shadow: 0 0 0 2px rgba(74, 101, 132, 0.2);
+  }
+  
+  /* =====================================
+     BOTÓN PRINCIPAL (Registrarse)
+     ===================================== */
+  .botonIniciar {
+    width: 100%;
+    max-width: 312px;
+    height: 61px;
+    padding: 14px;
+    margin-top: 16px;        /* separación respecto al último input */
+  
+    font-size: 18px;
+    font-weight: bold;
+  
+    background-color: #E1EBF9;
+    color: #697586;
+    border: 2px solid #4A6584;
+    border-radius: 14px;
+  
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+  
+  /* Hover solo si está activo */
+  .botonIniciar:not(:disabled):hover {
+    background-color: #4A6584;
+    color: #E1EBF9;
+  }
+  
+  .botonIniciar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #eef4fc;
+  }
+  
+  /* =====================================
+     BLOQUE CONFIRMACIÓN DE CÓDIGO
+     ===================================== */
+  #confirmBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;               /* espacio entre Confirmar y Reenviar */
+    margin-top: 16px;
+  }
+  
+  #confirmBox label {
+    width: 100%;
+    margin-bottom: 12px;     /* espacio entre input y botones */
+  }
+  
+  /* Botones de Confirmar y Reenviar */
+  #confirmBox button {
+    width: 100%;
+    max-width: 312px;
+    height: 61px;
+  
+    font-size: 16px;
+    font-weight: bold;
+  
+    background-color: #E1EBF9;
+    color: #697586;
+    border: 2px solid #4A6584;
+    border-radius: 14px;
+  
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  #confirmBox button:hover {
+    background-color: #4A6584;
+    color: #E1EBF9;
+  }
+  
+  /* =====================================
+     ENLACE "YA TENGO UNA CUENTA"
+     ===================================== */
+  .atras {
+    margin-top: 50px;
+  }
+  
+  /* =====================================
+     VALIDACIONES Y ERRORES
+     ===================================== */
+  
+  /* Evita el borde rojo automático del navegador */
+  input:invalid {
+    box-shadow: none;
+    border-color: #4A6584;
+  }
+  
+  /* Mensajes de error controlados por JS */
+  .error {
+    display: block;
+    min-height: 16px;
+    margin-top: 3px;
+  
+    font-size: 13px;
+    color: #e8a1a1;
+  
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .error.mostrar {
+    opacity: 1;
+  }
+  
+  /* Borde rojo solo cuando JS lo indica */
+  input.errorCampo {
+    border-color: #e8a1a1 !important;
+  }
+  

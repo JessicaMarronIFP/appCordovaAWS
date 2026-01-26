@@ -1,0 +1,163 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');/* =====================================
+   BASE / LAYOUT
+   ===================================== */
+
+/* Fondo global y tipografía base */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background-color: #F5F8FA; /* gris claro suave */
+  font-weight: bold;
+}
+
+/* Columna principal (layout móvil 360–420px) */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
+  background-color: #F5F8FA;
+}
+
+/* =====================================
+   TIPOGRAFÍA / TEXTOS
+   ===================================== */
+
+/* Color y peso comunes */
+h1, h2, h3, p, a {
+  color: #697586;
+  font-weight: bold;
+}
+
+/* Párrafos dentro de .app */
+.app p {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+/* =====================================
+   HEADER (LOGO)
+   ===================================== */
+
+.site-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+.site-header .brand img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+
+/* =====================================
+   BOTONES
+   ===================================== */
+
+button {
+  background-color: #E1EBF9; 
+  color: #697586;
+  width: 100%;
+  max-width: 312px;
+  padding: 14px;
+  height: 61px;
+  font-size: 20px;
+  border-radius: 14px;
+  border: 2px solid #4A6584;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #4A6584;
+  color: #E1EBF9;
+}
+
+/* Botonera login */
+.botonesLogin {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  align-items: center;
+}
+
+.botonesLogin button:first-child {
+  margin-bottom: 58px; /* separa el primer botón del segundo */
+}
+
+/* =====================================
+   BLOQUES
+   ===================================== */
+
+.bienvenida {
+  margin: 18px 0 26px;
+  text-align: center;
+  width: 100%;
+  font-size: 18px;
+  margin-top: 137px;
+}
+
+.recuperacion {
+  display: block;
+  margin-top: 53px;
+  text-align: center;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.recuperacion:hover {
+  color: #4A6584;
+}
+
+
+.premium-upgrade-container {
+  text-align: center;
+  margin: 20px 0 10px;
+}
+
+.premium-upgrade-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: 0.2s ease;
+}
+
+.premium-upgrade-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+.login-link:hover {
+  text-decoration: underline;
+  color: #4A6584;
+}
+
+.atras {
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 28px;
+  margin-bottom: 36px;
+}
+
+.atras:hover {
+  text-decoration: underline;
+}

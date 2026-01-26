@@ -3,9 +3,11 @@
    ===================================== */
 
 /* Margen inferior entre los botones */
-button {
+/* Solo los botones de acciones de la pantalla de tareas */
+.app > button {
   margin-bottom: 40px;
 }
+
 
 /* Bloque del nombre del hogar */
 .nombreHogar {
@@ -49,4 +51,17 @@ button {
 /* Texto dentro del banner */
 .banner-text {
   padding: 8px 12px;
+}
+
+
+.nombreHogar p {
+  font-size: 22px;        /* Más grande */
+  font-weight: 700;       /* Más grueso */
+  color: #003366;         /* Azul igual al topbar */
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.atras:hover{
+  text-decoration: underline;
 }

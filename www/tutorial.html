@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tutorial inicial - HomeTaskManager</title>
+
+
+    <!-- Estilos del tutorial -->
+    <link rel="stylesheet" href="css/tutorial.css">
+</head>
+<body>
+
+<div class="tutorial-container">
+
+    <!-- Paso 1 -->
+    <div class="tutorial-paso activo" id="paso-1">
+        <img src="img/tutorial/crear-hogar.png" class="tutorial-img" alt="Crear hogar">
+        <h2>Para empezar, crea tu hogar</h2>
+        <p>Haz clic en el icono de Hogares y selecciona <strong>“Crear hogar”</strong> para activar la app.</p>
+
+        <button class="btn-azul" onclick="siguientePaso(1)">Siguiente</button>
+        <button class="btn-omitir" onclick="omitirTutorial()">No volver a mostrar</button>
+    </div>
+
+    <!-- Paso 2 -->
+    <div class="tutorial-paso" id="paso-2">
+        <img src="img/tutorial/usuarios-hogares.png" class="tutorial-img" alt="Añadir miembros">
+        <h2>Añade miembros al hogar</h2>
+        <p>Desde <strong>Usuarios</strong> puedes añadir a tu familia o compis, o gestionarlos desde <strong>Hogares</strong>.</p>
+
+        <button class="btn-azul" onclick="siguientePaso(2)">Siguiente</button>
+        <button class="btn-omitir" onclick="omitirTutorial()">No volver a mostrar</button>
+    </div>
+
+    <!-- Paso 3 -->
+    <div class="tutorial-paso" id="paso-3">
+        <img src="img/tutorial/invitacion-hogar.png" class="tutorial-img" alt="Invitaciones al hogar">
+        <h2>Invita o acepta invitaciones</h2>
+        <p>Desde la pantalla de <strong>Hogares</strong> puedes enviar una invitación o aceptar una existente.</p>
+
+        <button class="btn-azul" onclick="finalizarTutorial()">Entendido</button>
+        <button class="btn-omitir" onclick="omitirTutorial()">No volver a mostrar</button>
+    </div>
+
+</div>
+
+<script src="js/tutorial.js"></script>
+
+</body>
+</html>

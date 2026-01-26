@@ -1,46 +1,83 @@
 /* =====================================
-   ESTILOS DE LA PANTALLA VALIDACIÓN
-   (solo los estilos activos del HTML)
+   ESTILOS DE LA PANTALLA: VALIDACIÓN
    ===================================== */
 
-/* Paleta usada por los estilos activos */
-:root {
-  --azul-pizarra: #4A6584;
-  --azul-claro:   #E1EBF9;
-  --gris:         #697586;
+/* Contenedor general de la pantalla */
+.contenedor {
+  width: 100%;
 }
 
-/* Contenedor general (centrado en layout móvil) */
-.contenedor { width: 100%; }
+/* =====================
+   TÍTULOS
+   ===================== */
 
-/* Encabezados locales del módulo */
-.page-title { font-family: 'Inter', sans-serif; font-size: 28px; line-height: 1.2; margin: 10px 0 4px; color: var(--azul-pizarra); }
-.page-sub   { font-family: 'Inter', sans-serif; font-size: 14px; margin: 0 0 16px; color: var(--gris); }
+.page-title {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 10px 0 4px;
+  text-align: center;
+}
 
-/* Badge hogar */
-.badge-home {
+.page-sub {
+  font-size: 14px;
+  margin: 0 0 16px;
+  text-align: center;
+  color: #697586;
+}
+
+/* =====================
+   PÍLDORA HOGAR
+   ===================== */
+
+#homePill.info-pill {
   display: inline-block;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 2px solid var(--azul-pizarra);
-  background: var(--azul-claro);
-  color: var(--gris);
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 14px;
+  margin: 14px auto 22px;
+  
 }
 
-/* Lista / tarjeta de tarea */
-.tlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+/* =====================
+   AVISOS / ESTADOS
+   ===================== */
 
+.state {
+  text-align: center;
+  font-size: 14px;
+  margin: 8px 0 16px;
+  color: #697586;
+}
+
+.notice {
+  text-align: center;
+  border: 2px solid #4A6584;
+  background: #FFF2CC;
+  color: #697586;
+  border-radius: 14px;
+  padding: 10px;
+  margin: 8px 0 16px;
+}
+
+/* =====================
+   LISTA DE TAREAS
+   ===================== */
+
+.tlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* Tarjeta individual */
 .tcard {
   background: #FFFFFF;
-  border: 2px solid var(--azul-pizarra);
+  border: 2px solid #4A6584;
   border-radius: 14px;
   padding: 12px;
-  box-shadow: 0 2px 6px rgba(74,101,132,0.10);
+  box-shadow: 0 2px 6px rgba(74, 101, 132, 0.10);
 }
 
+/* Cabecera tarjeta */
 .trow-top {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -48,72 +85,104 @@
   gap: 8px;
 }
 
-/* Título */
+/* Título tarea */
 .t-title {
-  font-family: 'Inter', sans-serif;
   font-size: 20px;
   line-height: 1.25;
   margin: 0;
-  color: var(--azul-pizarra);
+  color: #4A6584;
   word-break: break-word;
 }
 
 /* Metadatos */
 .t-assign,
-.t-score { margin: 6px 0 0; font-size: 14px; color: var(--gris); }
+.t-score {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #697586;
+}
 
-/* Chips */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip  {
+/* =====================
+   CHIPS
+   ===================== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
   display: inline-block;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 2px solid var(--azul-pizarra);
-  background: var(--azul-claro);
-  color: var(--gris);
+  border: 2px solid #4A6584;
+  background: #E1EBF9;
+  color: #697586;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: bold;
 }
 
-/* Acciones */
-.actions { display: flex; gap: 8px; }
+/* =====================
+   BOTONES VALIDAR / NO VÁLIDA
+   ===================== */
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
 
 .actions button {
-  width: auto;            /* no ocupar todo el ancho */
-  min-width: 120px;       /* evita encogerse demasiado */
+  min-width: 120px;
   height: 48px;
   padding: 0 16px;
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  border-radius: 12px;
-  white-space: nowrap;    /* “No válida” no parte en dos líneas */
-  cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
-}
-
-/* Estados / mensajes */
-.state  { text-align: center; font-size: 14px; margin: 8px 0 16px; }
-
-.notice {
-  text-align: center;
-  border: 2px solid var(--azul-pizarra);
-  background: #FFF2CC;
-  color: var(--gris);
+  font-size: 16px;
+  font-weight: 600;
   border-radius: 14px;
-  padding: 10px;
-  margin: 8px 0 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
 }
 
-/* Toast */
+/* Botón Validar (verde app) */
+.actions button[data-action="validar"] {
+  background-color: #ECFDF5;
+  border: 2px solid #10B981;
+  color: #047857;
+}
+
+.actions button[data-action="validar"]:hover {
+  background-color: #10B981;
+  color: #FFFFFF;
+}
+
+/* Botón No válida (rojo app) */
+.actions button[data-action="novalida"] {
+  background-color: #FEF2F2;
+  border: 2px solid #EF4444;
+  color: #B91C1C;
+}
+
+.actions button[data-action="novalida"]:hover {
+  background-color: #EF4444;
+  color: #FFFFFF;
+}
+
+/* =====================
+   TOAST
+   ===================== */
+
 .toast {
   position: fixed;
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);
-  border: 2px solid var(--azul-pizarra);
-  background: var(--azul-claro);
-  color: var(--gris);
+  border: 2px solid #4A6584;
+  background: #E1EBF9;
+  color: #697586;
   border-radius: 12px;
   padding: 10px 14px;
   font-weight: bold;
@@ -121,26 +190,21 @@
   z-index: 50;
 }
 
-/* === Colores de acción personalizados === */
+/* =====================
+   ENLACE ATRÁS
+   ===================== */
 
-/* Validar → verde */
-.actions button[data-action="validar"] {
-  background-color: #10B981;
-  border: 2px solid #10B981;
-  color: #FFFFFF;
-}
-.actions button[data-action="validar"]:hover {
-  background-color: #059669;
-  border-color: #059669;
+a.atras {
+  display: block;
+  text-align: center;
+  color: #697586;
+
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  margin-top: 50px;
+  margin-bottom: 40px;
 }
 
-/* No válida → rojo */
-.actions button[data-action="novalida"] {
-  background-color: #EF4444;
-  border: 2px solid #EF4444;
-  color: #FFFFFF;
-}
-.actions button[data-action="novalida"]:hover {
-  background-color: #DC2626;
-  border-color: #DC2626;
+a.atras:hover {
+  text-decoration: underline;
 }

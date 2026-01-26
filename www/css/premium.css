@@ -1,0 +1,183 @@
+.premium-page {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Hero */
+.premium-hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.premium-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 8px;
+}
+
+.premium-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.premium-hero-box {
+  margin: 0 auto;
+  margin-top: 25px;
+  max-width: 640px;
+  padding: 16px 20px 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 4px 10px rgba(15,23,42,0.08);
+}
+
+.premium-hero-text {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+
+.premium-cta {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.premium-cta-note {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.premium-crown {
+  font-size: 1.1rem;
+}
+
+/* Secciones */
+.premium-section {
+  margin: 24px 0;
+}
+
+.premium-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  margin-top: 25px;
+  color: #1f2937;
+  text-align: center;
+}
+
+/* Grid de ventajas */
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.premium-card {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.premium-card-icon {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.premium-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.premium-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* Comparativa */
+.premium-compare {
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  background: #ffffff;
+  font-size: 0.9rem;
+}
+
+.premium-compare-header,
+.premium-compare-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 8px 12px;
+}
+
+.premium-compare-header {
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.premium-compare-row:nth-child(odd) {
+  background: #f9fafb;
+}
+
+.premium-compare-row:nth-child(even) {
+  background: #ffffff;
+}
+
+.premium-compare-row span:nth-child(2),
+.premium-compare-row span:nth-child(3),
+.premium-compare-header span:nth-child(2),
+.premium-compare-header span:nth-child(3) {
+  text-align: center;
+}
+
+/* FAQ */
+.faq .premium-faq-item {
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  background: #f9fafb;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.faq p {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* CTA final */
+.premium-bottom-cta {
+  text-align: center;
+}
+
+.premium-bottom-box {
+  margin: 0 auto 8px;
+  max-width: 620px;
+  padding: 14px 16px;
+  
+}
+
+.premium-bottom-box h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.premium-bottom-box p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.premium-back-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+}

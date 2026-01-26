@@ -162,6 +162,17 @@
       window.location.href = "listargastos.html";
     });
 
+    // Botón Premium: Histórico y Estadísticas
+const btnEst = document.getElementById("btnEstadisticas");
+if (btnEst) {
+  btnEst.addEventListener("click", () => {
+    if (typeof actualizarPremium === "function") {
+      actualizarPremium("presupuestoPremiumMsg");
+    }
+  });
+}
+
+
     triggerLoad();
   });
 
@@ -170,6 +181,7 @@
 })();
 
 
+// js/presupuestos.js
 (function () {
   const Q_INGRESOS_RANGO_IDX = /* GraphQL */ `
     query IngresosByHogarByMes($hogarId: ID!, $desde: AWSDate!, $hasta: AWSDate!) {

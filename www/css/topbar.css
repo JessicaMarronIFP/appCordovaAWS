@@ -24,32 +24,40 @@
    BOTONES REDONDOS (hogar / usuario)
    ===================================== */
 .circulo {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #E6EFF9;
+  width: 64px;         /* más grande */
+  height: 64px;
+  border-radius: 12px; /* esquinas redondeadas, NO círculo */
+  background: #ffffff;
+  border: 2px solid #D7E3F7;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: none;
-  outline: none;
   cursor: pointer;
 }
 
+
+
 /* Imagen dentro de los círculos */
 .circulo img {
-  width: auto;
-  height: auto;
-  max-width: 90%;
-  max-height: 90%;
-  display: block;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* ocupa todo el círculo */
+  border-radius: 50%;    /* redondeado perfecto */
+}
+
+
+/* ===== Avatar de usuario en el topbar: ocupar todo el círculo ===== */
+
+.circuloUsuario {
+  background: #ffffff;             /* círculo blanco */
+  border: 2px solid #D7E3F7;       /* borde gris/azulado fino */
 }
 
 .circuloUsuario img {
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px; /* esquinas suaves */
 }
 
 /* =====================================
@@ -64,12 +72,14 @@
   background: transparent;
   border: 0;
   margin-left: 30px;
+  
 }
 
 .estrella img {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   object-fit: contain;
+  border-radius: 50%;
 }
 
 /* =====================================
@@ -241,4 +251,74 @@
 .add-user-btn:hover {
   background: #F3F7FF;
   color: #334155;
+}
+
+
+/* ===== Tabs de "Cambiar nombre / Cambiar avatar" ===== */
+
+.mod-user-toggle {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0 8px;
+  width: 100%;
+}
+
+/* Botones de las pestañas: sobrescribimos el button global */
+.mod-user-toggle .tab-btn {
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  font-size: 14px !important;
+  border-radius: 10px;
+}
+
+/* Estado activo */
+.mod-user-toggle .tab-btn.active {
+  background-color: #4A6584;
+  color: #E1EBF9;
+}
+
+/* Ocultar secciones por defecto; solo se ve la que tenga .activa */
+#seccionNombre,
+#seccionAvatar {
+  display: none;
+}
+
+#seccionNombre.activa,
+#seccionAvatar.activa {
+  display: block;
+}
+/* =====================================
+   AVATARES TOPBAR (CONTROLADOS)
+   ===================================== */
+
+   .avatarUsuario,
+   .avatarHogar {
+     width: 44px;
+     height: 44px;
+     padding: 0;
+     border: none;
+     background: none;
+     border-radius: 50%;
+     overflow: hidden;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-shrink: 0;
+   }
+   
+   .avatarUsuario img,
+   .avatarHogar img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     border-radius: 50%;
+   }
+   
+
+/* Ocultar el texto del hogar en el topbar */
+#topbarHome .label {
+  display: none !important;
 }

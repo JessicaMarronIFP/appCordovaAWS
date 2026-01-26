@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/recompensas.css" />
-
-
+  <link rel="stylesheet" href="css/comun.css" /> <!-- Píldoras -->
 </head>
 
 <body>
   <div class="app">
+
     <!-- Header reutilizable -->
     <div id="site-header"></div>
 
@@ -27,7 +27,10 @@
     <!-- Contenido principal -->
     <header>
       <h1>Recompensas</h1>
-      <p class="subtitulo">Canjea tus puntos acumulados por beneficios</p>
+      <p class="subtitulo">Canjea tus puntos acumulados por recompensas</p>
+
+      <!-- ⭐ Píldora Hogar -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
     </header>
 
     <!-- Resumen de puntos -->
@@ -38,7 +41,7 @@
         <span class="puntos-texto">pts</span>
       </div>
 
-      <!-- PANEL: ganados / gastados / disponibles -->
+      <!-- KPIs resumen -->
       <div class="panel-resumen" id="panelResumen">
         <div class="kpi kpi--ganados">
           <span class="kpi-label">Ganados este mes</span>
@@ -55,7 +58,7 @@
       </div>
     </section>
 
-    <!-- Listado de recompensas -->
+    <!-- Listado -->
     <section class="tarjeta tarjeta--lista">
       <h2>Recompensas disponibles</h2>
       <ul class="lista-recompensas" id="listaRecompensas"></ul>
@@ -64,25 +67,77 @@
       </div>
     </section>
 
-    <!-- Botón Gestionar Recompensas -->
-    <a class="btn-gestion" href="gestionrecompensas.html">Gestionar Recompensas</a>
+    <!-- ✅ NUEVO: Recompensas solicitadas -->
+    <section class="tarjeta tarjeta--lista">
+      <h2 id="solicitadas">Recompensas solicitadas</h2>
 
-    <!-- Botón Atrás -->
+      <p class="texto-ayuda">
+        Se muestran las recompensas canjeadas en los últimos 30 días.
+      </p>
+
+      <ul class="lista-recompensas" id="listaRecompensasSolicitadas"></ul>
+
+
+      <div id="emptyStateSolicitadas" style="text-align:center;color:#6b7bb3;display:none;margin:12px 0;">
+        No has solicitado ninguna recompensa todavía.
+      </div>
+    </section>
+
+    <!-- Gestión -->
+    <a class="btn-gestion" id="btnGestionRecompensas" href="gestionrecompensas.html">
+      Gestionar Recompensas
+    </a>
+
+    <!-- Atrás -->
     <a class="atras" href="rankingprincipal.html">Atrás</a>
   </div>
 
-
-      <!-- Amplify + exports (mismas rutas que la base) -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ================== Amplify ================== -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <!-- ================== Auth + Topbar ================== -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const [logoResp, topbarResp] = await Promise.all([
+          fetch("logo.html"),
+          fetch("topbar.html")
+        ]);
 
-  <!-- Lógica de recompensas -->
+        document.getElementById("site-header").innerHTML = await logoResp.text();
+        document.getElementById("site-topbar").innerHTML = await topbarResp.text();
+
+        if (window.initTopbar) window.initTopbar(document.getElementById("site-topbar"));
+      } catch (e) {
+        console.error("Error cargando logo o topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ================== Píldora Hogar ================== -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ================== Lógica de Recompensas ================== -->
   <script src="js/recompensas.js"></script>
-
 
 </body>
 </html>

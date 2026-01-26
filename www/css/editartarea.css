@@ -1,6 +1,13 @@
+/* ==========================================
+   ESTILOS – AJUSTE DE BOTONES Y FORMULARIO
+========================================== */
+
+/* ------------------------------
+   TITULO DEL ENCABEZADO
+------------------------------ */
 header h1 {
   text-align: center;
-  color: #4A6584;
+  color:#4A6584;
   margin-top: 50px;
   margin-bottom: 20px;
   font-family: 'Inter', sans-serif;
@@ -8,30 +15,100 @@ header h1 {
   font-size: 24px;
 }
 
+/* ------------------------------
+   CONTENEDOR DE ACCIONES (Botones)
+------------------------------ */
 .form-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
   margin-top: 12px;
 }
 
+/* ==========================================
+   BOTÓN ELIMINAR (Evitar color azul al pulsar)
+========================================== */
+
+/* Estado normal */
 .btn-danger {
-  background: #ffeaea;
-  border: 1px solid #e99;
-  color: #a00;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-weight: 600;
+  background:#ffeaea;
+  border:1px solid #e99;
+  color:#a00;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:600;
+  cursor:pointer;
 }
 
-.notice { text-align: center; margin: 8px auto; color: #697586; }
-.pill-warn {
-  display: inline-block; padding: 4px 8px;
-  border-radius: 999px;
-  border: 1px solid #e9c46a;
-  background: #fff8e1; color: #7a5d00; font-size: 12px;
+/* Estado hover:  */
+.btn-danger:hover {
+  background:#a00;
+  border-color:#d77;
 }
-.hidden { display: none !important; }
-.campo small { color: #697586; }
-.atras { display: block; text-align: center; margin: 16px 0 24px; color: #697586; }
+
+/* Estado active (cuando lo pulsas) */
+.btn-danger:active {
+  background:#b33;
+  border-color:#800;
+  color:white;
+}
+
+/* Al pulsar botón eliminar */
+.btn-danger:focus {
+  outline:none;
+  box-shadow:0 0 0 2px #b33;
+}
+
+/* ------------------------------
+   NOTIFICACIONES / AVISOS
+------------------------------ */
+.notice {
+  text-align:center;
+  margin:8px auto;
+  color:#697586;
+}
+
+/* ------------------------------
+   ETIQUETA TIPO “PÍLDORA” DE ADVERTENCIA
+------------------------------ */
+.pill-warn {
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid #e9c46a;
+  background:#fff8e1;
+  color:#7a5d00;
+  font-size:12px;
+}
+
+/* ------------------------------
+   UTILIDADES
+------------------------------ */
+.hidden {
+  display:none !important;
+}
+
+.campo small {
+  color:#697586;
+}
+
+/* ------------------------------
+   ENLACE ATRÁS
+------------------------------ */
+.atras {
+  display:block;
+  text-align:center;
+  margin:16px 0 24px;
+  color:#697586;
+}
+
+/* ========================================
+   Ajuste de altura para botones de acciones
+======================================== */
+.form-actions button {
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

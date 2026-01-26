@@ -4,45 +4,163 @@
 
 /* Título principal */
 header h1 {
-    text-align: center;
-    font-family: 'Inter', sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: #4A6584; /* Azul pizarra */
-    margin-top: 50px;
-    margin-bottom: 35px;
-  }
-  
- 
-  
-  
-  /* Enlace "Atrás" */
-  a.atras {
+  text-align: center;
+  font-family: 'Inter', sans-serif; 
+  font-size: 24px;
+  font-weight: 600;
+  color: #4A6584;
+  margin-top: 50px;
+  margin-bottom: 35px;
+}
+
+/* Enlace "Atrás" */
+a.atras {
   display: block;
   text-align: center;
   color: #697586;
   font-weight: bold;
   font-family: 'Inter', sans-serif;
   text-decoration: none;
-  margin-top: 40px !important;   /* 🔥 fuerza el espacio arriba */
+  margin-top: 40px !important;
   margin-bottom: 30px;
   font-size: 15px;
 }
 
-  
-  a.atras:hover {
-    text-decoration: underline;
-  }
-  
+a.atras:hover {
+  text-decoration: underline;
+}
 
- 
-    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
-    .formulario .campo { margin: 10px 0; }
-    .formulario label { display:block; margin-bottom:6px; color:#4A6584; font-weight:600; }
-    .formulario input, .formulario select, .formulario textarea {
-      width:100%; padding:10px; border-radius:10px; border:1px solid #ccd6e4; font-size:15px;
-    }
-    .btn { width:100%; padding:12px 14px; border:none; border-radius:12px; font-weight:700; cursor:pointer;
-           background:#3874F9; color:#fff; box-shadow:0 3px 6px rgba(0,0,0,.1); margin-top:12px; }
-    optgroup[label] { color:#4A6584; font-weight:700; }
-  
+.container {
+  max-width: 720px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+.formulario .campo {
+  margin: 10px 0;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 6px;
+  color: #4A6584;
+  font-weight: 600;
+}
+
+/* =====================================
+   INPUTS DEL FORMULARIO
+   ===================================== */
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccd6e4;
+  font-size: 15px;
+
+  /* FIX: evita desbordes en móvil
+     width:100% + padding */
+  box-sizing: border-box;
+}
+
+optgroup[label] {
+  color: #4A6584;
+  font-weight: 700;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #4A6584;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #E1EBF9;
+  color: #697586;
+  box-shadow: 0 3px 6px rgba(0,0,0,.1);
+  margin-top: 12px;
+}
+
+/* =============================
+   BOTÓN : Tareas recurrentes
+   ============================= */
+
+.btn-recurrente {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 28px 0 14px;
+  padding: 16px 18px;
+
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.18s ease;
+
+  width: 100%;
+
+  /* FIX: evita scroll horizontal en móvil
+     width:100% + padding */
+  box-sizing: border-box;
+}
+
+.btn-recurrente:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+}
+
+.btn-recurrente:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.btn-recurrente .icono {
+  font-size: 2rem;
+}
+
+.btn-recurrente .texto .titulo {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1f2937;
+}
+
+.btn-recurrente .texto .subtitulo {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* =========================================
+   FIX DEFINITIVO: todos los inputs alineados
+   ========================================= */
+
+.formulario {
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.formulario .campo {
+  width: 100%;
+}
+
+.formulario input[type="date"] {
+  padding-right: 36px;
+}
+
+/* Centrar botón Crear Tarea */
+.formulario .btn {
+  width: auto;
+  min-width: 200px;
+  display: block;
+  margin: 20px auto 0 auto;
+  text-align: center;
+}

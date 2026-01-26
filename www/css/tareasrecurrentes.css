@@ -1,17 +1,555 @@
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:12px 0;}
-.list{display:grid;gap:10px;}
-.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;}
-.fila{display:flex;gap:8px;align-items:center;}
-.fila-top{justify-content:space-between;align-items:start;}
-.gap-sm{gap:.5rem;}
 
-.tag{display:inline-flex;gap:6px;align-items:center;border:1px solid #e5e7eb;border-radius:999px;padding:2px 10px;font-size:12px;color:#697586;}
+/* ======================
+   Tarjetas generales
+   ====================== */
 
-.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
-.dias label{display:flex;align-items:center;justify-content:center;border:1px solid #ccd6e4;border-radius:10px;padding:8px 0;cursor:pointer;}
-.dias input{display:none;}
-.dias input:checked + span{background:#4A6584;color:#E1EBF9;border-radius:8px;padding:2px 8px;}
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+/* CENTRA EL TITULO*/
+#crear h2 {
+    text-align: center;
+    width: 100%;
+    font-weight: 700;
+}
 
-pre.mono{white-space:pre-wrap;background:#111827;color:#e5e7eb;padding:.75rem;border-radius:8px;max-height:280px;overflow:auto;}
+/* ======================
+   FORMULARIO (todo en columna)
+   ====================== */
 
-.estado-activo{ text-align:center; margin:12px 0 0; color:#697586; font-weight:600; }
+#formRegla.grid.grid-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  background-color: #f9fafb;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #4b74ff;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  background-color: #ffffff;
+}
+
+/* Fila del switch "Activa" */
+#crear .fila {
+  margin-top: 8px;
+}
+
+/* Reducir espacio bajo el texto descriptivo */
+header.container p {
+  margin-bottom: 4px;
+}
+
+/* Contenedor de botones del form */
+.right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Botón principal grande */
+#btnGuardar {
+  font-size: 1rem;
+  padding: 0.9rem 2.4rem;
+  border-radius: 999px;
+}
+
+/* ======================
+   Días de la semana
+   ====================== */
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(32px, 1fr));
+  gap: 6px;
+}
+
+.dias label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ccd6e4;
+  border-radius: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background-color: #f3f4f6;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+.dias label:hover {
+  background-color: #e5edf8;
+}
+
+.dias input {
+  display: none;
+}
+
+.dias input:checked + span {
+  background: #4a74ff;
+  color: #e1ebf9;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* ======================
+   Switch "Activa"
+   ====================== */
+
+.fila {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 42px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #d1d5db;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: #ffffff;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+  background-color: #4a74ff;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* ======================
+   LISTA DE REGLAS
+   ====================== */
+
+#lista h2 {
+  margin-bottom: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cada regla: texto arriba, botones abajo */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.title {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Chips de detalle */
+.tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #4b5563;
+  background-color: #f3f4f6;
+}
+
+/* Contenedor de botones de acciones (debajo del texto) */
+#lista .row .fila {
+  margin-top: 4px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Botones visibles y con aire */
+#lista .row .btn-ghost {
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background-color: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+#lista .row .btn-ghost:hover {
+  background-color: #e0ebff;
+}
+
+/* "Eliminar" rojo suave */
+#lista .row .btn-ghost.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+#lista .row .btn-ghost.danger:hover {
+  background-color: #fee2e2;
+}
+
+/* ======================
+   Consola (por si la usas)
+   ====================== */
+
+pre.mono {
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.85rem;
+  max-height: 280px;
+  overflow: auto;
+}
+
+/* ======================
+   Responsivo
+   ====================== */
+
+@media (max-width: 640px) {
+  .card {
+    padding: 18px 16px 16px;
+  }
+
+  #lista .row .fila {
+    justify-content: flex-start;
+  }
+
+  #lista .row .btn-ghost {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+/* ======================
+   Fix: Inputs alineados y con aire lateral
+   ====================== */
+
+#crear .card,
+#formRegla {
+  width: 100%;
+}
+
+#formRegla {
+  padding-right: 4px;
+  padding-left: 4px;
+}
+
+#formRegla .campo {
+  width: 100%;
+}
+
+#formRegla input,
+#formRegla select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Para que los labels + inputs tengan separación vertical consistente */
+#formRegla .campo {
+  margin-bottom: 6px;
+}
+
+/* ======================
+   TOAST (mensaje flotante)
+   ====================== */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  z-index: 9999;
+
+  width: min(220px, calc(100vw - 28px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.16);
+
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+
+  transition: opacity .18s ease, transform .18s ease;
+  white-space: pre-line; /* permite \n */
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#toast.toast-success { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+#toast.toast-warn    { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+#toast.toast-error   { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+
+
+/* Acciones de cada regla: botones pequeños y bonitos */
+#lista .row .fila{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Solo los botones de acciones (Editar / Crear hoy / Eliminar) */
+#lista .row button.btn-ghost{
+  width: auto;
+  max-width: none;
+  height: 36px;          /* tamaño cómodo */
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 36px;
+  border-radius: 999px;
+  flex: 0 0 auto;        /* NO se estira */
+}
+
+/* En móvil, anula la regla que los hacía ocupar todo el ancho */
+@media (max-width: 640px){
+  #lista .row .btn-ghost{
+    flex: 0 0 auto;
+    text-align: center;
+  }
+}
+
+/* ======================
+   DISPARADOR (RESUMEN BONITO + DETALLES)
+   ====================== */
+
+.run-summary{
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.run-summary__top{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.run-summary__title{
+  font-weight: 800;
+  color: #111827;
+  font-size: 16px;
+}
+
+.run-summary__meta{
+  font-size: 12px;
+  color: #6b7280;
+  text-align: right;
+}
+
+/* “Tarjetitas” de estadísticas */
+.run-summary__stats{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stat{
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat__num{
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1;
+  color: #111827;
+}
+
+.stat__label{
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+/* Botón “Ver detalles” que no sea enorme */
+#btnToggleLog.btn-ghost{
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  width: auto;
+  max-width: none;
+  height: 36px;
+  line-height: 36px;
+}
+
+/* Log completo (bonito, menos agresivo) */
+.run-log{
+  margin-top: 10px;
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 220px;
+  overflow: auto;
+  background: #111827;  /* puedes cambiarlo si quieres más claro */
+  color: #e5e7eb;
+  font-size: 0.85rem;
+}
+
+
+/* ======================
+   DISPARADOR (MEJORA VISUAL FINAL)
+   ====================== */
+
+/* Que el resumen ocupe el ancho y no “se meta raro” */
+#disparador .run-summary{
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Alinear el botón “Ver detalles” a la izquierda (más natural) */
+#disparador #btnToggleLog{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Cuando se abra el log: que se vea “consola” pero más suave */
+#disparador .run-log{
+  border: 1px solid rgba(229,231,235,.9);
+  box-shadow: 0 10px 25px rgba(15,23,42,.06);
+}
+
+/* En móvil: que el meta (fecha) no se corte y baje si hace falta */
+@media (max-width: 420px){
+  .run-summary__top{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .run-summary__meta{
+    text-align: left;
+  }
+}
+
+/* ======================
+   BOTÓN "EJECUTAR AHORA" (DISPARADOR)
+   ====================== */
+
+#disparador .fila{
+  align-items: center !important;
+}
+
+#btnRun{
+  width: 140px;           /* tamaño fijo bonito */
+  height: 44px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* En móvil que ocupe el ancho del card y se vea pro */
+@media (max-width: 420px){
+  #btnRun{
+    width: 100%;
+  }
+}
+
+/* ======================
+   FIX: evitar scroll horizontal al mostrar el log del disparador
+   ====================== */
+
+   #disparador .run-log{
+    box-sizing: border-box;
+    max-width: 100%;
+  
+    /* Permite cortar líneas largas en móvil */
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  

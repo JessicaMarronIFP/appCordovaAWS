@@ -79,7 +79,6 @@ header h1 {
     display: block;
     text-align: center;
     color: #697586;
-    font-weight: 500;
     font-family: 'Inter', sans-serif;
     text-decoration: none;
     margin-top: 60px;
@@ -156,7 +155,7 @@ header h1 {
   letter-spacing: .2px;
 }
 
-/* (ya si quieres, tonos distintos para cada tarjeta) */
+/*  tonos distintos para cada tarjeta */
 .cuadro.ingresos .total { color: #2E8B57; } /* verde */
 .cuadro.gastos   .total { color: #C0392B; } /* rojo */
 
@@ -164,8 +163,8 @@ header h1 {
 /* Mensaje motivacional */
 .motivacion {
   width: 100%;
-  max-width: 420px;
-  margin: 18px 0 4px;
+  max-width: 300px;
+  margin: 18px auto 4px;
   padding: 12px 14px;
   border-radius: 12px;
   border: 2px solid #E1EBF9;
@@ -199,4 +198,15 @@ header h1 {
   background: #F4F9FF;
   color: #3A5C7E;
   font-style: italic;
+}
+
+
+#btnEstadisticas {
+  margin-top: 40px;
+  color: #3A5C7E;
+  
+}
+
+#btnEstadisticas:hover {
+  color: #E1EBF9 !important;
 }

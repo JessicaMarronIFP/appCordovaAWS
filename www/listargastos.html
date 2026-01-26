@@ -2,35 +2,43 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <title>Gastos del Mes – HomeTaskManager</title>
+  <title>Gastos del Mes</title>
 
-  <!-- Estilos globales -->
-  <link rel="stylesheet" href="css/index.css">
-  <link rel="stylesheet" href="css/topbar.css">
-  <link rel="stylesheet" href="css/listarmovimientos.css">
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/listarmovimientos.css" />
+  <!-- Píldoras globales (hogar, usuario, etc.) -->
+  <link rel="stylesheet" href="css/comun.css" />
 </head>
-
 <body>
   <div class="app">
-    <!-- Logo -->
     <div id="site-header"></div>
-
-    <!-- Topbar -->
     <div id="site-topbar"></div>
 
-    <!-- Contenido principal -->
     <main class="container">
       <h1>Gastos</h1>
 
+      <!-- ===========================
+           PÍLDORA DE HOGAR
+           Se rellena desde comun.js → initHomePill()
+           =========================== -->
+           <div class="pill-wrap">
+            <div id="homePill" class="info-pill">Hogar: —</div>
+          </div>
+          
+          
+
       <div class="selector-mes">
         <label for="mes">Selecciona mes:</label>
-        <input type="month" id="mes">
+        <input type="month" id="mes" />
       </div>
 
       <div id="emptyState" class="empty" hidden>
-        <img src="img/Hogar.png" alt="Sin datos">
+        <img src="img/Hogar.png" alt="Sin datos" />
         <p>No hay gastos en este mes.</p>
       </div>
 
@@ -40,19 +48,80 @@
         <strong>Total:</strong> <span id="totalMes">—</span>
       </div>
 
-      <a class="atras" href="presupuestos.html">← Atrás</a>
+      <a class="atras" href="presupuestos.html">Atrás</a>
     </main>
   </div>
 
-  <!-- Amplify centralizado -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const html = await (await fetch('logo.html')).text();
+        document.getElementById('site-header').innerHTML = html;
+      } catch {}
+    });
+  </script>
+
+  <!-- Amplify + config -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
 
-  <!-- Comunes y topbar (logo, sesión, hogar actual) -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch { return {}; }
+          }
+        });
+      }
+      window.Auth = Auth || window.Auth;
+    })();
+  </script>
 
-  <!-- Lógica de esta página -->
+  <!-- Helpers y Topbar -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  <script>
+    (async function mountTopbar(){
+      try {
+        const html = await (await fetch('topbar.html')).text();
+        const mount = document.getElementById('site-topbar');
+        mount.innerHTML = html;
+        if (typeof window.initTopbar === 'function') window.initTopbar(mount);
+      } catch (e) { console.warn('Topbar no montado:', e); }
+    })();
+  </script>
+
+  <!-- Píldoras globales -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- Lógica -->
   <script src="js/listargastos.js" defer></script>
+
+  <!-- Restricción Junior -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");  // o "mistareas.html" u otra
+  </script>
+
 </body>
 </html>

@@ -1,107 +1,163 @@
-/* ===== Tarjeta / contenedor ===== */
-.card {
-  background: #F6F8FB;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 18px auto;
-  max-width: 560px;
-}
-
-.card h2 {
-  margin: 0 0 10px;
-  font-size: 18px;
-  color: #4A6584;
-}
-
-.card p.muted {
-  color: #667;
-  margin: 6px 0 14px;
-}
-
-/* ===== Layouts locales ===== */
-.row {
-  display: flex;
-  gap: 10px;
-}
-.row > * {
-  flex: 1;
-}
-
-/* ===== Etiquetas y campos ===== */
-label {
-  display: block;
-  margin: 10px 0;
-  color: #4A6584;
-  font-weight: 600;
-}
-
-input[type="text"],
-input[type="url"] {
-  width: 100%;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid #ccd6e4;
-  font-size: 15px;
-  box-sizing: border-box;
-}
-
-/* ===== Acciones / botones locales ===== */
-.actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.btn {
-  width: 100%;
-  padding: 12px 14px;
-  border: none;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  background: #E1EBF9;
-  color: #4A6584;
-  box-shadow: 0 3px 6px rgba(0,0,0,.1);
-}
-
-.btn.primary {
-  background: #3874F9;
-  color: #fff;
-}
-
-.btn.danger {
-  background: #ffefef;
-  color: #b33434;
-}
-
-/* ===== Badges / switches ===== */
-.badge {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  background: #E1EBF9;
-  color: #4A6584;
-}
-
-.switch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-/* ===== Mensajes ===== */
-.ok {
-  color: #2b7a2b;
-  font-weight: 700;
-}
-
-.err {
-  color: #b33434;
-  font-weight: 700;
-}
-
-.center {
-  text-align: center;
-}
+/* ============================================================
+   TARJETAS (estructura visual de los bloques)
+   ============================================================ */
+   .card {
+    background: #F6F8FB;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 18px auto;
+    max-width: 560px;
+  }
+  
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #4A6584;
+  }
+  
+  .card p.muted {
+    color: #667;
+    margin: 6px 0 14px;
+  }
+  
+  /* ============================================================
+     DISTRIBUCIÓN EN FILA (si se necesitase)
+     ============================================================ */
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .row > * {
+    flex: 1;
+  }
+  
+  /* ============================================================
+     LABELS + INPUTS
+     ============================================================ */
+  label {
+    display: block;
+    margin: 10px 0;
+    color: #4A6584;
+    font-weight: 600;
+  }
+  
+  input[type="text"],
+  input[type="url"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccd6e4;
+    font-size: 15px;
+  }
+  
+  /* ============================================================
+     GRUPO DE ACCIONES (botones en fila)
+     ============================================================ */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  
+  /* ============================================================
+     BOTONES BASE (color azul claro)
+     ============================================================ */
+  .btn {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #E1EBF9;      /* azul claro */
+    color: #4A6584;           /* azul pizarra */
+    border: 2px solid #4A6584;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .1);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  
+  /* ============================================================
+     BOTÓN "Crear Junior" — se comporta como los botones HTM
+     ============================================================ */
+  .btn.primary,
+  #btnCrearJunior {
+    background-color: #E1EBF9;      /* reposo: azul claro */
+    color: #4A6584;
+    border: 2px solid #4A6584;
+  }
+  
+  .btn.primary:hover,
+  #btnCrearJunior:hover {
+    background-color: #4A6584;      /* hover: azul oscuro */
+    color: #E1EBF9;
+  }
+  
+  /* ============================================================
+     BOTÓN "Cerrar sesión y registrarme"
+     ============================================================ */
+  .btn.danger,
+  #btnLogout {
+    background: #ffefef;        /* rojo suave */
+    color: #b33434;
+    border: 2px solid #e6b1b1;
+  }
+  
+  .btn.danger:hover,
+  #btnLogout:hover {
+    background-color: #ff4b4b;  /* rojo más intenso */
+    color: white;
+  }
+  
+  /* ============================================================
+     PEQUEÑAS ETIQUETAS (subperfil)
+     ============================================================ */
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #E1EBF9;
+    color: #4A6584;
+  }
+  
+  /* ============================================================
+     TEXTOS DE AVISO
+     ============================================================ */
+  .ok {
+    color: #2b7a2b;
+    font-weight: 700;
+  }
+  
+  .err {
+    color: #b33434;
+    font-weight: 700;
+  }
+  
+  .center {
+    text-align: center;
+  }
+  
+  /* ============================================================
+     CENTRAR BOTÓN ROJO DE LOGOUT
+     ============================================================ */
+  #sec-logout .actions {
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* ============================================================
+     ENLACE "Atrás"
+     - Sin subrayado en reposo
+     - Subrayado al pasar el ratón
+     ============================================================ */
+  a.atras {
+    text-decoration: none;
+    color: #4A6584;
+    font-weight: bold;
+  }
+  
+  a.atras:hover {
+    text-decoration: underline;
+  }
+  

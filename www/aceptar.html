@@ -1,47 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
-  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aceptar invitación</title>
 
+  <!-- CSS -->
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/aceptar.css" />
-
-
 </head>
 <body>
-  <div class="app">
-    <div id="site-header"></div>
-    <div id="site-topbar"></div>
 
-    <section class="card">
-      <h1>Invitación a un hogar</h1>
-      <div id="info" class="muted">Cargando invitación…</div>
-      <div class="row">
-        <button id="btnAceptar" class="btn" disabled>Unirme al hogar</button>
+<div class="app">
+
+  <!-- LOGO -->
+  <div id="site-header"></div>
+
+  <!-- TOPBAR -->
+  <div id="site-topbar"></div>
+
+  <main>
+    <h2>Invitación a un hogar</h2>
+    <div id="status">Cargando invitación...</div>
+
+    <div id="inviteBox" class="box" hidden>
+      <p>Has sido invitado a unirte al hogar:</p>
+      <h3 id="homeName"></h3>
+      <p>Rol asignado: <strong id="roleName"></strong></p>
+      <p class="muted" style="display: none;">Invitado: <strong id="invitedEmail"></strong></p>
+
+      <div class="box inner-box" style="display: none;">
+        <div class="muted">Enlace de invitación</div>
+        <div class="linkRow">
+          <a id="selfLink" href="#" target="_blank"></a>
+          <button id="btnCopy" type="button">Copiar enlace</button>
+          <button id="btnShare" type="button">Compartir</button>
+        </div>
       </div>
-      <div class="row">
-        <button id="btnCancelar" class="btn secondary">Cancelar</button>
+
+      <div class="actions">
+        <button id="btnAceptar">Unirme al hogar</button>
       </div>
-      <div id="msg" class="center" style="margin-top:10px;"></div>
-    </section>
-  </div>
+    </div>
+      <!-- Enlace atrás -->
+      <a class="atras" href="#" onclick="history.back(); return false;">Atrás</a>
 
-<!-- Amplify + exports  -->
-  <script src="lib/aws-amplify.min.js"></script>
-  <script src="src/aws-exports.js"></script>
+    
+  </main>
 
-  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+</div>
 
-  <!-- Lógica de aceptar invitación -->
-  <script src="js/aceptar.js"></script>
+<!-- Amplify -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
 
-  
+<script src="js/index.js"></script>
+
+
+<!-- Topbar -->
+<script src="js/topbar.js" defer></script>
+
+<!-- Lógica -->
+<script src="js/aceptar.js"></script>
+
 </body>
 </html>

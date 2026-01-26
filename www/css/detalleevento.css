@@ -1,35 +1,205 @@
-/* ===== Detalle de evento ===== */
-.de-wrap{ width:100%; max-width:420px; }
-.de-loading, .de-error{
-  width:100%; max-width:420px; text-align:center; color:#4A6584; padding:18px 8px;
-}
-.de-error .link{ color:#4A6584; text-decoration:underline; }
+/* ==========================================================================
+   Detalle de evento — HomeTaskManager
+   ==========================================================================
+   Objetivo:
+   - Estilo del detalle del evento (título, descripción, meta)
+   - Botones Editar / Eliminar alineados e idénticos (a y button)
+   - Por defecto los botones NO se ven.
+     Solo se ven si JS añade: body.can-manage
+   ========================================================================== */
 
+
+/* ==============================
+   Layout general
+   ============================== */
+.de-wrap{
+  width: 100%;
+  max-width: 420px;
+}
+
+.de-loading,
+.de-error{
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  color: #4A6584;
+  padding: 18px 8px;
+}
+
+.de-error .link{
+  color: #4A6584;
+  text-decoration: underline;
+}
+
+
+/* ==============================
+   Cabecera: badge + acciones
+   ============================== */
 .de-head{
-  display:flex; justify-content:space-between; align-items:center; margin:8px 0 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 6px;
 }
+
 .de-badge{
-  display:inline-block; padding:6px 10px; border-radius:999px;
-  background:#E1EBF9; border:2px solid #4A6584; color:#2d3b50; font-size:12px; font-weight:700;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #E1EBF9;
+  border: 2px solid #4A6584;
+  color: #2d3b50;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.de-actions{ display:flex; gap:8px; }
-.btn{
-  border:2px solid #4A6584; background:#4A6584; color:#fff; padding:8px 12px;
-  border-radius:12px; font-weight:700; text-decoration:none;
+/* Contenedor de acciones (botones) */
+.de-actions{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
-.btn:hover{ background:#fff; color:#4A6584; }
-.btn.danger{ border-color:#b94b4b; background:#b94b4b; }
-.btn.danger:hover{ background:#fff; color:#b94b4b; }
 
-.de-title{ color:#2d3b50; font-size:20px; margin:4px 0 6px; }
-.de-desc{ color:#697586; white-space:pre-wrap; margin:0 0 12px; }
 
-.de-meta{ background:#fff; border:2px solid #E1EBF9; border-radius:12px; padding:10px; display:grid; gap:8px; }
-.de-meta .row{ display:flex; justify-content:space-between; gap:8px; }
-.de-meta .k{ color:#6b778c; font-size:12px; }
-.de-meta .v{ color:#2d3b50; font-weight:700; font-size:13px; }
+/* ==============================
+   Botones: normalización a y button
+   ==============================
+   Ojo: usamos "all: unset" para eliminar estilos del navegador
+   y asegurar que <a> y <button> se vean exactamente igual.
+*/
+.de-actions a.btn,
+.de-actions button.btn{
+  all: unset;
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 38px;
+
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+/* Botón EDITAR (azul) */
+.de-actions a.btn{
+  background: #4A6584;
+  color: #fff;
+  border: 2px solid #4A6584;
+  text-decoration: none;
+}
+
+.de-actions a.btn:hover{
+  background: #fff;
+  color: #4A6584;
+}
+
+/* Botón ELIMINAR (rojo) */
+.de-actions button.btn.danger{
+  background: #b94b4b;
+  color: #fff;
+  border: 2px solid #b94b4b;
+}
+
+.de-actions button.btn.danger:hover{
+  background: #fff;
+  color: #b94b4b;
+}
+
+
+/* ==============================
+   Mostrar / Ocultar acciones por permisos (JS)
+   ==============================
+   - Por defecto: ocultos SIEMPRE
+   - Solo aparecen si JS añade: body.can-manage
+*/
+#btnEditar,
+#btnEliminar{
+  display: none !important;
+}
+
+body.can-manage #btnEditar,
+body.can-manage #btnEliminar{
+  display: inline-flex !important;
+}
+
+
+/* ==============================
+   Contenido
+   ============================== */
+.de-title{
+  color: #2d3b50;
+  font-size: 20px;
+  margin: 4px 0 6px;
+}
+
+.de-desc{
+  color: #697586;
+  white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+
+
+/* ==============================
+   Tarjeta de metadatos
+   ============================== */
+.de-meta{
+  background: #fff;
+  border: 2px solid #E1EBF9;
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.de-meta .row{
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.de-meta .k{
+  color: #6b778c;
+  font-size: 12px;
+}
+
+.de-meta .v{
+  color: #2d3b50;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Chip de color (swatch) */
 .chip-swatch{
-  display:inline-block; min-width:56px; text-align:center; border-radius:10px; padding:4px 8px;
-  border:2px solid #4A6584; background:#E1EBF9;
+  display: inline-block;
+  min-width: 56px;
+  text-align: center;
+  border-radius: 10px;
+  padding: 4px 8px;
+  border: 2px solid #4A6584;
+  background: #E1EBF9;
+}
+
+
+/* ==============================
+   Link Atrás
+   ============================== */
+a.atras{
+  display: block;
+  text-align: center;
+  margin: 16px 0 24px;
+  color: #697586;
+  text-decoration: none;
+}
+
+a.atras:hover{
+  text-decoration: underline;
 }

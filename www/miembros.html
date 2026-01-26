@@ -10,11 +10,13 @@
   <!-- Estilos base -->
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/topbar.css">
-  <!-- Estilos de esta página -->
   <link rel="stylesheet" href="css/miembros.css">
+  <link rel="stylesheet" href="css/comun.css"> <!-- ⭐ NECESARIO PARA LA PÍLDORA -->
 </head>
+
 <body>
   <div class="app">
+
     <!-- Logo -->
     <div id="site-header"></div>
 
@@ -23,8 +25,14 @@
 
     <!-- Contenido -->
     <section class="miembros">
+
       <header class="miembros-header">
-        <h1 id="hogarNombre">Miembros</h1>
+        <h1>Miembros</h1>
+
+        <!-- ⭐ PILDORA HOGAR (NUEVA, UNIFICADA COMO EN EL RESTO DE PANTALLAS) -->
+        <div id="homePill" class="info-pill">Hogar: —</div>
+
+        <!-- Texto debajo, como antes -->
         <p id="hogarRol" class="sub">—</p>
       </header>
 
@@ -37,17 +45,60 @@
     </section>
 
     <a class="atras" href="usuario.html">Atrás</a>
+
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- Amplify -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amp = (typeof A?.configure === "function") ? A : A.Amplify;
+      if (amp?.configure) amp.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+  <!-- Topbar + Auth -->
+  <script src="js/topbar.js" defer></script>
+  <script src="js/auth.js"></script>
+  <script src="js/comun.js"></script>
 
-  <!-- Lógica miembros, amplify, logo y topbar -->
-  <script src="js/comunes.js"></script>
-  <script src="js/miembros.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const mount = document.getElementById('site-topbar');
+        const html = await (await fetch('topbar.html')).text();
+        mount.innerHTML = html;
+
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.initHomePill) window.initHomePill();  // ⭐ refresca píldora hogar
+
+      } catch (e) {
+        console.warn('Error cargando topbar:', e);
+      }
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- Lógica de miembros -->
+  <script src="js/miembros.js" defer></script>
+
+  <script src="js/redirigirjunior.js"></script>
+  <script> redigirirJunior("inicio.html"); </script>
+
 </body>
 </html>

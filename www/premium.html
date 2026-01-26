@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Hogar TOP Premium</title>
+
+  <!-- Estilos globales existentes -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+</head>
+
+<body>
+<div class="app">
+  <!-- LOGO + TOPBAR -->
+  <div id="site-header"></div>
+  <div id="site-topbar"></div>
+
+  <main class="contenido premium-page">
+    <header class="premium-hero">
+      
+
+      <div class="premium-hero-box">
+        <p class="premium-cta-note">
+          ¡PRÓXIMAMENTE!
+        </p>
+
+        <p class="premium-hero-text">
+          Con <strong>Hogar TOP Premium</strong> tendrás todas las funciones avanzadas
+          pensadas para familias que quieren tenerlo TODO bajo control.
+        </p>
+        
+        
+      </div>
+    </header>
+
+    <!-- Ventajas principales -->
+    <section class="premium-section">
+      <h2 class="premium-section-title">¿Qué incluirá la versión Hogar TOP Premium?</h2>
+
+      <div class="premium-grid">
+        <article class="premium-card">
+          <div class="premium-card-icon">🏰</div>
+          <h3>Avatares especiales de hogar y usuario</h3>
+          <p>
+            Desbloquea todos los <strong>avatares especiales</strong> para que tu hogar
+            tenga una identidad única y exclusiva.
+          </p>
+        </article>
+
+        <article class="premium-card">
+          <div class="premium-card-icon">👨‍👩‍👧‍👦</div>
+          <h3>Documentos compartidos</h3>
+          <p>
+            Sube y consulta <strong>documentos compartidos</strong> por todos los adultos del hogar.
+          </p>
+        </article>
+
+        <article class="premium-card">
+          <div class="premium-card-icon">✅</div>
+          <h3>Notificaciones emergentes</h3>
+          <p>
+            Recibe Notificaciones personalizadas para estar al día de todo ¡Tú eliges!
+          </p>
+        </article>
+
+        <article class="premium-card">
+          <div class="premium-card-icon">📊</div>
+          <h3>Resumen avanzado del hogar</h3>
+          <p>
+            Históricos, estadísticas y consejos para seguir mejorando tu hogar.
+          </p>
+        </article>
+
+        
+      </div>
+    </section>
+
+    <!-- Comparativa -->
+    <section class="premium-section">
+      <h2 class="premium-section-title">Comparativa: Gratis vs Premium</h2>
+
+      <div class="premium-compare">
+        <div class="premium-compare-header">
+          <span></span>
+          <span>Plan Gratis</span>
+          <span>Hogar TOP Premium</span>
+        </div>
+
+        
+        <div class="premium-compare-row">
+          <span>Avatares especiales</span>
+          <span>❌</span>
+          <span>✔️</span>
+        </div>
+        
+        <div class="premium-compare-row">
+          <span>Documentos compartidos</span>
+          <span>❌</span>
+          <span>✔️</span>
+        </div>
+
+        <div class="premium-compare-row">
+          <span>Notificaciones emergente</span>
+          <span>❌</span>
+          <span>✔️</span>
+        </div>
+
+        <div class="premium-compare-row">
+          <span>Históricos y estadísticas</span>
+          <span>❌</span>
+          <span>✔️</span>
+        </div>
+
+
+        <div class="premium-compare-row">
+          <span>Más opciones de organización</span>
+          <span>Limitadas</span>
+          <span>Ampliadas</span>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- FAQ cortito -->
+    <section class="premium-section faq">
+      <h2 class="premium-section-title">Preguntas frecuentes</h2>
+
+      <details class="premium-faq-item">
+        <summary>¿Puedo seguir usando la versión gratis?</summary>
+        <p>
+          Sí. La versión gratuita sigue disponible con las funciones básicas
+          para gestionar tu hogar. Premium añadirá funciones extra, pero no quitará nada.
+        </p>
+      </details>
+
+      <details class="premium-faq-item">
+        <summary>¿Qué pasa con mis datos si dejo de ser Premium?</summary>
+        <p>
+          Tu hogar y tus datos se mantienen. Simplemente perderás acceso a las
+          funciones exclusivas de Premium mientras no tengas una suscripción activa.
+        </p>
+      </details>
+
+      <details class="premium-faq-item">
+        <summary>¿Dónde activo Hogar TOP Premium?</summary>
+        <p>
+          Esta nueva versión está en fase de creación. Podrás activarla próximamente.
+        </p>
+      </details>
+    </section>
+
+    <!-- CTA final -->
+    <section class="premium-section premium-bottom-cta">
+      <div class="premium-bottom-box">
+        <h2>¿Listo para llevar tu hogar al siguiente nivel?</h2>
+        
+        
+      </div>
+
+      <a href="inicio.html" class="atras premium-back-link">Atrás</a>
+    </section>
+  </main>
+</div>
+
+<!-- ================= LOGO ================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const html = await fetch("logo.html").then(r => r.text());
+      const header = document.getElementById("site-header");
+      if (header) header.innerHTML = html;
+    } catch (e) {
+      console.warn("No se pudo cargar el logo:", e);
+    }
+  });
+</script>
+
+<!-- ================= AMPLIFY + TOPBAR (igual que el resto de páginas) ================= -->
+<script src="libs/aws-amplify.min.js"></script>
+<script src="src/aws-exports.js"></script>
+<script>
+  (function () {
+    const Amplify = window.aws_amplify?.default || window.aws_amplify;
+    if (!Amplify || !window.aws_exports) return;
+    try { Amplify.configure(window.aws_exports); } catch (e) { console.error(e); }
+  })();
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/topbar.js" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+    const mount = document.getElementById("site-topbar");
+    if (!mount) return;
+    try {
+      const html = await fetch("topbar.html").then(r => r.text());
+      mount.innerHTML = html;
+      if (window.initTopbar) window.initTopbar(mount);
+      if (window.refreshTopbar) window.refreshTopbar(mount);
+    } catch (e) {
+      console.warn(e);
+    }
+  });
+</script>
+
+<script src="js/redirigirjunior.js"></script>
+<script>
+  redigirirJunior("inicio.html");
+</script>
+
+</body>
+</html>

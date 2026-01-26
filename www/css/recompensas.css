@@ -1,12 +1,11 @@
 /* =======================================
    ESTILOS DE LA PANTALLA RECOMPENSAS
-   (original unificado, sin duplicados)
    ======================================= */
 
 :root {
   --azul-pizarra: #4A6584;
-  --azul-claro:   #E1EBF9;
-  --gris:         #697586;
+  --azul-claro: #E1EBF9;
+  --gris: #697586;
 }
 
 /* ---- ESTRUCTURA GENERAL ---- */
@@ -39,7 +38,10 @@ header h1 {
 }
 
 /* ---- TARJETA DE PUNTOS ---- */
-.tarjeta--resumen { text-align: center; margin-bottom: 32px; }
+.tarjeta--resumen {
+  text-align: center;
+  margin-bottom: 32px;
+}
 
 .puntos-container {
   display: inline-flex;
@@ -53,8 +55,49 @@ header h1 {
   box-shadow: 0 4px 10px rgba(74, 101, 132, 0.08);
 }
 
-.puntos-numero { font-size: 36px; font-weight: 800; color: var(--azul-pizarra); }
-.puntos-texto  { font-size: 16px; font-weight: 600; color: var(--azul-pizarra); }
+.puntos-numero {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--azul-pizarra);
+}
+
+.puntos-texto {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-pizarra);
+}
+
+/* ---- PANEL RESUMEN KPIs ---- */
+.panel-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.panel-resumen .kpi {
+  background: #f6f8ff;
+  border: 1px solid #e3e9ff;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.panel-resumen .kpi .kpi-label {
+  font-size: 12px;
+  color: #6b7bb3;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.panel-resumen .kpi .kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.kpi--disponibles .kpi-value {
+  font-size: 24px;
+}
 
 /* ---- LISTADO DE RECOMPENSAS ---- */
 .lista-recompensas {
@@ -90,8 +133,16 @@ header h1 {
   gap: 4px;
 }
 
-.recompensa .nombre { font-size: 15px; font-weight: 600; color: var(--azul-pizarra); }
-.recompensa .costo  { font-size: 13px; color: #6b7bb3; }
+.recompensa .nombre {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--azul-pizarra);
+}
+
+.recompensa .costo {
+  font-size: 13px;
+  color: #6b7bb3;
+}
 
 /* ---- BOTÓN CANJEAR ---- */
 .btn-canjear {
@@ -105,7 +156,7 @@ header h1 {
   border-radius: 12px;
   border: 2px solid var(--azul-pizarra);
   cursor: pointer;
-  transition: background-color .25s ease, color .25s ease, transform .2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,15 +168,20 @@ header h1 {
   transform: scale(1.03);
 }
 
-/* Estado deshabilitado / canjeado (unificado) */
-.btn-canjear.disabled { opacity: .55; cursor: not-allowed; }
+/* Estado canjeado (fusionado con lo que tenías inline) */
 .btn-canjear.canjeado {
   background: #b9e2c3;  /* verde suave */
   color: #3c6843;       /* verde oscuro */
   border-color: #b9e2c3;
   cursor: default;
   transform: none;
-  opacity: .75;         /* se mantenía al final del archivo */
+  opacity: .75;         /* de tu estilo inline */
+}
+
+/* Estado deshabilitado (sin canjear todavía, pero no disponible) */
+.btn-canjear.disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
 /* ---- ENLACE ATRÁS ---- */
@@ -133,14 +189,17 @@ a.atras {
   display: block;
   text-align: center;
   color: var(--gris);
-  font-weight: 500;
+
   font-family: 'Inter', sans-serif;
   text-decoration: none;
   margin-top: 35px;
   margin-bottom: 40px;
 }
 
-a.atras:hover { text-decoration: underline; color: var(--azul-pizarra); }
+a.atras:hover {
+  text-decoration: underline;
+  color: var(--azul-pizarra);
+}
 
 /* ---- BOTÓN GESTIONAR RECOMPENSAS ---- */
 .btn-gestion {
@@ -159,8 +218,8 @@ a.atras:hover { text-decoration: underline; color: var(--azul-pizarra); }
   cursor: pointer;
   text-decoration: none;
   margin: 10px auto 0;
-  transition: background-color .25s ease, color .25s ease, transform .2s ease;
-  box-shadow: 0 3px 6px rgba(0,0,0,.1);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
 
 .btn-gestion:hover {
@@ -169,39 +228,67 @@ a.atras:hover { text-decoration: underline; color: var(--azul-pizarra); }
   transform: scale(1.03);
 }
 
-/* ---- PANEL RESUMEN KPI ---- */
-.panel-resumen {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.panel-resumen .kpi {
-  background: #f6f8ff;
-  border: 1px solid #e3e9ff;
-  border-radius: 12px;
-  padding: 12px;
-  text-align: center;
-}
-
-.panel-resumen .kpi .kpi-label {
-  font-size: 12px;
-  color: #6b7bb3;
-  display: block;
-  margin-bottom: 6px;
-}
-
-.panel-resumen .kpi .kpi-value {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.kpi--disponibles .kpi-value { font-size: 24px; }
-
 /* ---- RESPONSIVE ---- */
 @media (max-width: 480px) {
-  header h1 { font-size: 22px; margin-top: 30px; }
-  .recompensa { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .btn-canjear { width: 100%; text-align: center; }
+  header h1 {
+    font-size: 22px;
+    margin-top: 30px;
+  }
+
+  .recompensa {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .btn-canjear {
+    width: 100%;
+    text-align: center;
+  }
+
+  .panel-resumen {
+    grid-template-columns: 1fr; /* KPIs en una sola columna en móvil */
+  }
+}
+
+/* =========================
+   Recompensas solicitadas - badges de estado
+   (añadir al final de recompensas.css)
+   ========================= */
+
+/* =========================
+   Recompensas solicitadas - badges de estado
+   ========================= */
+
+.badge-estado{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  border: 1px solid rgba(74, 101, 132, 0.22);
+  color: var(--azul-pizarra);
+  background: #f6f8ff; /* como tus KPI */
+}
+
+.badge-estado--solicitada{
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.badge-estado--completada{
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.28);
+}
+
+.badge-estado--rechazada{
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+#solicitadas  {
+  text-align: center;
 }

@@ -152,12 +152,11 @@
 /* --- FIX footer: "Cerrar sesión" izq y "FAQ" a la dcha --- */
 /* Footer: izq ↔ dcha sin sangrías extra */
 .app .footer-links{
-  align-self: stretch;            /* que ocupe todo el ancho de .app */
+
   display: flex;
-  justify-content: space-between; /* Cerrar sesión izq, FAQ dcha */
-  align-items: center;
+
   width: 100%;
-  margin: 24px 0 0;               /* quitamos el auto centrado */
+               
   padding: 0;                      /* usamos el padding lateral de .app (16px) */
   box-sizing: border-box;
   white-space: nowrap;
@@ -178,10 +177,7 @@
   padding: 0;
 }
 
-/* empuja FAQ completamente a la derecha */
-.app .footer-links .link-faq{
-  margin-left: auto;               /* 🔥 clave */
-}
+
 
 .app .footer-links a:hover,
 .app .footer-links button:hover{
@@ -189,3 +185,6 @@
 }
 
 
+.link-faq {
+  margin-right: 87px;
+}

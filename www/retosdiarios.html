@@ -7,21 +7,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Retos diarios</title>
 
-  <!-- Archivos CSS ya existentes -->
+  <!-- Estilos -->
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/retosdiarios.css" />
-  
+  <link rel="stylesheet" href="css/comun.css" /> 
+ 
 </head>
+
 <body>
   <div class="app">
+
+    <!-- Logo -->
     <div id="site-header"></div>
+
+    <!-- Topbar -->
     <div id="site-topbar"></div>
 
     <div class="wrap">
+
       <header>
         <h1>🎯 Retos Diarios</h1>
-        <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
+
+        <!-- ⭐ Píldora única: Hogar -->
+        <div id="homePill" class="info-pill">Hogar: —</div>
       </header>
 
       <section>
@@ -30,18 +39,89 @@
       </section>
 
       <a class="atras" href="rankingprincipal.html">Atrás</a>
+
     </div>
   </div>
 
-    <!-- Amplify + exports (mismas rutas que la base) -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- Logo Loader -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const r = await fetch("logo.html");
+        const html = await r.text();
+        const el = document.getElementById("site-header");
+        if (el) el.innerHTML = html;
+      } catch (e) { console.error("Logo:", e); }
+    });
+  </script>
+
+  <!-- Amplify -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify;
+      const AmplifyNS = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (!AmplifyNS?.configure) return;
+      try { AmplifyNS.configure(window.aws_exports); } catch(e){ console.error(e); }
 
-  <!-- Topbar + comunes: inyectan header/topbar, protegen ruta y exponen window.gql -->
+      const API  = A.API  || AmplifyNS.API;
+      const Auth = A.Auth || AmplifyNS.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try { 
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() }; 
+            }
+            catch { return {}; }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Auth -->
+  <script src="js/auth.js"></script>
+
+  <!-- Topbar -->
   <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const resp = await fetch("topbar.html");
+        const html = await resp.text();
+        const mount = document.getElementById("site-topbar");
+        mount.innerHTML = html;
 
-  <!-- Lógica del ranking mensual -->
+        const ready = () => typeof window.initTopbar === "function";
+        if (ready()) window.initTopbar(mount);
+        else {
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (ready()) { clearInterval(iv); window.initTopbar(mount); }
+            else if (++tries > 80) clearInterval(iv);
+          }, 50);
+        }
+      } catch (e) { console.error("Topbar:", e); }
+    });
+  </script>
+
+  <!-- ⭐ Píldora Hogar -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- Lógica propia -->
   <script src="js/retosdiarios.js"></script>
+
 </body>
 </html>

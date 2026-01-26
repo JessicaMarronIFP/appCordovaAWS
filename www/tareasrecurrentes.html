@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/creartarea.css" />
-  <!-- Estilos específicos -->
   <link rel="stylesheet" href="css/tareasrecurrentes.css" />
+
+  <!-- ⭐ Necesario para la píldora hogar -->
+  <link rel="stylesheet" href="css/comun.css" />
 </head>
 <body>
   <div class="app">
@@ -22,13 +24,17 @@
 
     <header class="container">
       <h1>🔁 Tareas Recurrentes</h1>
-      <p>Programa tareas que se creen automáticamente según la periodicidad definida. También puedes ejecutar el disparador manualmente para hoy.</p>
-      <div id="estadoActivo" class="estado-activo"></div>
+
+      <!-- ⭐ PÍLDORA HOGAR -->
+      <div id="homePill" class="info-pill">Hogar: —</div>
+
+      <p>Programa tareas reutilizables.</p>
     </header>
 
     <main class="container">
       <section class="card" id="crear">
         <h2>Crear / Editar regla recurrente</h2>
+
         <form id="formRegla" class="grid grid-3" autocomplete="off">
           <div class="campo">
             <label for="titulo">Título de la tarea</label>
@@ -56,7 +62,7 @@
             </select>
           </div>
 
-          <!-- Solo para SEMANAL -->
+          <!-- Solo SEMANAL -->
           <div class="campo" id="wrapDiasSemana">
             <label>Días de la semana (para semanal)</label>
             <div class="dias" id="diasSemana">
@@ -70,7 +76,7 @@
             </div>
           </div>
 
-          <!-- Solo para MENSUAL -->
+          <!-- Solo MENSUAL -->
           <div class="campo" id="wrapDiaMes" style="display:none">
             <label for="diaMes">Día del mes (para mensual)</label>
             <input id="diaMes" name="diaMes" type="number" min="1" max="31" placeholder="1..31" />
@@ -98,8 +104,8 @@
           </div>
 
           <div class="campo">
-            <label for="puntosOverride">Puntos (opcional)</label>
-            <input id="puntosOverride" name="puntosOverride" type="number" min="0" />
+            <label for="puntosOverride">Puntos</label>
+            <input id="puntosOverride" name="puntosOverride" type="number" min="0" required/>
           </div>
 
           <div class="fila">
@@ -119,17 +125,42 @@
       </section>
 
       <section class="card" id="disparador">
-        <div class="fila fila-top">
+        <div class="fila" style="justify-content: space-between; align-items: start;">
           <div>
             <h2>Disparador</h2>
-            <p class="muted small">Crea las tareas correspondientes a <strong>hoy</strong> según las reglas activas. Es idempotente (no duplica).</p>
+            <p class="muted small">Crea las tareas correspondientes a <strong>hoy</strong> según las reglas activas. </p>
           </div>
-          <div class="fila gap-sm">
+          <div class="fila" style="gap:.5rem;">
             <button class="btn" id="btnRun">Ejecutar ahora</button>
-            <button class="btn btn-ghost" id="btnSimular">Simular</button>
+            
           </div>
         </div>
-        <pre id="log" class="mono">Listo.</pre>
+        <!-- Resumen bonito -->
+<div id="runSummary" class="run-summary">
+  <div class="run-summary__top">
+    <div class="run-summary__title">Listo ✅</div>
+    <div class="run-summary__meta" id="runMeta">Aún no se ha ejecutado hoy</div>
+  </div>
+
+  <div class="run-summary__stats">
+    <div class="stat">
+      <div class="stat__num" id="statCreadas">0</div>
+      <div class="stat__label">Creadas</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num" id="statOmitidas">0</div>
+      <div class="stat__label">Omitidas</div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-ghost" id="btnToggleLog" aria-expanded="false">
+    Ver detalles
+  </button>
+
+  <!-- Log completo (oculto por defecto) -->
+  <pre id="log" class="mono run-log" hidden>Listo.</pre>
+</div>
+
       </section>
 
       <section class="card" id="lista">
@@ -137,21 +168,59 @@
         <div class="list" id="reglas"></div>
       </section>
 
-      <a class="atras" href="creartarea.html">← Volver</a>
+      <a class="atras" href="creartarea.html">Atrás</a>
     </main>
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- (Opcional) root para toast -->
+  <div id="toastRoot"></div>
+
+  <!-- ================= Amplify ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      amplifyObj.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+  <!-- ================= Auth + Topbar ================= -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
+  
 
-  <!-- Lógica común (Amplify, auth, logo, topbar) -->
-  <script src="js/comunes.js"></script>
 
-  <!-- ================= Lógica tareas recurrentes ================= -->
+  <!-- Logo -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await fetch("logo.html").then(r => r.text());
+        document.getElementById("site-header").innerHTML = html;
+      } catch (e) { console.warn("No se pudo cargar el logo:", e); }
+    });
+  </script>
+
+  <!-- ⭐ Píldora hogar -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- Lógica propia -->
   <script src="js/tareasrecurrentes.js"></script>
+
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
 </body>
 </html>

@@ -49,14 +49,6 @@
 .usuario:nth-child(2) .posicion::before { content: "🥈"; font-size: 20px; margin-right: 4px; }
 .usuario:nth-child(3) .posicion::before { content: "🥉"; font-size: 20px; margin-right: 4px; }
 
-.avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--azul-claro);
-  background: #fff;
-}
 
 .info { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .fila { display: flex; justify-content: space-between; align-items: center; }
@@ -161,24 +153,79 @@ a.atras { margin-top: 36px; margin-bottom: 64px; }
   color: #707eac;
 }
 
-/* ----- Responsivo ----- */
 @media (max-width: 480px) {
-  .avatar { width: 38px; height: 38px; }
-  .nombre, .puntos { font-size: 14px; }
-  .score-value { font-size: 42px; } /* por si lo usas en otra pantalla */
+  .ranking-lista img.avatar {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    min-height: 38px;
+  }
 }
 
-@media (max-width: 600px) {
-  .ranking-lista .avatar {
-    width: 32px;
-    height: 32px;
-  }
-  .ranking-lista .usuario {
-    gap: 10px;
-    padding: 8px 12px;
-  }
-  .ranking-lista .posicion {
-    width: 24px;
-    height: 24px;
-  }
+
+/* ===== AVATAR SOLO PARA RANKING ===== */
+.ranking-lista img.avatar {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 44px;
+  max-height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
+
+
+  .nombre, .puntos { font-size: 14px; }
+  .mi-puntuacion-num { font-size: clamp(32px, 8vw, 56px); }
+
+
+
+/* ===== Botón Premium (mismo estilo que Presupuestos) ===== */
+
+.premium-estadisticas-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* Botón grande azulito */
+.boton-principal {
+  width: 260px;
+  height: 55px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #E1EBF9;   /* azul claro */
+  color: #4A6584;              /* azul pizarra */
+  border: 2px solid #4A6584;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-principal:hover {
+  background-color: #4A6584;
+  color: #E1EBF9;
+  transform: scale(1.03);
+}
+
+
+
+/* El segundo botón (Histórico) solo necesita un poco menos de espacio entre ellos */
+.btn-historico + .btn-historico {
+  margin-top: 12px;      /* separación entre el primero y el segundo */
+}
+
+/* Separar el primer botón del ranking */
+.btn-historico:first-of-type {
+  margin-top: 35px;   /* 👉 Ajusta si lo quieres más o menos */
+}
+
+/* === Separación específica para el botón "Ver ranking mensual" === */
+#btnVerRankingMensual {
+  margin-top: 28px !important;   /* separación con las tarjetas */
+  margin-bottom: 10px;           /* pequeño hueco antes del botón Histórico */
+}
+

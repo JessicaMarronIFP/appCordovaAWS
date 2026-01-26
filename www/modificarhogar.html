@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Modificar hogar</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/modificarhogar.css" />
+  <link rel="stylesheet" href="css/premiumnotificacion.css" />
+
+  <!-- ⭐ Necesario para mostrar la píldora Hogar -->
+  <link rel="stylesheet" href="css/comun.css" />
+
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Header reutilizable (logo) -->
+  <div id="site-header"></div>
+
+  <!-- Topbar -->
+  <div id="site-topbar"></div>
+
+  <header class="page-header">
+    <h1>Modificar hogar</h1>
+
+    <!-- ⭐ PÍLDORA HOGAR -->
+    <div id="homePill" class="info-pill">Hogar: —</div>
+
+  </header>
+
+  <!-- Botones para elegir qué sección ver -->
+  <div class="mod-home-toggle">
+    <button type="button" id="btnMostrarAvatarHogar" class="tab-btn">
+      Cambiar avatar del hogar
+    </button>
+    <button type="button" id="btnMostrarNombreHogar" class="tab-btn">
+      Cambiar nombre del hogar
+    </button>
+  </div>
+
+  <!-- SECCIÓN: Cambiar nombre del hogar -->
+  <section class="card" id="seccionNombreHogar">
+    <h2>Nombre del hogar</h2>
+    <p class="muted">Modifica el nombre del hogar que tienes activo en la barra superior.</p>
+
+    <label for="nombreHogarInput">Nombre del hogar</label>
+    <input
+      id="nombreHogarInput"
+      type="text"
+      placeholder="Escribe el nombre del hogar"
+      autocomplete="off"
+    />
+
+    <button id="guardarNombreHogarBtn" type="button" class="btn-actualizar-nombre">
+      Actualizar nombre del hogar
+    </button>
+
+    <div id="nombreHogarMsg" class="center mensaje-estado"></div>
+  </section>
+
+  <!-- SECCIÓN: Avatar del hogar -->
+  <section class="card" id="seccionAvatarHogar">
+    <h2>Avatar del hogar</h2>
+    <p class="muted">Elige un avatar para el hogar que tienes activo en la barra superior.</p>
+
+    <label for="categoriaAvatarHogar">Avatar del hogar</label>
+    <select id="categoriaAvatarHogar" name="categoriaAvatarHogar">
+      <option value="hogares">Hogares</option>
+      <option value="especiales">Especiales</option>
+    </select>
+
+    <div class="avatar-layout">
+      <div class="avatar-preview-box">
+        <p class="muted">Avatar actual</p>
+        <img
+          id="avatarHogarActualImg"
+          class="avatar-preview"
+          src="img/hogares/hogar1.png"
+          alt="Avatar hogar actual"
+        />
+      </div>
+
+      <div class="avatar-options">
+        <div id="gridAvataresHogar" class="avatar-grid"></div>
+      </div>
+    </div>
+
+    <div id="avatarHogarMsg" class="center mensaje-estado"></div>
+
+    
+  </section>
+
+  <a class="atras" href="hogares.html">Atrás</a>
+
+</div>
+
+<!-- ================= Logo reutilizable ================= -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    fetch('logo.html')
+      .then(r => r.text())
+      .then(html => { const el = document.getElementById('site-header'); if (el) el.innerHTML = html; })
+      .catch(console.error);
+  });
+</script>
+
+  <!-- ================= Amplify ================= -->
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = A.configure ? A : A.Amplify;
+      if (!amplifyObj?.configure) return;
+      try { amplifyObj.configure(window.aws_exports); } catch(e){ console.error(e); }
+    })();
+  </script>
+
+  <!-- ================= TOPBAR + AUTH ================= -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js"></script>
+
+  <!-- ⭐ PÍLDORAS GLOBALES (Hogar / Usuario) -->
+  <script src="js/comun.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+
+      const mount = document.getElementById('site-topbar');
+      if (mount) {
+        try {
+          const html = await fetch('topbar.html').then(r => r.text());
+          mount.innerHTML = html;
+          if (window.initTopbar)   window.initTopbar(mount);
+          if (window.refreshTopbar) window.refreshTopbar(mount);
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      // ⭐ Aquí ya podemos inicializar la píldora de hogar
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    // Si cambias de hogar desde la topbar, se refresca la píldora
+    window.addEventListener('homeChanged', () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ================= LÓGICA MODIFICAR HOGAR ================= -->
+  <script src="js/premiumnotificacion.js"></script>
+  <script src="js/modificarhogar.js"></script>
+
+</body>
+</html>

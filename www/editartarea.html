@@ -2,23 +2,53 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <title>Editar tarea</title>
 
+  <!-- ================================
+       ESTILOS BASE DEL PROYECTO
+     ================================ -->
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/creartarea.css" />
+  <link rel="stylesheet" href="css/editartarea.css" />
+  <!-- Píldoras Hogar/Usuario (estilos globales) -->
+  <link rel="stylesheet" href="css/comun.css" />
 </head>
+
 <body>
   <div class="app">
-    <!-- Header reutilizable (logo) -->
+
+    <!-- ============================================================
+         LOGO REUTILIZABLE (cargado desde logo.html)
+         ============================================================ -->
     <div id="site-header"></div>
 
-    <!-- Topbar -->
+    <!-- ============================================================
+         TOPBAR (hogar actual, usuario, insignias…)
+         ============================================================ -->
     <div id="site-topbar"></div>
 
-    <header><h1>Editar tarea</h1></header>
+    <!-- ============================================================
+         TÍTULO DE LA PANTALLA
+         ============================================================ -->
+    <header>
+      <h1>Editar tarea</h1>
+    </header>
 
+    <!-- ============================================================
+         PÍLDORA HOGAR: muestra el hogar activo
+         Se rellena desde comun.js → initHomePill()
+         ============================================================ -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- ============================================================
+         CONTENIDO PRINCIPAL: FORMULARIO DE EDICIÓN
+         ============================================================ -->
     <main class="contenido">
       <form id="formTarea" class="formulario" autocomplete="off">
         <!-- Selección de tarea -->
@@ -89,32 +119,75 @@
         </div>
 
         <div class="form-actions">
-          <button id="btnGuardar" class="btn-principal" type="submit" disabled>Guardar cambios</button>
-          <button id="btnEliminar" class="btn-danger" type="button" disabled>Eliminar</button>
-          <a class="btn-secundario" href="tareas.html">Cancelar</a>
+          <button id="btnGuardar" class="btn-principal" type="submit" disabled>
+            Guardar cambios
+          </button>
+          <button id="btnEliminar" class="btn-danger" type="button" disabled>
+            Eliminar
+          </button>
         </div>
 
         <div id="status" class="notice"></div>
       </form>
 
+      <!-- Enlace atrás -->
       <a class="atras" href="tareas.html">Atrás</a>
     </main>
   </div>
 
-  <!-- Librerías externas -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ============================================================
+       CARGA DEL LOGO
+       ============================================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ============================================================
+       AWS AMPLIFY (configuración base)
+       ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function () {
+      const A   = window.aws_amplify?.default || window.aws_amplify;
+      const amp = A.configure ? A : A.Amplify;
+      amp.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- Topbar -->
-  <script src="js/topbar.js"></script>
+  <!-- Autenticación + Topbar -->
+  <script src="js/auth.js"></script>
+  <script src="js/topbar.js" defer></script>
 
-  <!-- Lógica hogares, amplify, logo y topbar -->
-  <script src="js/comunes.js"></script>
+  <!-- ============================================================
+       PÍLDORAS GLOBALES (Hogar / Usuario)
+       ============================================================ -->
+  <script src="js/comun.js"></script>
+  <script>
+    // Al cargar la página, actualizar la píldora del hogar
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
 
-  <!-- Módulo común de tareas (compartido) -->
-  <script src="js/tareas.js"></script>
+    // Cuando se cambia de hogar desde la topbar, refrescar la píldora
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
 
-  <!-- Lógica específica de esta página -->
+  <!-- Lógica propia de edición de tareas -->
   <script src="js/editartarea.js"></script>
+
+  <!-- Regla global: los perfiles JUNIOR no pueden entrar aquí -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");  // o "mistareas.html", etc.
+  </script>
+
 </body>
 </html>

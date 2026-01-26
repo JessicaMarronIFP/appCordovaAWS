@@ -7,7 +7,7 @@ h1 { text-align: center; color: #4A6584; margin: 18px 0 10px; }
   align-items: center;
   margin: 10px 0 16px;
   gap: 6px;
-}
+} 
 .selector-mes label {
   color: #4A6584;
   font-size: 14px;
@@ -65,13 +65,40 @@ h1 { text-align: center; color: #4A6584; margin: 18px 0 10px; }
 }
 
 .totales {
-  text-align: right;
+  text-align: center;
   font-size: 16px;
   color: #4A6584;
-  margin-top: 12px;
+  margin-top: 24px;
 }
 
 
 .mov-cantidad.gasto {
   color: #C0392B;
 }
+/* ============================
+   BOTÓN "ATRÁS" CENTRADO
+   ============================ */
+
+   .atras {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #697586;
+    text-decoration: none;
+  }
+  
+  .atras:hover {
+    text-decoration: underline;
+    color: #4A6584;
+  }
+  
+  .pill-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 12px auto 18px;
+  }

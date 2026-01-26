@@ -2,14 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Política CSP (sin cambios) -->
   <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
   <meta name="format-detection" content="telephone=no">
   <meta name="msapplication-tap-highlight" content="no">
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
   <meta name="color-scheme" content="light">
+
   <title>Inicio</title>
 
-  <!-- Hojas de estilo externas -->
+  <!-- Estilos principales -->
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/inicio.css">
   <link rel="stylesheet" href="css/topbar.css">
@@ -17,61 +19,341 @@
 
 <body>
   <div class="app">
+    <!-- Header reutilizable (logo) -->
     <div id="site-header"></div>
+
+    <!-- Barra superior (topbar) -->
     <div id="site-topbar"></div>
 
     <!-- Menú principal -->
     <div class="menu-grid">
+
+      <!-- Tareas → ADMIN, MIEMBRO, JUNIOR -->
       <a id="link-tareas" class="menu-item" href="tareas.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
         <span class="icon-circle"><img src="img/tareas.png" alt="Tareas"></span>
         <span class="menu-label">Tareas</span>
       </a>
+
+      <!-- Ranking → ADMIN, MIEMBRO, JUNIOR -->
       <a class="menu-item" href="rankingprincipal.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
         <span class="icon-circle"><img src="img/Ranking.png" class="imgBotonRanking" alt="Ranking"></span>
         <span class="menu-label">Ranking</span>
       </a>
+
+      <!-- Listas → ADMIN, MIEMBRO, JUNIOR -->
       <a class="menu-item" href="listas.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
         <span class="icon-circle"><img src="img/lista.png" class="imgBotonListas" alt="Listas"></span>
         <span class="menu-label">Listas</span>
       </a>
+
+      <!-- Documentos → SOLO ADMIN -->
       <a class="menu-item" href="documentos.html" data-visible-for="ADMIN, MIEMBRO">
         <span class="icon-circle"><img src="img/documentos.png" class="imgBotonDocumentos" alt="Documentos"></span>
         <span class="menu-label">Documentos</span>
       </a>
+
+      <!-- Presupuesto → ADMIN y MIEMBRO -->
       <a class="menu-item" href="presupuestos.html" data-visible-for="ADMIN,MIEMBRO">
         <span class="icon-circle"><img src="img/Presupuestos.png" class="imgBotonPresupuestos" alt="Presupuesto"></span>
         <span class="menu-label">Presupuesto</span>
       </a>
+
+      <!-- Calendario → ADMIN, MIEMBRO, JUNIOR -->
       <a class="menu-item" href="calendario.html" data-visible-for="ADMIN,MIEMBRO,JUNIOR">
         <span class="icon-circle"><img src="img/Calendario.png" class="imgBotonCalendario" alt="Calendario"></span>
         <span class="menu-label">Calendario</span>
       </a>
+
+      <!-- Hogares → SOLO ADMIN -->
       <a class="menu-item" href="hogares.html" data-visible-for="ADMIN">
         <span class="icon-circle"><img src="img/Hogar.png" class="imgBotonHogar" alt="Crear Hogar"></span>
         <span class="menu-label">Hogares</span>
       </a>
+
+      <!-- Usuarios → SOLO ADMIN -->
       <a class="menu-item" href="usuario.html" data-visible-for="ADMIN">
         <span class="icon-circle"><img src="img/Usuario1.png" class="imgBotonUsuario" alt="Crear Usuarios"></span>
         <span class="menu-label">Usuarios</span>
       </a>
+
     </div>
 
-    <!-- Footer inferior -->
+    <!-- Enlace a Premium -->
+    <div class="premium-upgrade-container">
+      <a href="premium.html" class="premium-upgrade-btn">
+        🌟 Mejorar a Premium
+      </a>
+    </div>
+
+
+    <!-- Enlaces inferiores (NO toco nada, quedan fuera del control de rol) -->
     <div class="footer-links">
       <button id="btnLogout" class="link-salir" type="button">Cerrar sesión</button>
       <a class="link-faq" href="faq.html">FAQ</a>
-    </div>
+    </div> 
   </div>
 
-  <!-- Librerías externas -->
+  <!-- ==========================================================
+       CARGA DE COMPONENTES REUTILIZABLES (logo + topbar)
+       ========================================================== -->
+
+  <!-- Logo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => { document.getElementById('site-header').innerHTML = html; })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ==========================================================
+       AMPLIFY (Cognito + AppSync) — debe estar disponible para topbar.js
+       ========================================================== -->
   <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
-  
+  <script>
+    // Inyecta siempre el JWT en GraphQL (útil para todas las páginas con topbar)
+    (function () {
+      // El bundle UMD de Amplify puede exponer:
+      //   - window.aws_amplify (objeto con { Amplify, Auth, API, ... })
+      //   - o un default que ya es el propio Amplify (con .configure)
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      if (!A) { console.error("aws-amplify no disponible"); return; }
+
+      // Toma el objeto que realmente tiene .configure:
+      const amplifyObj = (typeof A.configure === "function") ? A : A.Amplify;
+      if (!amplifyObj?.configure) { console.error("Amplify.configure no encontrado"); return; }
+
+      try {
+        amplifyObj.configure(window.aws_exports); // ✅ CONFIGURACIÓN CORRECTA
+      } catch (e) {
+        console.error("Error en Amplify.configure", e);
+        return;
+      }
+
+      // API/Auth pueden estar en A o en amplifyObj según el bundle
+      const API  = A.API  || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ==========================================================
+       TOPBAR (HTML + lógica)
+       ========================================================== -->
+  <script src="js/topbar.js" defer></script> <!-- espera a Amplify; el script ya hace waitForAmplify -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('topbar.html')
+        .then(r => r.text())
+        .then(html => {
+          const mount = document.getElementById('site-topbar');
+          mount.innerHTML = html;
+          // inicializa listeners definidos en topbar.js (carga hogares)
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ==========================================================
+       AUTENTICACIÓN (protección de ruta + logout)
+       ========================================================== -->
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = A && (A.Auth || (A.Amplify && A.Amplify.Auth));
+
+      // 1) Proteger la página: si no hay sesión => fuera
+      document.addEventListener('deviceready', check, false);
+      window.addEventListener('DOMContentLoaded', check);
+      async function check() {
+        try { await Auth.currentAuthenticatedUser(); }
+        catch { window.location.href = 'index.html'; }
+      }
+
+      // 2) Cerrar sesión real con Cognito
+      document.getElementById('btnLogout')?.addEventListener('click', async () => {
+        try {
+          await Auth.signOut();
+        } finally {
+          // 🔁 Resetea el tutorial para la próxima vez que se inicie sesión
+          sessionStorage.removeItem('htm_tutorial_mostrado');
+          window.location.href = 'index.html';
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const ADMIN = 'ADMIN';
+
+      function unhideAllInMenu() {
+        document.querySelectorAll('.menu-grid [data-visible-for]')
+          .forEach(el => el.removeAttribute('hidden'));
+      }
+
+      function applyVisibility(role) {
+        if (!role) return;            // hasta conocer el rol, no tocamos nada (evita “saltos”)
+        if (role === ADMIN) {         // admin ve todo
+          unhideAllInMenu();
+          return;
+        }
+        document.querySelectorAll('.menu-grid [data-visible-for]').forEach(el => {
+          const allowed = (el.getAttribute('data-visible-for') || '')
+            .split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+          const show = allowed.includes(role.toUpperCase());
+          el.toggleAttribute('hidden', !show);
+        });
+      }
+
+      function currentRoleFromTopbar() {
+        try {
+          const home = typeof window.getCurrentHome === 'function' ? window.getCurrentHome() : null;
+          return home && home.rol ? String(home.rol).toUpperCase() : null;
+        } catch { return null; }
+      }
+
+      // 1) Al cargar, intenta aplicar si la topbar ya tiene hogar/rol
+      document.addEventListener('DOMContentLoaded', () => {
+        const role = currentRoleFromTopbar();
+        applyVisibility(role);
+      });
+
+      // 2) Reacciona cuando cambie el hogar desde la topbar
+      window.addEventListener('homeChanged', (ev) => {
+        const role = ev?.detail?.rol ? String(ev.detail.rol).toUpperCase() : null;
+        unhideAllInMenu();     // resetea el menú por si venimos de ADMIN
+        applyVisibility(role);
+      });
+
+      // 3) Si cambia el perfil (OWNER/JUNIOR), la topbar recarga hogares → aplicamos en el siguiente tick
+      window.addEventListener('profileChanged', () => {
+        setTimeout(() => {
+          unhideAllInMenu();
+          applyVisibility(currentRoleFromTopbar());
+        }, 0);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function resolveDestino() {
+
+        // 1) JUNIOR siempre va a "mistareas.html"
+        const profile = typeof window.getCurrentProfile === "function"
+          ? window.getCurrentProfile()
+          : null;
+
+        if (profile?.type === "JUNIOR") {
+          return "mistareas.html";
+        }
+
+        // 2) Adultos (OWNER) → siempre "tareas.html"
+        const home = typeof window.getCurrentHome === "function"
+          ? window.getCurrentHome()
+          : null;
+
+        const rol = (home?.rol || "").toUpperCase();
+
+        // Admin o miembro → tareas.html
+        if (rol === "ADMIN" || rol === "MIEMBRO") {
+          return "tareas.html";
+        }
+
+        // Por si acaso algún rol no esperado
+        return "tareas.html";
+      }
+
+      function hook(el) {
+        if (!el) return;
+        el.addEventListener("click", function (ev) {
+          // Evita la navegación original y decide destino en el momento del click
+          ev.preventDefault();
+          const destino = resolveDestino();
+          window.location.href = destino;
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Prioriza el id si lo tienes:
+        let el = document.getElementById("link-tareas");
+        // Fallbacks por si no hay id:
+        if (!el) el = document.querySelector('.menu-item[href="tareas.html"]');
+        if (!el) el = document.querySelector('a[href$="tareas.html"]');
+        hook(el);
+      });
+
+      // Si el usuario cambia de perfil/hogar desde el topbar y quieres
+      // que el botón reaccione igualmente, no hace falta re-enganchar:
+      // el destino se calcula en cada click con los getters del topbar.
+    })();
+  </script>
 
 
-  <!-- Lógica de inicio, amplify, logo y topbar -->  
-   <script src="js/topbar.js" defer></script>
-   <script src="js/comunes.js"></script>
-   <script src="js/inicio.js"></script>
+
+  <!-- BLOQUE DEFINITIVO DEL TUTORIAL -->
+  <script>
+    async function comprobarTutorial() {
+      // 1) Si el usuario ha marcado "No volver a mostrar" => no se enseña nunca más
+      if (localStorage.getItem("htm_tutorial_ocultar") === "true") return;
+
+      // 2) Si en esta sesión YA hemos mostrado el tutorial, no lo repetimos
+      if (sessionStorage.getItem("htm_tutorial_mostrado") === "1") return;
+
+      // 3) Miramos en localStorage si hay hogar guardado por la topbar
+      //    (topbar.js usa STORAGE_HOME = "currentHome")
+      let tieneHogar = false;
+      const raw = localStorage.getItem("currentHome");
+      if (raw) {
+        try {
+          const obj = JSON.parse(raw);
+          if (obj && obj.id) tieneHogar = true;
+        } catch (e) {
+          console.warn("No se pudo parsear currentHome:", e);
+        }
+      }
+
+      // Si ya tiene hogar, no mostramos el tutorial
+      if (tieneHogar) return;
+
+      // 4) Marca como "mostrado en esta sesión de login"
+      sessionStorage.setItem("htm_tutorial_mostrado", "1");
+
+      // 5) Redirige al tutorial
+      window.location.href = "tutorial.html";
+    }
+
+    // Lanzamos la comprobación cuando se carga la página de inicio
+    document.addEventListener('DOMContentLoaded', () => {
+      // pequeño delay para dar tiempo a topbar a guardar currentHome si lo hubiera
+      setTimeout(comprobarTutorial, 800);
+    });
+
+    // En app Cordova también escuchamos deviceready (por si acaso)
+    document.addEventListener('deviceready', () => {
+      setTimeout(comprobarTutorial, 800);
+    });
+  </script>
+
+  <script src="js/comun.js"></script>
+
+
 </body>
 </html>

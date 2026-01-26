@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <title>Restablecer contraseña</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/forgot.css">
+  <style>body:not(.ready) .app{visibility:hidden}</style>
+</head>
+<body>
+  <div class="app">
+    <div id="site-header"></div>
+
+  <div class="forgot-container">
+
+    <h2>Restablecer contraseña</h2>
+    <p>Hemos enviado un código a tu correo. Escríbelo y elige tu nueva contraseña.</p>
+
+    <form id="formReset" novalidate>
+      <label for="email">Email:
+        <input id="email" type="email" readonly>
+      </label>
+
+      <label for="code">Código:
+        <input id="code" type="text" placeholder="123456" inputmode="numeric" required>
+      </label>
+
+      <label for="newpass">Nueva contraseña:
+        <input id="newpass" type="password" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+      </label>
+
+      <button type="submit" class="botonIniciar">Cambiar contraseña</button>
+    </form>
+
+    <div class="acciones-reset">
+      <button id="btnResend" class="btn-secundario">Reenviar código</button>
+      <a href="userpassword.html" class="login-link">Ir a iniciar sesión</a>
+    </div>
+
+  </div> 
+  </div>
+
+  <script src="cordova.js"></script>
+  <script src="libs/aws-amplify.min.js"></script>
+  <script src="src/aws-exports.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const ready = () => document.body.classList.add('ready');
+
+      // Cargar logo (corregido)
+      fetch('logo.html')
+        .then(r => r.text())
+        .then(html => document.getElementById('site-header').innerHTML = html)
+        .catch(console.error);
+
+      const Amplify = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = Amplify?.Auth;
+
+      function getEmailFromQS() {
+        const qs = new URLSearchParams(location.search);
+        return qs.get('email') || '';
+      }
+
+      async function gate() {
+        try {
+          await Auth.currentAuthenticatedUser();
+          location.href = 'inicio.html';
+        } catch {
+          document.getElementById('email').value = getEmailFromQS();
+        } finally {
+          ready();
+        }
+      }
+      document.addEventListener('deviceready', gate, false);
+      window.addEventListener('DOMContentLoaded', gate);
+
+      // Cambiar contraseña
+      document.getElementById('formReset').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const code = document.getElementById('code').value.trim();
+        const newPass = document.getElementById('newpass').value.trim();
+        if (!email || !code || !newPass) return alert('Rellena email, código y nueva contraseña.');
+
+        try {
+          await Auth.forgotPasswordSubmit(email, code, newPass);
+          alert('Contraseña cambiada. Ahora puedes iniciar sesión.');
+          location.href = 'userpassword.html';
+        } catch (err) {
+          console.error('forgotPasswordSubmit:', err);
+          if (err?.code === 'CodeMismatchException') alert('Código incorrecto.');
+          else if (err?.code === 'ExpiredCodeException') alert('El código ha caducado. Vuelve a solicitarlo.');
+          else if (err?.code === 'InvalidPasswordException') alert('La contraseña no cumple la política.');
+          else alert(err?.message || 'No se pudo cambiar la contraseña.');
+        }
+      });
+
+      // Reenviar código
+      document.getElementById('btnResend').addEventListener('click', async () => {
+        const email = document.getElementById('email').value.trim();
+        if (!email) return alert('Falta el email. Vuelve a la pantalla anterior.');
+        try {
+          await Auth.forgotPassword(email);
+          alert('Código reenviado a tu correo.');
+        } catch (err) {
+          console.error('resend code:', err);
+          alert(err?.message || 'No se pudo reenviar el código.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html> 

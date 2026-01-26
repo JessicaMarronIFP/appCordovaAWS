@@ -2,36 +2,59 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Histórico de puntos</title>
 
-  <!-- Estilos -->
+  <!-- Estilos base -->
   <link rel="stylesheet" href="css/index.css" />
   <link rel="stylesheet" href="css/historicodepuntos.css" />
   <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />
 
   
 </head>
 
 <body>
   <div class="app">
-    <!-- Header -->
+
+    <!-- Header reutilizable -->
     <div id="site-header"></div>
 
     <!-- Topbar -->
     <div id="site-topbar"></div>
 
-    <!-- Contenido principal -->
+    <!-- ===========================
+         TÍTULO
+         =========================== -->
     <header>
       <h1>Histórico de puntos</h1>
-      <h3 id="nombreHogar" class="subtitulo-hogar"></h3>
     </header>
 
+    <!-- ===========================
+         PÍLDORA USUARIO
+         =========================== -->
+    <div id="userPill" class="info-pill" style="margin:0 auto 12px; text-align:center;">
+      Usuario: —
+    </div>
+
+    <!-- ===========================
+         PÍLDORA HOGAR
+         =========================== -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 18px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- ===========================
+         TARJETA RESUMEN
+         =========================== -->
     <section class="tarjeta tarjeta--resumen">
       <h2>Puntos acumulados</h2>
+
       <div class="mi-puntuacion-card">
-        <span class="icon-medal" aria-hidden="true">⭐</span>
+        <span class="icon-medal">⭐</span>
         <span id="puntosTotales" class="mi-puntuacion-num">0</span>
         <span class="mi-puntuacion-pts">pts</span>
       </div>
@@ -45,25 +68,94 @@
       </div>
     </section>
 
+    <!-- ===========================
+         LISTA DETALLADA
+         =========================== -->
     <section class="tarjeta tarjeta--lista">
       <h2>Detalle de puntos</h2>
+
       <ul id="listaTareas" class="lista-tareas"></ul>
+
       <div id="estadoCarga" class="estado" style="display:none;">Cargando…</div>
       <div id="estadoVacio" class="estado" style="display:none;">No hay puntos en este periodo.</div>
     </section>
 
+    <!-- Atrás -->
     <a class="atras" href="rankingprincipal.html">Atrás</a>
+
   </div>
 
-  <!-- ============ Amplify + exports (mismas rutas que la base) ============ -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ===========================
+       LOGO (CARGA DINÁMICA)
+       =========================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const resp = await fetch("logo.html");
+        const html = await resp.text();
+        document.getElementById("site-header").innerHTML = html;
+      } catch (e) {
+        console.error("Error cargando el logo:", e);
+      }
+    });
+  </script>
+
+  <!-- ===========================
+       AWS AMPLIFY
+       =========================== -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
+  <script>
+    (function configureAmplify(){
+      const A = window.aws_amplify?.default || window.aws_amplify || window.Amplify;
+      const Amp = (typeof A?.configure === "function") ? A : A?.Amplify;
+      if (Amp?.configure) Amp.configure(window.aws_exports);
+    })();
+  </script>
+  <script src="js/auth.js"></script>
 
-  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
+  <!-- ===========================
+       TOPBAR
+       =========================== -->
   <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const html = await (await fetch("topbar.html")).text();
+        const mount = document.getElementById("site-topbar");
+        mount.innerHTML = html;
 
-  <!-- ============ Lógica del histórico ============ -->
+        if (window.initTopbar) window.initTopbar(mount);
+      } catch (e) {
+        console.error("Error topbar:", e);
+      }
+    });
+  </script>
+
+  <!-- ===========================
+       PÍLDORAS (Usuario + Hogar)
+       =========================== -->
+  <script src="js/comun.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initUserPill) window.initUserPill();
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("profileChanged", () => {
+      if (window.initUserPill) window.initUserPill();
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ===========================
+       LÓGICA PRINCIPAL
+       =========================== -->
   <script src="js/historicodepuntos.js"></script>
+
 </body>
 </html>

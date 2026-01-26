@@ -2,25 +2,27 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;" />
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Clasificación y Retos</title>
 
   <!-- Estilos -->
   <link rel="stylesheet" href="css/index.css" />
-  <link rel="stylesheet" href="css/topbar.css" />
   <link rel="stylesheet" href="css/rankingprincipal.css" />
-</head>
+  <link rel="stylesheet" href="css/topbar.css" />
+
+ </head>
 
 <body>
   <div class="app">
+    <!-- Header reutilizable (logo) -->
+    <div id="site-header"></div>
 
-    <!-- Logo (cargado desde comunes.js) -->
-    <div id="site-header"></div> 
-
-    <!-- Topbar dinámica -->
+    <!-- Barra superior (topbar con usuario, hogar y estrella) -->
     <div id="site-topbar"></div>
 
+    <!-- Contenido principal -->
     <header><h1>Clasificación y Retos</h1></header>
 
     <div class="contenedor-botones">
@@ -48,19 +50,98 @@
     <a class="atras" href="inicio.html">Atrás</a>
   </div>
 
-  <!-- Amplify global -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ==========================================================
+       AMPLIFY (Cognito + AppSync) — debe estar disponible para topbar.js
+       ========================================================== -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
-
-  <!-- Lógica común: logo + topbar + auth + window.gql -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
-
-  <!-- lógica de 1ª visita -->
   <script>
-    if (!localStorage.getItem('visited:ranking')) {
-      localStorage.setItem('visited:ranking', '1');
-    }
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const amplifyObj = typeof A.configure === "function" ? A : A?.Amplify;
+      if (!amplifyObj?.configure) return;
+      try {
+        amplifyObj.configure(window.aws_exports);
+      } catch (e) {
+        console.error("Error en Amplify.configure", e);
+      }
+
+      const API = A.API || amplifyObj.API;
+      const Auth = A.Auth || amplifyObj.Auth;
+
+      if (API?.configure && Auth?.currentSession) {
+        API.configure({
+          graphql_headers: async () => {
+            try {
+              const s = await Auth.currentSession();
+              return { Authorization: s.getIdToken().getJwtToken() };
+            } catch {
+              return {};
+            }
+          },
+        });
+      }
+    })();
   </script>
+
+  <!-- ==========================================================
+       TOPBAR (HTML + lógica)
+       ========================================================== -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("topbar.html")
+        .then((r) => r.text())
+        .then((html) => {
+          const mount = document.getElementById("site-topbar");
+          mount.innerHTML = html;
+          if (window.initTopbar) window.initTopbar(mount);
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ==========================================================
+       LOGO (HTML reutilizable)
+       ========================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then((r) => r.text())
+        .then((html) => {
+          const el = document.getElementById("site-header");
+          if (el) el.innerHTML = html;
+        })
+        .catch(console.error);
+    });
+  </script>
+
+  <!-- ==========================================================
+       AUTENTICACIÓN (protección de ruta)
+       ========================================================== -->
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const Auth = A && (A.Auth || (A.Amplify && A.Amplify.Auth));
+      document.addEventListener("deviceready", check, false);
+      window.addEventListener("DOMContentLoaded", check);
+      async function check() {
+        try {
+          await Auth.currentAuthenticatedUser();
+        } catch {
+          window.location.href = "index.html";
+        }
+      }
+    })();
+  </script>
+
+    <!-- Añadimos comun.js para el reto curioso -->
+
+  <script src="js/comun.js"></script>
+
+
+
+
 </body>
 </html>

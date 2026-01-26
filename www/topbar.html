@@ -1,46 +1,56 @@
-<!-- topbar.html -->
+<!-- topbar.html (versión corregida y comentada) -->
 <div class="header-row topbar">
   <div class="usuarioYhogar">
 
-    <!-- Botón HOGAR con su desplegable -->
-    <div class="circulo circuloHogar-wrapper">
-      <button
-        class="circulo circuloHogar"
-        id="topbarHome"
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded="false"
-        aria-controls="topbarHomeDropdown">
-        <img src="img/Hogar.png" alt="Hogar">
-      </button>
+    <!-- =======================================================
+         BOTÓN HOGAR
+         - ID obligatorio: topbarHome
+         - Lleva IMG del icono + etiqueta .label que topbar.js actualiza
+         ======================================================= -->
+    <button
+      class="avatarHogar"
+      id="topbarHome"
+      type="button"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="topbarHomeDropdown">
 
-      <!-- Desplegable de HOGAR (lo rellena JS dinámicamente) -->
-      <div class="user-dropdown" id="topbarHomeDropdown" hidden>
-        <ul class="user-list" id="homeList"></ul>
-      </div>
-    </div> <!-- ✅ cierre circuloHogar-wrapper -->
+      <!-- Icono del hogar -->
+      <img src="img/Hogar.png" alt="Hogar">
 
-    <!-- Botón USUARIO con su desplegable -->
-    <div class="circulo circuloUsuario-wrapper">
-      <button
-        class="circulo circuloUsuario"
-        id="topbarAvatar"
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded="false"
-        aria-controls="topbarDropdown">
-        <img src="img/Mujer2.png" alt="Usuario">
-      </button>
+      <!-- ⭐ NECESARIO: el JS actualiza aquí el nombre del hogar -->
+      <span class="label">Hogar</span>
+    </button>
 
-      <!-- Desplegable de USUARIO (lo rellena JS dinámicamente) -->
-      <div class="user-dropdown" id="topbarDropdown" hidden>
-        <ul class="user-list" id="userList"></ul>
-      </div>
-    </div> <!-- ✅ cierre circuloUsuario-wrapper -->
+    <!-- Dropdown de hogares -->
+    <div class="user-dropdown" id="topbarHomeDropdown" hidden>
+      <ul class="user-list" id="homeList"></ul>
+    </div>
+
+
+    <!-- =======================================================
+         BOTÓN USUARIO
+         - ID obligatorio: topbarAvatar
+         - El JS sustituye la imagen por el avatar del perfil activo
+         ======================================================= -->
+    <button
+      class="avatarUsuario"
+      id="topbarAvatar"
+      type="button">
+
+      <img src="img/avatares/mujer2.png" alt="Usuario">
+    </button>
+
+    <!-- Dropdown de usuarios -->
+    <div class="user-dropdown" id="topbarDropdown" hidden>
+      <ul class="user-list" id="userList"></ul>
+    </div>
 
   </div>
 
-  <!-- Botón estrella -->
+  <!-- =======================================================
+       BOTÓN INSIGNIAS
+       ======================================================= -->
   <a class="estrella" href="insignias.html">
     <img src="img/insigniaestrella.png" alt="Favoritos">
   </a>

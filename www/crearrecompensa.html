@@ -5,68 +5,98 @@
   <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" />
   <title>Crear recompensa</title>
 
-  <!-- Estilos (mismos paths que usa creartarea) -->
+  <!-- ================================
+       ESTILOS BASE DEL PROYECTO
+     ================================ -->
   <link rel="stylesheet" href="css/index.css" />
-  <link rel="stylesheet" href="css/crearrecompensa.css" />
   <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/comun.css" />        <!-- 🔵 Píldoras Hogar/Usuario -->
+  <link rel="stylesheet" href="css/crearrecompensa.css" />
 </head>
 
 <body>
   <div class="app">
-    <!-- Header reutilizable (si lo usas en otras pantallas) -->
+
+    <!-- ============================================================
+         LOGO (inyectado dinámicamente desde logo.html)
+         ============================================================ -->
     <div id="site-header"></div>
 
-    <!-- Barra superior (montada vía fetch de topbar.html) -->
+    <!-- ============================================================
+         TOPBAR (hogar actual, usuario, insignias…)
+         Se carga mediante fetch y luego se inicializa.
+         ============================================================ -->
     <div id="site-topbar"></div>
 
-    <!-- Título principal -->
+    <!-- ============================================================
+         TÍTULO DE LA PÁGINA
+         ============================================================ -->
     <header>
       <h1>Crear recompensa</h1>
     </header>
 
-    <!-- Contenido principal -->
+    <!-- ============================================================
+         🔵 PÍLDORA DEL HOGAR (Hogar: X)
+         Se actualiza con initHomePill() desde comun.js
+         ============================================================ -->
+    <div id="homePill" class="info-pill" style="margin:0 auto 20px; text-align:center;">
+      Hogar: —
+    </div>
+
+    <!-- ============================================================
+         CONTENIDO PRINCIPAL
+         ============================================================ -->
     <main class="contenido">
 
-      <!-- Reutilizar recompensas anteriores -->
+      <!-- ========================================================
+           BLOQUE: Reutilizar recompensas anteriores
+           ======================================================== -->
       <section class="container card">
         <h3 class="card-title">Reutilizar recompensa</h3>
+
         <div class="campo">
           <label for="reutilizarSelect">Elegir de anteriores</label>
+
           <select id="reutilizarSelect">
             <option value="">— Buscar/seleccionar —</option>
           </select>
-          <small class="hint">Al seleccionar, se rellenan los campos de abajo. Puedes editar antes de crear.</small>
+
+          <small class="hint">
+            Al seleccionar, se rellenan los campos de abajo. Puedes editar antes de crear.
+          </small>
         </div>
       </section>
 
-      <!-- Formulario de creación -->
+      <!-- ========================================================
+           FORMULARIO PRINCIPAL
+           ======================================================== -->
       <form id="formCrearRecompensa" class="container formulario card">
 
         <div class="campo">
           <label for="nombre">Nombre <span class="req">*</span></label>
-          <input id="nombre" type="text" placeholder="Ej. 1 hora extra de pantalla" required />
+          <input id="nombre" type="text" required placeholder="Ej. 1 hora extra de pantalla" />
         </div>
 
         <div class="campo">
           <label for="descripcion">Descripción <span class="req">*</span></label>
-          <textarea id="descripcion" rows="3" placeholder="Detalles, condiciones, etc." required></textarea>
+          <textarea id="descripcion" rows="3" required placeholder="Detalles, condiciones, etc."></textarea>
         </div>
 
         <div class="campo">
           <label for="puntos">Puntos <span class="req">*</span></label>
-          <input id="puntos" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 150" required />
+          <input id="puntos" type="number" min="1" step="1" inputmode="numeric" required placeholder="Ej. 150" />
         </div>
 
         <div class="campo">
           <label for="fechaExpiracion">Fecha de expiración</label>
           <input id="fechaExpiracion" type="date" />
-          <small class="hint">Opcional. Déjalo vacío si no expira.</small>
+          <small class="hint">Opcional — Déjala vacía si no expira.</small>
         </div>
 
         <div class="campo">
           <label for="politicaUso">Política de uso <span class="req">*</span></label>
           <select id="politicaUso" required>
-            <option value="PERMANENTE" selected>Siempre activa</option>
+            <option value="PERMANENTE">Siempre activa</option>
             <option value="UN_USO">Se elimina al canjear</option>
           </select>
         </div>
@@ -84,20 +114,85 @@
       </form>
 
       <a class="atras" href="recompensas.html">Atrás</a>
+
     </main>
   </div>
 
-  <!-- ============ Amplify + exports ============ -->
-  <script src="lib/aws-amplify.min.js"></script>
+  <!-- ============================================================
+       CARGA DEL LOGO
+       ============================================================ -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("logo.html")
+        .then(r => r.text())
+        .then(html => { document.getElementById("site-header").innerHTML = html });
+    });
+  </script>
+
+  <!-- ============================================================
+       AWS AMPLIFY — Autenticación + API
+       ============================================================ -->
+  <script src="libs/aws-amplify.min.js"></script>
   <script src="src/aws-exports.js"></script>
 
-  <!-- ============ Topbar & comunes: logo/topbar + auth + window.gql ============ -->
-  <script src="js/topbar.js"></script>
-  <script src="js/comunes.js"></script>
+  <script>
+    (function () {
+      const A = window.aws_amplify?.default || window.aws_amplify;
+      const AmplifyNS = A.configure ? A : A.Amplify;
+      AmplifyNS.configure(window.aws_exports);
+    })();
+  </script>
 
-  <!-- ============ Lógica de crear recompensa ============ -->
+  <!-- ============================================================
+       TOPBAR — Montaje e inicialización
+       ============================================================ -->
+  <script src="js/topbar.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try { await (window.Auth?.currentSession?.() || Promise.resolve()); } catch {}
+
+      const mount = document.getElementById("site-topbar");
+      try {
+        const html = await fetch("topbar.html").then(r => r.text());
+        mount.innerHTML = html;
+
+        if (!window.getCurrentHome && window.currentHome)
+          window.getCurrentHome = window.currentHome;
+
+        if (window.initTopbar) window.initTopbar(mount);
+        if (window.refreshTopbar) window.refreshTopbar(mount);
+
+      } catch (e) {
+        console.warn("Topbar no montado:", e);
+      }
+    });
+  </script>
+
+  <!-- ============================================================
+       🔵 PÍLDORA DEL HOGAR (comun.js)
+       ============================================================ -->
+  <script src="js/comun.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+
+    window.addEventListener("homeChanged", () => {
+      if (window.initHomePill) window.initHomePill();
+    });
+  </script>
+
+  <!-- ============================================================
+       LÓGICA DE CREAR RECOMPENSA
+       ============================================================ -->
   <script src="js/crearrecompensa.js"></script>
 
-  
+  <!-- Restricción para perfiles JUNIOR -->
+  <script src="js/redirigirjunior.js"></script>
+  <script>
+    redigirirJunior("inicio.html");
+  </script>
+
 </body>
 </html>

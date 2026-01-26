@@ -1,0 +1,40 @@
+/* ============================================
+   PÍLDORAS GLOBALES (Hogar: X / Usuario: X)
+   ============================================ */
+
+   .info-pill,
+   .badge-user {
+     display: inline-block;
+     background: #E1EBF9;       /* azul claro HTM */
+     color: #4A6584;            /* azul pizarra HTM */
+     padding: 6px 14px;
+     border-radius: 12px;
+     font-weight: 600;
+     font-size: 1rem;
+     margin-top: 6px;
+     text-align: center;
+   }
+   .pill-wrap {
+    width: 100%;
+    text-align: center;
+    margin: 12px 0 18px;
+  }
+  
+  .pill-wrap .info-pill {
+    display: inline-block;
+  }
+  /* Agrupar varias píldoras una debajo de otra */
+.pill-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+/* Forzar que Visibilidad baje debajo del botón */
+.vis-label,
+.vis-select {
+  flex: 0 0 100%;   /* ocupa toda la fila, baja obligatoriamente */
+  text-align: center;
+}
+
+  

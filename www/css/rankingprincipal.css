@@ -36,12 +36,14 @@
   .contenedor-botones {
     display: flex;
     flex-direction: column;
-    justify-content: center;      /* centra verticalmente */
-    align-items: center;          /* centra horizontalmente */
-    gap: 26px;                    /* espacio entre botones */
+    justify-content: center;
+    align-items: center;
+  
+    /* IMPORTANTE:
+       gap NO funciona bien en WebView (Cordova) → lo sustituimos con márgenes */
     width: 100%;
     max-width: 360px;
-    margin: 0 auto;               /* centra todo el bloque */
+    margin: 0 auto;
     box-sizing: border-box;
   }
   
@@ -49,7 +51,15 @@
   .bloque-boton {
     width: 100%;
     display: flex;
-    justify-content: center;      /* asegura centrado interno */
+    justify-content: center;
+  
+    /* Sustituye al gap */
+    margin-bottom: 26px;
+  }
+  
+  /* Evita espacio extra al final */
+  .bloque-boton:last-child {
+    margin-bottom: 0;
   }
   
   /* ---- Botones ---- */
@@ -83,7 +93,6 @@
     display: block;
     text-align: center;
     color: var(--gris);
-    font-weight: 500;
     font-family: 'Inter', sans-serif;
     text-decoration: none;
     margin-top: 35px;
@@ -91,8 +100,8 @@
   }
   
   a.atras:hover {
-    text-decoration: underline;
     color: var(--azul-pizarra);
+    text-decoration: underline;
   }
   
   /* ---- Ajuste responsive ---- */
@@ -103,8 +112,11 @@
     }
   
     .contenedor-botones {
-      gap: 22px;
       max-width: 320px;
+    }
+  
+    .bloque-boton {
+      margin-bottom: 22px; /* equivalente al gap reducido */
     }
   
     .boton-ranking {
@@ -117,3 +129,4 @@
       margin-top: 50px;
     }
   }
+  

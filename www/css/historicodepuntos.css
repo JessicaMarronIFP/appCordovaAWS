@@ -13,13 +13,6 @@ header h1 {
   margin-bottom: 10px;
 }
 
-.subtitulo-hogar {
-  text-align: center;
-  font-weight: 500;
-  color: #666;
-  margin-top: -4px;
-  margin-bottom: 24px;
-}
 
 /* ---------- Tarjeta de resumen ---------- */
 .tarjeta--resumen {
